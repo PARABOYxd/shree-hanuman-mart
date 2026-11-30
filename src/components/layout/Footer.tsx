@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { footerNav } from "@/config/navigation";
-import { mapsUrl, siteConfig } from "@/config/site";
+import { hoursLines, mapsUrl, siteConfig } from "@/config/site";
 import { whatsappIntro, whatsappUrl } from "@/lib/leads/message";
 import { Container } from "@/components/shared/Container";
 import { Logo } from "@/components/shared/Logo";
@@ -75,9 +75,9 @@ export function Footer() {
               {businessHours && (
                 <div>
                   <dt className="text-xs uppercase tracking-[0.14em] text-paper/50">Hours</dt>
-                  <dd>
-                    {businessHours.days}, {businessHours.hours}
-                  </dd>
+                  {hoursLines().map((line) => (
+                    <dd key={line}>{line}</dd>
+                  ))}
                 </div>
               )}
             </dl>

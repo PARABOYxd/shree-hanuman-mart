@@ -1,4 +1,4 @@
-import { absoluteUrl, addressLine, siteConfig, yearsInBusiness } from "@/config/site";
+import { absoluteUrl, addressLine, hoursLines, siteConfig, yearsInBusiness } from "@/config/site";
 import { getPublishedMaterials, getPublishedServices } from "@/lib/catalog";
 import { getPublishedPosts } from "@/lib/blog";
 import { langPages } from "@/data/lang-pages";
@@ -30,6 +30,7 @@ export function buildLlmsTxt(): string {
   if (shopName) lines.push(`- Shop name on the board: ${shopName}`);
   if (foundedYear) lines.push(`- Established: ${foundedYear} (${yearsInBusiness()}+ years)`);
   if (address) lines.push(`- Address: ${addressLine()}, ${address.region}, India`);
+  if (hoursLines().length) lines.push(`- Opening hours: ${hoursLines().join("; ")}`);
   lines.push(`- Phone / WhatsApp: ${contact.phoneDisplay}`);
   for (const p of contact.altPhones) lines.push(`- Phone: ${p.display}`);
   if (contact.email) lines.push(`- Email: ${contact.email}`);

@@ -76,7 +76,10 @@ describe("catalogue integrity", () => {
     expect(siteConfig.contact.whatsapp).toBe("919821816308");
     // Still unknown — must not be invented.
     expect(siteConfig.contact.email).toBeNull();
-    expect(siteConfig.businessHours).toBeNull();
+    expect(siteConfig.businessHours).toEqual([
+      expect.objectContaining({ label: "Mon–Sat", opens: "09:00", closes: "20:00" }),
+      expect.objectContaining({ label: "Sunday", days: ["Sunday"], opens: "09:00", closes: "18:00" }),
+    ]);
     expect(siteConfig.gstin).toBeNull();
     expect(siteConfig.compliance.eWasteRegistration).toBeNull();
     const ewaste = getMaterial("e-waste");

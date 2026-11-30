@@ -1,4 +1,4 @@
-import { addressLine, siteConfig, yearsInBusiness } from "@/config/site";
+import { addressLine, hoursLines, siteConfig, yearsInBusiness } from "@/config/site";
 import { formatPostDate } from "@/lib/blog";
 import { Container } from "@/components/shared/Container";
 
@@ -14,6 +14,7 @@ export function QuickAnswer({ question, answer, id = "quick-answer" }: { questio
     ["Business", shopName ? `${name} (${shopName})` : name],
     ...(foundedYear ? ([["Since", `${foundedYear} · ${yearsInBusiness()}+ years`]] as [string, string][]) : []),
     ...(addressLine() ? ([["Shop", addressLine()!]] as [string, string][]) : []),
+    ...(hoursLines().length ? ([["Open", hoursLines().join(" · ")]] as [string, string][]) : []),
     ["Call / WhatsApp", contact.phoneDisplay],
     ["Pickup", "Free from home or workplace, on order"],
   ];

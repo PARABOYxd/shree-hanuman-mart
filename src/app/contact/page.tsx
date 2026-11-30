@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Clock, Mail, MapPin, Phone } from "lucide-react";
-import { mapsUrl, siteConfig, yearsInBusiness } from "@/config/site";
+import { hoursLines, mapsUrl, siteConfig, yearsInBusiness } from "@/config/site";
 import { buildMetadata } from "@/lib/seo/metadata";
 import { whatsappIntro, whatsappUrl } from "@/lib/leads/message";
 import { PageHero } from "@/components/sections/PageHero";
@@ -111,9 +111,11 @@ export default function ContactPage() {
                   <Clock className="mt-1 size-5 shrink-0 text-forest" aria-hidden="true" />
                   <div>
                     <p className="text-sm text-muted">Hours</p>
-                    <p className="text-ink">
-                      {businessHours.days}, {businessHours.hours}
-                    </p>
+                    {hoursLines().map((line) => (
+                      <p key={line} className="text-ink">
+                        {line}
+                      </p>
+                    ))}
                   </div>
                 </li>
               )}

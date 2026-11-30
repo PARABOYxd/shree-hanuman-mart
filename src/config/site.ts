@@ -10,12 +10,16 @@
  *   themselves off automatically while the value is missing.
  */
 
+export type DayOfWeek = "Monday" | "Tuesday" | "Wednesday" | "Thursday" | "Friday" | "Saturday" | "Sunday";
+
+/** One opening-hours rule. Times are 24-hour "HH:MM" (used for display and schema.org). */
 export type BusinessHours = {
-  /** e.g. "Monday – Saturday" */
-  days: string;
-  /** e.g. "9:00 AM – 7:00 PM" */
-  hours: string;
-};
+  /** Short label shown to visitors, e.g. "Mon–Sat". */
+  label: string;
+  days: DayOfWeek[];
+  opens: string;
+  closes: string;
+}[];
 
 export type PostalAddress = {
   streetAddress: string;
@@ -107,7 +111,11 @@ export const siteConfig: SiteConfig = {
     country: "IN",
   },
   primaryCity: "Mumbai",
-  businessHours: null, // TODO(owner): working days and hours.
+  // Confirmed by the owner on 30 Nov 2026 (same as the Google Business Profile).
+  businessHours: [
+    { label: "Mon–Sat", days: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], opens: "09:00", closes: "20:00" },
+    { label: "Sunday", days: ["Sunday"], opens: "09:00", closes: "18:00" },
+  ],
   gstin: null, // TODO(owner): GSTIN, if it should be displayed.
   socialLinks: {}, // TODO(owner): social profiles and Google Business Profile URL.
   // TODO(owner): confirm each commitment below reflects how the business operates.
@@ -169,4 +177,17 @@ export function mapsUrl(): string | null {
   if (!a) return null;
   const q = [siteConfig.shopName, a.streetAddress, a.locality, a.postalCode].filter(Boolean).join(", ");
   return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
+}
+
+/** "09:00" → "9:00 AM", "20:00" → "8:00 PM". */
+export function formatTime(hhmm: string): string {
+  const [h, m] = hhmm.split(":").map(Number);
+  const suffix = h >= 12 ? "PM" : "AM";
+  const h12 = h % 12 === 0 ? 12 : h % 12;
+  return `${h12}:${String(m).padStart(2, "0")} ${suffix}`;
+}
+
+/** Opening hours as display lines, e.g. ["Mon–Sat: 9:00 AM – 8:00 PM", "Sunday: 9:00 AM – 6:00 PM"]. */
+export function hoursLines(): string[] {
+  return (siteConfig.businessHours ?? []).map((h) => `${h.label}: ${formatTime(h.opens)} – ${formatTime(h.closes)}`);
 }

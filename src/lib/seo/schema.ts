@@ -82,6 +82,14 @@ export function organizationSchema(): JsonLd {
     };
     base.image = absoluteUrl("/logo.png");
     base.hasMap = mapsUrl();
+    if (siteConfig.businessHours) {
+      base.openingHoursSpecification = siteConfig.businessHours.map((h) => ({
+        "@type": "OpeningHoursSpecification",
+        dayOfWeek: h.days,
+        opens: h.opens,
+        closes: h.closes,
+      }));
+    }
   }
   return base;
 }

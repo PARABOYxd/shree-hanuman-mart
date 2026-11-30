@@ -23,7 +23,10 @@ describe("structured data", () => {
     expect(org.address).toMatchObject({ postalCode: "400016", addressLocality: "Mumbai", addressCountry: "IN" });
     expect(org).not.toHaveProperty("aggregateRating");
     expect(org).not.toHaveProperty("review");
-    expect(org).not.toHaveProperty("openingHours");
+    expect(org.openingHoursSpecification).toEqual([
+      { "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], opens: "09:00", closes: "20:00" },
+      { "@type": "OpeningHoursSpecification", dayOfWeek: ["Sunday"], opens: "09:00", closes: "18:00" },
+    ]);
   });
 
   it("builds absolute breadcrumb URLs", () => {

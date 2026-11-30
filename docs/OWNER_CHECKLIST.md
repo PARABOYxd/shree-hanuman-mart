@@ -20,7 +20,7 @@ The website does not invent business facts. Everything below is either missing o
 |---|---|---|---|
 | 8 | Business / yard address | `site.ts` → `address` | **Done:** Shop No. 1, Mogal Lane, Opp. United Industrial Estate, Mahim (W), Mumbai 400016 (from shop board). Map, footer and `RecyclingCenter` schema are live |
 | 9 | Business email | `site.ts` → `contact.email` | Email links on the contact page and in the footer |
-| 10 | Working days and hours | `site.ts` → `businessHours` | Shown on the contact page and in the footer |
+| 10 | Working days and hours | `site.ts` → `businessHours` | **Done:** Mon–Sat 9 AM–8 PM, Sunday 9 AM–6 PM (keep identical to Google Business Profile) |
 | 11 | Primary city and coverage summary | `site.ts` → `primaryCity`, `coverageSummary` | **Done:** all of Mumbai, core area Lower Parel to Khar Road (confirmed 30 Nov 2026) |
 | 12 | Registered legal name, GSTIN (if it should be shown) | `site.ts` → `legalName`, `gstin` | Footer and schema |
 | 13 | Social profiles and Google Business Profile URL | `site.ts` → `socialLinks` | `sameAs` in schema |
@@ -34,7 +34,6 @@ The website does not invent business facts. Everything below is either missing o
 - **Justdial lists the shop as "Hanuman Metal Paper Mart (Closed Down)"** (last updated July 2023). Claim the listing and mark it open, otherwise customers and Google see a closed business. Add Shree Hanuman Mart as the brand.
 - **Google Business Profile**: create or claim it with exactly the address above, phone +91 98218 16308, and the website URL. The name, address and phone must match the site everywhere (Justdial, IndiaMART, Google).
 - **Shop landline** on the board is partly hidden in the photo. Send it if it should be shown.
-- **Working hours**: still missing (`site.ts` → `businessHours`). Needed for Google and the contact page.
 
 ## New since the Mumbai / competitor-strategy update
 
