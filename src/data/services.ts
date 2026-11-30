@@ -9,6 +9,62 @@ import { images } from "./images";
  */
 export const services: Service[] = [
   {
+    slug: "home-scrap-pickup",
+    name: "Home Scrap Pickup",
+    group: "buying",
+    summary: "Raddi, bhangar, old appliances, furniture and bottles picked up from your home — free on order.",
+    metaTitle: "Home Scrap Pickup in Mumbai — Raddi, Bhangar, Old AC, Furniture",
+    metaDescription:
+      "Sell raddi, bhangar, old ACs, fridges, furniture, batteries and bottles from home in Mumbai. Free pickup on order — tap what you have and send it on WhatsApp.",
+    h1: "Scrap pickup from your home",
+    intro: [
+      "Old newspapers, cartons, a broken cooler, an old AC, a cupboard nobody uses, utensils, bottles, pipes left after repairs — most homes in Mumbai have a corner full of them. You do not need to carry anything anywhere or call different buyers for each item.",
+      "Tell us what you have and where you live. We give you a price, come on the day that suits you, weigh everything in front of you and pay on the spot. Pickup from home is free on order.",
+    ],
+    image: images.packedRoom,
+    audience: [
+      "Families clearing a loft, storeroom, balcony or terrace",
+      "Anyone replacing an AC, fridge, washing machine or inverter battery",
+      "Homes being emptied before shifting, sale or redevelopment",
+      "Senior citizens who cannot carry scrap to a shop",
+      "Housing societies collecting from many flats (see society scrap drive)",
+    ],
+    accepts: [
+      "Raddi: newspapers, magazines, books, notebooks and cartons",
+      "Bhangar: iron, steel, copper, brass and aluminium items, pipes and utensils",
+      "Old ACs, fridges, washing machines, coolers and other appliances",
+      "Inverter, car and bike batteries",
+      "Old furniture, wooden items and glass bottles",
+      "Plastic items, buckets and containers",
+    ],
+    steps: [
+      { title: "Tap what you have", body: "Choose the items on the form (or just send photos on WhatsApp) with your name and area." },
+      { title: "Get a price", body: "We reply on the same chat with a price or a range, and fix a pickup time." },
+      { title: "Pickup at your door", body: "We come to your home, carry the scrap down and weigh it in front of you." },
+      { title: "Paid on the spot", body: "You are paid before we leave." },
+    ],
+    faqs: [
+      {
+        question: "Is there a minimum quantity for home pickup?",
+        answer:
+          "There is no fixed minimum. If you have only a small amount, send a photo — we will tell you honestly whether a visit makes sense, or suggest combining it with your neighbours.",
+      },
+      {
+        question: "Do I need to bring the scrap downstairs?",
+        answer: "No. Tell us the floor and whether there is a lift, and the scrap is carried down from your flat.",
+      },
+      {
+        question: "Can you take everything in one visit — raddi, AC and old furniture?",
+        answer: "Yes. Mention all the items when you enquire so the right vehicle and enough people come in one trip.",
+      },
+    ],
+    relatedServices: ["room-clearance", "property-clearance", "society-scrap-drive"],
+    relatedMaterials: ["paper-scrap", "ac-appliance-scrap", "wooden-furniture", "battery-scrap"],
+    form: "bulk",
+    formDefaults: { businessType: "residential", scrapCategory: "paper" },
+    published: true, // TODO(owner): review the steps (weighing in front of you, paid on the spot).
+  },
+  {
     slug: "bulk-scrap-buying",
     name: "Bulk Scrap Buying",
     group: "buying",

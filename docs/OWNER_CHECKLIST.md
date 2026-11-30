@@ -46,6 +46,17 @@ The website does not invent business facts. Everything below is either missing o
 | Review 10 new Mumbai blog posts | `src/data/blog-mumbai.ts` | 4 in Hinglish, 6 in English |
 | Thane / Navi Mumbai coverage | — | Not added. Confirm if you collect there and pages can be added |
 
+## Drafts written for you to check (30 Nov 2026)
+
+| What | Where | Draft text |
+|---|---|---|
+| Pickup promises (shown on homepage trust section, every quick answer, llms.txt) | `src/config/site.ts` → `pickupPromises` | Free pickup on order · Weighed on a digital scale in front of you · Paid on the spot — cash or UPI · Same-day or next-day pickup across most of Mumbai |
+| Home Scrap Pickup steps | `src/data/services.ts` → `home-scrap-pickup` | "weigh everything in front of you and pay on the spot" |
+| 7 new item pages | `src/data/materials-items.ts` | Old AC & appliances, battery, computer & laptop, cable & wire, glass bottles, wooden furniture, drums & barrels |
+| 5 new guides | `src/data/blog-items.ts` | Sell old AC, batteries, computers & laptops, cable & wire, home scrap checklist |
+
+Delete or edit any line that is not true. Rates, GST and pickup counts are intentionally not mentioned anywhere.
+
 ## Content to review
 
 - Each service and material page: check the "What we take" lists and FAQ answers match how you work. Examples include confidential paper, oil-filled transformers and concrete debris.

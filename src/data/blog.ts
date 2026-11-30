@@ -1,6 +1,7 @@
 import type { BlogPost } from "@/types/blog";
 import { images } from "./images";
 import { mumbaiPosts } from "./blog-mumbai";
+import { itemPosts } from "./blog-items";
 
 /**
  * Blog articles. Practical, general guidance only — no prices, statistics or
@@ -126,4 +127,4 @@ const generalPosts: BlogPost[] = [
   },
 ];
 
-export const posts: BlogPost[] = [...generalPosts, ...mumbaiPosts];
+export const posts: BlogPost[] = [...generalPosts, ...mumbaiPosts, ...itemPosts];

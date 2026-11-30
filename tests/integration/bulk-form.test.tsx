@@ -33,7 +33,7 @@ describe("BulkScrapForm (simple)", () => {
     expect(screen.queryByLabelText(/company/i)).toBeNull();
     expect(screen.queryByLabelText(/date/i)).toBeNull();
     expect(screen.queryByRole("combobox")).toBeNull();
-    expect(screen.getAllByRole("checkbox")).toHaveLength(10);
+    expect(screen.getAllByRole("checkbox")).toHaveLength(11);
   });
 
   it("shows plain-language errors and does not open WhatsApp", async () => {

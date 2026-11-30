@@ -11,7 +11,7 @@ export function businessSummary(): string {
   const since = foundedYear ? ` since ${foundedYear}` : "";
   const shop = shopName ? ` (shop: ${shopName})` : "";
   const where = siteConfig.address ? ` in Mahim (West), Mumbai` : " in Mumbai";
-  return `${name}${shop} is a scrap dealer${where}${since}. It buys raddi (newspaper, paper, cartons), iron and steel, copper, brass, aluminium, plastic, glass bottles, old furniture, machines and electrical scrap, and clears homes, offices, shops, godowns and factories across Mumbai. Pickup from home or workplace is free on order. Enquiries on WhatsApp or phone: ${contact.phoneDisplay}.`;
+  return `${name}${shop} is a scrap dealer${where}${since}. It buys raddi (newspaper, paper, cartons), iron and steel, copper, brass, aluminium, plastic, glass bottles, old ACs and appliances, batteries, computers, old furniture, machines and electrical scrap, and clears homes, offices, shops, godowns and factories across Mumbai. Pickup from home or workplace is free on order. Enquiries on WhatsApp or phone: ${contact.phoneDisplay}.`;
 }
 
 /**
@@ -35,7 +35,7 @@ export function buildLlmsTxt(): string {
   for (const p of contact.altPhones) lines.push(`- Phone: ${p.display}`);
   if (contact.email) lines.push(`- Email: ${contact.email}`);
   if (siteConfig.coverageSummary) lines.push(`- Service area: ${siteConfig.coverageSummary}`);
-  lines.push("- Pickup: free from home or workplace on order");
+  for (const p of siteConfig.pickupPromises) lines.push(`- ${p}`);
   lines.push("- Prices: quoted per lot from photos and details; scrap rates follow the market and change often");
   lines.push("- How to enquire: fill a short form on the website (opens WhatsApp) or call/WhatsApp directly");
   lines.push("- Languages: English, Hindi, Marathi");

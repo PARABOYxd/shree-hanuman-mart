@@ -3,7 +3,8 @@ import Image from "next/image";
 import { notFound } from "next/navigation";
 import { buildMetadata } from "@/lib/seo/metadata";
 import { articleSchema } from "@/lib/seo/schema";
-import { formatPostDate, getPost, getPublishedPosts } from "@/lib/blog";
+import { formatPostDate, getPost, getPublishedPosts, headingId } from "@/lib/blog";
+import { siteConfig } from "@/config/site";
 import { resolveMaterials, resolveServices } from "@/lib/catalog";
 import type { BlogBlock } from "@/types/blog";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
@@ -36,7 +37,11 @@ export async function generateMetadata({ params }: PageProps<"/blog/[slug]">): P
 function Block({ block }: { block: BlogBlock }) {
   switch (block.type) {
     case "h2":
-      return <h2>{block.text}</h2>;
+      return (
+        <h2 id={headingId(block.text)} className="scroll-mt-24">
+          {block.text}
+        </h2>
+      );
     case "h3":
       return <h3>{block.text}</h3>;
     case "ul":
@@ -65,6 +70,7 @@ export default async function BlogPostPage({ params }: PageProps<"/blog/[slug]">
   const post = getPost(slug);
   if (!post) notFound();
   const path = `/blog/${post.slug}`;
+  const toc = post.body.filter((b): b is Extract<BlogBlock, { type: "h2" }> => b.type === "h2").map((b) => b.text);
 
   return (
     <>
@@ -81,7 +87,7 @@ export default async function BlogPostPage({ params }: PageProps<"/blog/[slug]">
             <h1 className="mt-5 text-[2rem] font-extrabold leading-[1.1] text-ink sm:text-5xl">{post.title}</h1>
             <p className="mt-5 text-lg leading-relaxed text-ink-soft">{post.description}</p>
             <p className="mt-5 text-sm text-muted">
-              Published <time dateTime={post.publishedAt}>{formatPostDate(post.publishedAt)}</time>
+              By {siteConfig.name} team · Published <time dateTime={post.publishedAt}>{formatPostDate(post.publishedAt)}</time>
               {post.updatedAt && (
                 <>
                   {" "}
@@ -101,6 +107,38 @@ export default async function BlogPostPage({ params }: PageProps<"/blog/[slug]">
             sizes="(min-width: 896px) 832px, 100vw"
             className="aspect-[16/9] w-full rounded-sm object-cover"
           />
+          {(post.takeaways?.length || toc.length > 2) && (
+            <div className="mx-auto mt-10 grid max-w-[68ch] gap-6">
+              {post.takeaways && post.takeaways.length > 0 && (
+                <aside aria-labelledby="takeaways" className="border-l-4 border-forest bg-white px-6 py-5">
+                  <h2 id="takeaways" className="font-display text-lg font-bold text-ink">
+                    Key takeaways
+                  </h2>
+                  <ul className="mt-3 list-disc space-y-1.5 pl-5 text-ink-soft">
+                    {post.takeaways.map((t) => (
+                      <li key={t}>{t}</li>
+                    ))}
+                  </ul>
+                </aside>
+              )}
+              {toc.length > 2 && (
+                <nav aria-labelledby="toc" className="border border-rule px-6 py-5">
+                  <h2 id="toc" className="text-sm font-semibold uppercase tracking-[0.14em] text-forest">
+                    In this article
+                  </h2>
+                  <ol className="mt-3 list-decimal space-y-1.5 pl-5">
+                    {toc.map((h) => (
+                      <li key={h}>
+                        <a href={`#${headingId(h)}`} className="text-accent-strong hover:underline">
+                          {h}
+                        </a>
+                      </li>
+                    ))}
+                  </ol>
+                </nav>
+              )}
+            </div>
+          )}
           <div className="prose-vm mx-auto mt-10 max-w-[68ch] text-[1.08rem]">
             {post.body.map((b, i) => (
               <Block key={i} block={b} />

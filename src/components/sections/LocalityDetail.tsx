@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { MapPin } from "lucide-react";
 import { absoluteUrl, getSiteUrl, siteConfig } from "@/config/site";
-import { getLocationService, nearbyLocalities, pseoPaths } from "@/lib/pseo";
+import { getLocationMaterial, getLocationService, nearbyLocalities, pseoPaths } from "@/lib/pseo";
+import { getPublishedMaterials } from "@/lib/catalog";
 import type { City, Locality } from "@/types/location";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { Container } from "@/components/shared/Container";
@@ -84,6 +85,38 @@ export function LocalityDetail({ city, locality }: { city: City; locality: Local
               Nearby but not listed? Send your PIN code and we will confirm.
             </p>
           </div>
+        </Container>
+      </section>
+
+      <section className="border-y border-rule bg-white py-14 sm:py-18" aria-labelledby="buy-title">
+        <Container>
+          <h2 id="buy-title" className="text-[1.75rem] font-bold leading-tight text-ink sm:text-4xl">
+            What we buy in {locality.name}
+          </h2>
+          <p className="mt-3 max-w-2xl text-lg text-muted">
+            From one old AC to a whole godown — tap an item for details, or send everything in one enquiry.
+          </p>
+          <ul className="mt-8 grid grid-cols-2 gap-x-6 sm:grid-cols-3 lg:grid-cols-4">
+            {getPublishedMaterials().map((m) => (
+              <li key={m.slug} className="border-t border-rule">
+                <Link
+                  href={
+                    getLocationMaterial(city.slug, m.slug) ? pseoPaths.cityMaterial(city.slug, m.slug) : `/materials/${m.slug}`
+                  }
+                  prefetch={false}
+                  className="block py-3 font-semibold text-ink hover:text-accent-strong"
+                >
+                  {m.name}
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <Link
+            href="/services/home-scrap-pickup"
+            className="mt-6 inline-block font-semibold text-accent-strong underline-offset-4 hover:underline"
+          >
+            Home scrap pickup in {locality.name}
+          </Link>
         </Container>
       </section>
 

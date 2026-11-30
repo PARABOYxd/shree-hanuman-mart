@@ -62,6 +62,8 @@ export type SiteConfig = {
    * "Why Shree Hanuman Mart" section, so each one must be true in practice.
    */
   commitments: { title: string; body: string }[];
+  /** Short promises about every pickup, shown in trust sections, quick answers and llms.txt. */
+  pickupPromises: string[];
   /**
    * Plain-language description of where the business collects from, shown on
    * the homepage and contact page. Keep it null until confirmed; the site then
@@ -138,6 +140,13 @@ export const siteConfig: SiteConfig = {
     },
   ],
   // Confirmed by the owner on 2026-11-30: all of Mumbai, core area Lower Parel to Khar Road.
+  // DRAFT written for the owner to review (30 Nov 2026). Edit or delete any line that is not true.
+  pickupPromises: [
+    "Free pickup from home or workplace, on order",
+    "Weighed on a digital scale in front of you",
+    "Paid on the spot — cash or UPI",
+    "Same-day or next-day pickup across most of Mumbai",
+  ],
   coverageSummary:
     "We collect across Mumbai — South Mumbai, the Western, Central and Harbour line suburbs — with Lower Parel to Khar Road as our core area. Just outside the city? Send your PIN code and we will confirm.",
   compliance: {

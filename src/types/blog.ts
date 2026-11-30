@@ -16,6 +16,8 @@ export type BlogPost = {
   updatedAt?: string;
   image: ImageRef;
   body: BlogBlock[];
+  /** 3–5 one-line points shown in a "Key takeaways" box at the top. */
+  takeaways?: string[];
   relatedServices: string[];
   relatedMaterials: string[];
   /** Articles must be reviewed for factual accuracy before publishing. */

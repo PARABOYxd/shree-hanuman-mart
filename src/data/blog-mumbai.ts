@@ -269,6 +269,12 @@ export const mumbaiPosts: BlogPost[] = [
     relatedServices: ["bulk-scrap-buying", "industrial-scrap-buying", "society-scrap-drive"],
     relatedMaterials: ["copper-scrap", "iron-scrap", "brass-scrap", "aluminium-scrap", "paper-scrap"],
     published: true,
+    takeaways: [
+      "Scrap rates in Mumbai change every day with metal and paper markets.",
+      "Copper and brass pay the most, then aluminium and stainless steel, then iron.",
+      "Grade, cleanliness, segregation and quantity change the rate for your lot.",
+      "Online rate lists are a guide only — get a quote for your actual material.",
+    ],
     body: [
       { type: "p", text: "Short answer: scrap rates in Mumbai change every day. Non-ferrous metals — copper, brass, aluminium and stainless steel — follow international metal prices; iron and steel scrap follow demand from steel mills and foundries; raddi and cartons follow paper mills. The rate for your lot also depends on its grade, condition and quantity, so the only reliable 'rate today' is a quote for your actual material." },
       { type: "h2", text: "Which scrap is worth the most?" },

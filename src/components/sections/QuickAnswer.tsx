@@ -16,7 +16,7 @@ export function QuickAnswer({ question, answer, id = "quick-answer" }: { questio
     ...(addressLine() ? ([["Shop", addressLine()!]] as [string, string][]) : []),
     ...(hoursLines().length ? ([["Open", hoursLines().join(" · ")]] as [string, string][]) : []),
     ["Call / WhatsApp", contact.phoneDisplay],
-    ["Pickup", "Free from home or workplace, on order"],
+    ["Pickup", siteConfig.pickupPromises.join(" · ")],
   ];
 
   return (

@@ -34,6 +34,8 @@ export const SCRAP_CATEGORIES = [
   { value: "electrical", label: "Electrical scrap" },
   { value: "machinery", label: "Machinery" },
   { value: "furniture", label: "Office furniture" },
+  { value: "battery", label: "Batteries" },
+  { value: "glass", label: "Glass bottles" },
   { value: "mixed", label: "Mixed scrap" },
   { value: "other", label: "Other" },
 ] as const;
@@ -50,6 +52,7 @@ export const SCRAP_CHOICES = [
   { value: "aluminium", label: "Aluminium" },
   { value: "plastic", label: "Plastic" },
   { value: "electronics", label: "AC / Fridge / Electronics" },
+  { value: "battery", label: "Batteries" },
   { value: "furniture", label: "Old furniture / Wood" },
   { value: "bottles", label: "Glass bottles" },
   { value: "machinery", label: "Machines" },
@@ -91,6 +94,8 @@ export function scrapChoiceFor(category?: ScrapCategory): ScrapChoice | undefine
     electrical: "electronics",
     machinery: "machinery",
     furniture: "furniture",
+    battery: "battery",
+    glass: "bottles",
     mixed: "other",
     other: "other",
   };

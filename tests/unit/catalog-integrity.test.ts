@@ -25,9 +25,10 @@ describe("catalogue integrity", () => {
         "commercial-scrap-collection",
         "society-scrap-drive",
         "annual-scrap-contract",
+        "home-scrap-pickup",
       ].sort(),
     );
-    expect(materials).toHaveLength(13);
+    expect(materials).toHaveLength(23);
   });
 
   it("has unique slugs across services and materials", () => {

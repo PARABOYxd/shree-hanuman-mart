@@ -1,6 +1,7 @@
 import type { Material } from "@/types/catalog";
 import { siteConfig } from "@/config/site";
 import { images } from "./images";
+import { itemMaterials } from "./materials-items";
 
 /**
  * Materials catalogue. No prices are published anywhere: scrap rates move with
@@ -15,12 +16,12 @@ const eWasteNote = siteConfig.compliance.eWasteRegistration
   ? `E-waste in India is regulated under the E-Waste (Management) Rules, 2022. ${siteConfig.compliance.eWasteRegistration}`
   : "E-waste in India is regulated under the E-Waste (Management) Rules, 2022, and must ultimately reach a registered recycler or refurbisher. Before handing over any e-waste, tell us what you have. We will confirm clearly whether we can take it, or which channel it needs to go through.";
 
-export const materials: Material[] = [
+const coreMaterials: Material[] = [
   {
     slug: "iron-scrap",
     name: "Iron Scrap",
     summary: "Cast iron, wrought iron and heavy melting scrap from machines, structures and fittings.",
-    metaTitle: "Iron Scrap Buyers — Sell Cast Iron and Heavy Iron Scrap in Bulk",
+    metaTitle: "Iron Scrap Rate & Buyers in Mumbai — Cast Iron, Heavy Scrap",
     metaDescription:
       "Sell iron scrap in bulk: cast iron, heavy melting scrap, grills, gates, machine bodies and structural iron. Share quantity and location for a quotation.",
     h1: "Iron scrap",
@@ -68,7 +69,7 @@ export const materials: Material[] = [
     slug: "steel-scrap",
     name: "Steel Scrap",
     summary: "Mild steel sections, sheets, TMT offcuts, pipes and fabrication scrap.",
-    metaTitle: "Steel Scrap Buyers — MS Scrap, TMT Offcuts and Sections",
+    metaTitle: "Steel Scrap Rate & Buyers in Mumbai — MS, TMT, Sections",
     metaDescription:
       "Sell mild steel scrap: MS angles, channels, plates, sheet offcuts, TMT bars and pipes from fabrication and construction. Request a bulk quotation.",
     h1: "Steel scrap",
@@ -116,7 +117,7 @@ export const materials: Material[] = [
     slug: "copper-scrap",
     name: "Copper Scrap",
     summary: "Copper wire, cable, tubing, windings and busbars — one of the most valuable scrap metals.",
-    metaTitle: "Copper Scrap Buyers — Wire, Cable, Tubing and Windings",
+    metaTitle: "Copper Scrap Rate in Mumbai — How Copper Scrap Is Priced",
     metaDescription:
       "Sell copper scrap in bulk: bare and insulated wire, cable, AC tubing, motor windings and busbars. Valuation depends on grade — share photos for a quotation.",
     h1: "Copper scrap",
@@ -164,7 +165,7 @@ export const materials: Material[] = [
     slug: "aluminium-scrap",
     name: "Aluminium Scrap",
     summary: "Aluminium sections, sheets, castings, cans, wire and window frames.",
-    metaTitle: "Aluminium Scrap Buyers — Sections, Castings, Sheets and Frames",
+    metaTitle: "Aluminium Scrap Rate & Buyers in Mumbai — Sections, Castings",
     metaDescription:
       "Sell aluminium scrap: window and partition sections, castings, sheets, utensils, cable and turnings. Share quantity and photos for a bulk quotation.",
     h1: "Aluminium scrap",
@@ -213,7 +214,7 @@ export const materials: Material[] = [
     slug: "brass-scrap",
     name: "Brass Scrap",
     summary: "Brass fittings, valves, taps, turnings and hardware from plumbing and manufacturing.",
-    metaTitle: "Brass Scrap Buyers — Fittings, Valves, Taps and Turnings",
+    metaTitle: "Brass Scrap Rate & Buyers in Mumbai — Taps, Valves, Turnings",
     metaDescription:
       "Sell brass scrap: plumbing fittings, valves, taps, hardware, castings and brass turnings. Segregated brass is valued higher — share photos for a quotation.",
     h1: "Brass scrap",
@@ -261,7 +262,7 @@ export const materials: Material[] = [
     slug: "stainless-steel-scrap",
     name: "Stainless Steel Scrap",
     summary: "Stainless sheets, pipes, kitchen equipment, tanks and process equipment.",
-    metaTitle: "Stainless Steel Scrap Buyers — SS Sheets, Pipes and Equipment",
+    metaTitle: "Stainless Steel Scrap Rate & Buyers in Mumbai — Sheets, Pipes",
     metaDescription:
       "Sell stainless steel scrap: SS sheets, pipes, tanks, commercial kitchen equipment and process machinery. Grade affects value — share details for a quotation.",
     h1: "Stainless steel scrap",
@@ -307,9 +308,9 @@ export const materials: Material[] = [
   },
   {
     slug: "paper-scrap",
-    name: "Paper Scrap",
+    name: "Raddi & Paper Scrap",
     summary: "Old files, office paper, newspapers, books and printing waste.",
-    metaTitle: "Paper Scrap Buyers — Office Records, Newspapers and Print Waste",
+    metaTitle: "Raddi & Paper Scrap Rate in Mumbai — Newspaper, Files, Books",
     metaDescription:
       "Sell paper scrap in bulk: old office files, records, newspapers, books, notebooks and printing waste. Request a quotation from Shree Hanuman Mart.",
     h1: "Paper scrap",
@@ -355,9 +356,9 @@ export const materials: Material[] = [
   },
   {
     slug: "cardboard-scrap",
-    name: "Cardboard Scrap",
+    name: "Carton & Cardboard Scrap",
     summary: "Corrugated cartons, boxes and packaging board from retail, warehousing and manufacturing.",
-    metaTitle: "Cardboard Scrap Buyers — Bulk Cartons and Corrugated Boxes",
+    metaTitle: "Carton & Cardboard Scrap Rate in Mumbai — Bulk Carton Buyers",
     metaDescription:
       "Sell corrugated cardboard and carton scrap in bulk from warehouses, retail stores and factories. One-time lots and scheduled pickups. Enquire now.",
     h1: "Cardboard and carton scrap",
@@ -404,7 +405,7 @@ export const materials: Material[] = [
     slug: "plastic-scrap",
     name: "Plastic Scrap",
     summary: "Plastic drums, crates, film, moulded parts, PET and industrial plastic waste.",
-    metaTitle: "Plastic Scrap Buyers — Drums, Crates, Film and Moulded Plastic",
+    metaTitle: "Plastic Scrap Rate & Buyers in Mumbai — Crates, Film, Moulded",
     metaDescription:
       "Sell plastic scrap in bulk: HDPE drums, crates, stretch film, moulded parts, PET and industrial plastic rejects. Share the type and quantity for a quotation.",
     h1: "Plastic scrap",
@@ -452,7 +453,7 @@ export const materials: Material[] = [
     slug: "e-waste",
     name: "E-Waste",
     summary: "Computers, IT equipment, electronics and electrical appliances — handled under India's e-waste rules.",
-    metaTitle: "E-Waste Disposal — Computers, IT Equipment and Electronics",
+    metaTitle: "E-Waste Collection in Mumbai — Computers, IT and Electronics",
     metaDescription:
       "Have old computers, IT equipment or electronics to dispose of? Learn how e-waste is handled under India's E-Waste Rules and enquire with Shree Hanuman Mart.",
     h1: "E-waste: computers, IT equipment and electronics",
@@ -500,7 +501,7 @@ export const materials: Material[] = [
     slug: "old-machinery",
     name: "Old Machinery",
     summary: "Disused, obsolete or non-working industrial machines, valued as equipment, parts or metal.",
-    metaTitle: "Old Machinery Scrap — Sell Disused and Non-Working Machines",
+    metaTitle: "Old Machinery Scrap Buyers in Mumbai — Disused Machines",
     metaDescription:
       "Sell old or non-working machinery: lathes, presses, compressors, generators, pumps and production machines. Share make, model and photos for a quotation.",
     h1: "Old machinery",
@@ -547,7 +548,7 @@ export const materials: Material[] = [
     slug: "electrical-scrap",
     name: "Electrical Scrap",
     summary: "Motors, cables, panels, transformers, switchgear and electrical fittings.",
-    metaTitle: "Electrical Scrap Buyers — Motors, Cables, Panels and Switchgear",
+    metaTitle: "Electrical Scrap Buyers in Mumbai — Motors, Panels, Switchgear",
     metaDescription:
       "Sell electrical scrap: motors, cables, distribution panels, switchgear, transformers and fittings from factories and buildings. Request a bulk quotation.",
     h1: "Electrical scrap",
@@ -595,7 +596,7 @@ export const materials: Material[] = [
     slug: "office-furniture",
     name: "Office Furniture",
     summary: "Workstations, chairs, steel almirahs, filing cabinets and conference furniture.",
-    metaTitle: "Old Office Furniture Buyers — Workstations, Chairs and Almirahs",
+    metaTitle: "Office Furniture Scrap Buyers in Mumbai — Workstations, Chairs",
     metaDescription:
       "Sell or clear old office furniture: workstations, chairs, steel almirahs, filing cabinets, lockers and conference tables. Request an office clearance quotation.",
     h1: "Old office furniture",
@@ -639,3 +640,5 @@ export const materials: Material[] = [
     published: true,
   },
 ];
+
+export const materials: Material[] = [...coreMaterials, ...itemMaterials];

@@ -8,7 +8,7 @@ export const generalFaqs: { group: string; items: Faq[] }[] = [
       {
         question: "What kinds of scrap does Shree Hanuman Mart buy?",
         answer:
-          "Metal scrap (iron, steel, copper, aluminium, brass and stainless steel), raddi — newspapers, notebooks, paper and cardboard — plastic, glass bottles, old furniture and wooden items, electrical scrap and old machinery. Old electronics fall under India's E-Waste Rules, so please tell us what you have before handing it over.",
+          "Metal scrap (iron, steel, copper, aluminium, brass and stainless steel), raddi — newspapers, notebooks, paper and cardboard — plastic, glass bottles, old ACs, fridges and washing machines, batteries, computers, old furniture and wooden items, electrical scrap and old machinery. Old electronics fall under India's E-Waste Rules, so please tell us what you have before handing it over.",
       },
       {
         question: "Do you publish scrap rates?",
