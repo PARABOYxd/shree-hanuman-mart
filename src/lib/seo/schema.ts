@@ -1,5 +1,8 @@
 import { absoluteUrl, getSiteUrl, mapsUrl, siteConfig } from "@/config/site";
 import type { BlogPost } from "@/types/blog";
+import type { Faq } from "@/types/catalog";
+import { getPublishedMaterials, getPublishedServices } from "@/lib/catalog";
+import { featuredLocalities, getPublishedCities, localitiesInCity } from "@/lib/pseo";
 import type { Material, Service } from "@/types/catalog";
 import type { City } from "@/types/location";
 
@@ -27,7 +30,6 @@ export function organizationSchema(): JsonLd {
     logo: absoluteUrl("/logo.png"),
     description: siteConfig.description,
     telephone: siteConfig.contact.phone,
-    ...(siteConfig.primaryCity ? { areaServed: { "@type": "City", name: siteConfig.primaryCity } } : {}),
     ...(siteConfig.contact.email ? { email: siteConfig.contact.email } : {}),
     contactPoint: [
       {
@@ -38,7 +40,35 @@ export function organizationSchema(): JsonLd {
       },
     ],
     ...(sameAs.length ? { sameAs } : {}),
+    slogan: "Bulk scrap buying and complete clearance in Mumbai",
+    knowsLanguage: ["en", "hi", "mr"],
+    knowsAbout: [
+      "scrap buying",
+      "raddi (paper scrap)",
+      "bhangar (metal scrap)",
+      ...getPublishedMaterials().map((m) => m.name.toLowerCase()),
+      "office clearance",
+      "property clearance",
+    ],
+    hasOfferCatalog: {
+      "@type": "OfferCatalog",
+      name: "Scrap buying and clearance services",
+      itemListElement: getPublishedServices().map((s) => ({
+        "@type": "Offer",
+        itemOffered: { "@type": "Service", name: s.name, url: absoluteUrl(`/services/${s.slug}`) },
+      })),
+    },
   };
+
+  // Areas actually served (only published, verified ones).
+  const areas = getPublishedCities().flatMap((c) => [
+    { "@type": "City", name: c.name },
+    ...[...featuredLocalities(c.slug), ...localitiesInCity(c.slug).filter((l) => !l.featured)].map((l) => ({
+      "@type": "Place",
+      name: `${l.name}, ${c.name}`,
+    })),
+  ]);
+  if (areas.length) base.areaServed = areas;
 
   // LocalBusiness fields are only emitted once a real address is configured.
   if (siteConfig.address) {
@@ -114,6 +144,19 @@ export function articleSchema(post: BlogPost): JsonLd {
     publisher: { "@id": orgId() },
     mainEntityOfPage: absoluteUrl(`/blog/${post.slug}`),
     inLanguage: "en-IN",
+  };
+}
+
+/** Question-and-answer data that answer engines can quote directly. */
+export function faqSchema(faqs: Faq[]): JsonLd {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqs.map((f) => ({
+      "@type": "Question",
+      name: f.question,
+      acceptedAnswer: { "@type": "Answer", text: f.answer },
+    })),
   };
 }
 

@@ -5,6 +5,8 @@ import { siteConfig } from "@/config/site";
 import { buildMetadata } from "@/lib/seo/metadata";
 import { languagesForEnPath } from "@/lib/lang";
 import { HeroSection } from "@/components/sections/HeroSection";
+import { QuickAnswer } from "@/components/sections/QuickAnswer";
+import { businessSummary } from "@/lib/seo/llms";
 import { ServicesSection } from "@/components/sections/ServicesSection";
 import { MaterialsSection } from "@/components/sections/MaterialsSection";
 import { FeatureSplit, type Feature } from "@/components/sections/FeatureSplit";
@@ -64,6 +66,7 @@ export default function HomePage() {
   return (
     <>
       <HeroSection />
+      <QuickAnswer question={`Who is ${siteConfig.name}?`} answer={businessSummary()} />
       <ServicesSection />
       <MaterialsSection limit={8} className="border-t border-rule" />
       <FeatureSplit features={clearanceFeatures} title="Clearance services" />

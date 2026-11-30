@@ -8,6 +8,8 @@ import { featuredLocalities, getCity, getPublishedCities, localitiesByZone, mate
 import { ServicesSection } from "@/components/sections/ServicesSection";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { PageHero } from "@/components/sections/PageHero";
+import { QuickAnswer } from "@/components/sections/QuickAnswer";
+import { cityAnswer } from "@/lib/seo/answers";
 import { EnquirySection } from "@/components/sections/EnquirySection";
 import { FAQSection } from "@/components/sections/FAQSection";
 import { CTASection } from "@/components/sections/CTASection";
@@ -55,6 +57,7 @@ export default async function CityPage({ params }: PageProps<"/service-areas/[ci
         ]}
         topic={`scrap collection in ${city.name}`}
       />
+      <QuickAnswer {...cityAnswer(city)} />
       <section className="py-14 sm:py-18">
         <Container className="max-w-4xl space-y-5 text-lg leading-relaxed text-ink-soft">
           {city.localContent.slice(1).map((p) => (

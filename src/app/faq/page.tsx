@@ -5,6 +5,8 @@ import { PageHero } from "@/components/sections/PageHero";
 import { FaqList } from "@/components/sections/FAQSection";
 import { CTASection } from "@/components/sections/CTASection";
 import { Container } from "@/components/shared/Container";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { faqSchema } from "@/lib/seo/schema";
 
 export const metadata: Metadata = buildMetadata({
   title: "Frequently Asked Questions — Selling Scrap and Clearances",
@@ -33,6 +35,7 @@ export default function FaqPage() {
           ))}
         </Container>
       </section>
+      <JsonLd data={faqSchema(generalFaqs.flatMap((g) => g.items))} />
       <CTASection />
     </>
   );

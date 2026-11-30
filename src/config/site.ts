@@ -74,6 +74,8 @@ export type SiteConfig = {
   };
   /** Legal pages: last reviewed date (ISO). */
   legalLastUpdated: string;
+  /** Last material content update (ISO). Shown as "Updated …" and used in the sitemap. */
+  contentUpdated: string;
 };
 
 export const siteConfig: SiteConfig = {
@@ -134,6 +136,7 @@ export const siteConfig: SiteConfig = {
     eWasteRegistration: null, // TODO(owner): e-waste registration details, only if held.
   },
   legalLastUpdated: "2026-11-30",
+  contentUpdated: "2026-11-30",
 };
 
 /** Resolved canonical origin (env override, no trailing slash). */

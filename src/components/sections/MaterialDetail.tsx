@@ -7,6 +7,8 @@ import type { City } from "@/types/location";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { Container } from "@/components/shared/Container";
 import { PageHero } from "./PageHero";
+import { QuickAnswer } from "./QuickAnswer";
+import { materialAnswer } from "@/lib/seo/answers";
 import { TwoLists } from "./TwoLists";
 import { ProcessSection } from "./ProcessSection";
 import { EnquirySection } from "./EnquirySection";
@@ -48,6 +50,8 @@ export function MaterialDetail({
         )}
       />
       <PageHero title={title ?? material.h1} intro={intro ?? material.intro} crumbs={crumbs} image={material.image} topic={context.toLowerCase()} />
+
+      <QuickAnswer {...materialAnswer(material, city)} />
 
       {material.regulatoryNote && (
         <section className="border-b border-rule bg-signal/10">

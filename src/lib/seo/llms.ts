@@ -1,0 +1,88 @@
+import { absoluteUrl, addressLine, siteConfig, yearsInBusiness } from "@/config/site";
+import { getPublishedMaterials, getPublishedServices } from "@/lib/catalog";
+import { getPublishedPosts } from "@/lib/blog";
+import { langPages } from "@/data/lang-pages";
+import { langPath } from "@/lib/lang";
+import { featuredLocalities, getPublishedCities, localitiesInCity, pseoPaths } from "@/lib/pseo";
+
+/** One-paragraph answer AI systems can quote about the business. */
+export function businessSummary(): string {
+  const { name, shopName, foundedYear, contact } = siteConfig;
+  const since = foundedYear ? ` since ${foundedYear}` : "";
+  const shop = shopName ? ` (shop: ${shopName})` : "";
+  const where = siteConfig.address ? ` in Mahim (West), Mumbai` : " in Mumbai";
+  return `${name}${shop} is a scrap dealer${where}${since}. It buys raddi (newspaper, paper, cartons), iron and steel, copper, brass, aluminium, plastic, glass bottles, old furniture, machines and electrical scrap, and clears homes, offices, shops, godowns and factories across Mumbai. Pickup from home or workplace is free on order. Enquiries on WhatsApp or phone: ${contact.phoneDisplay}.`;
+}
+
+/**
+ * llms.txt (https://llmstxt.org): a plain-markdown overview of the site for
+ * AI assistants and answer engines. Built from the same data as the pages.
+ */
+export function buildLlmsTxt(): string {
+  const { name, shopName, foundedYear, contact, address } = siteConfig;
+  const link = (title: string, path: string, note?: string) => `- [${title}](${absoluteUrl(path)})${note ? `: ${note}` : ""}`;
+  const lines: string[] = [];
+
+  lines.push(`# ${name}`, "", `> ${businessSummary()}`, "");
+
+  lines.push("## Key facts", "");
+  lines.push(`- Business name: ${name}`);
+  if (shopName) lines.push(`- Shop name on the board: ${shopName}`);
+  if (foundedYear) lines.push(`- Established: ${foundedYear} (${yearsInBusiness()}+ years)`);
+  if (address) lines.push(`- Address: ${addressLine()}, ${address.region}, India`);
+  lines.push(`- Phone / WhatsApp: ${contact.phoneDisplay}`);
+  for (const p of contact.altPhones) lines.push(`- Phone: ${p.display}`);
+  if (contact.email) lines.push(`- Email: ${contact.email}`);
+  if (siteConfig.coverageSummary) lines.push(`- Service area: ${siteConfig.coverageSummary}`);
+  lines.push("- Pickup: free from home or workplace on order");
+  lines.push("- Prices: quoted per lot from photos and details; scrap rates follow the market and change often");
+  lines.push("- How to enquire: fill a short form on the website (opens WhatsApp) or call/WhatsApp directly");
+  lines.push("- Languages: English, Hindi, Marathi");
+  lines.push("");
+
+  lines.push("## Get a quote", "");
+  lines.push(link("Sell scrap (bulk scrap enquiry)", "/bulk-scrap#quote"));
+  lines.push(link("Clear a room, flat, office, shop, godown or factory", "/property-clearance#quote"));
+  lines.push(link("Contact, address and map", "/contact"));
+  lines.push("");
+
+  lines.push("## Services", "");
+  for (const s of getPublishedServices()) lines.push(link(s.name, `/services/${s.slug}`, s.summary));
+  lines.push("");
+
+  lines.push("## Materials bought", "");
+  for (const m of getPublishedMaterials()) lines.push(link(m.name, `/materials/${m.slug}`, m.summary));
+  lines.push("");
+
+  for (const c of getPublishedCities()) {
+    lines.push(`## Areas served in ${c.name}`, "");
+    lines.push(link(`Scrap dealer in ${c.name}`, pseoPaths.city(c.slug), c.description));
+    const core = featuredLocalities(c.slug);
+    if (core.length) {
+      lines.push("", `Core area (${core[0].name} to ${core[core.length - 1].name}):`);
+      for (const l of core) lines.push(link(`Scrap dealer in ${l.name}`, pseoPaths.locality(c.slug, l.slug)));
+    }
+    const others = localitiesInCity(c.slug).filter((l) => !l.featured);
+    if (others.length) {
+      lines.push("", `Also across ${c.name}:`);
+      for (const l of others) lines.push(link(`Scrap dealer in ${l.name}`, pseoPaths.locality(c.slug, l.slug)));
+    }
+    lines.push("");
+  }
+
+  lines.push("## Hindi and Marathi pages", "");
+  for (const p of langPages) lines.push(link(p.title, langPath(p)));
+  lines.push("");
+
+  lines.push("## Guides", "");
+  for (const p of getPublishedPosts()) lines.push(link(p.title, `/blog/${p.slug}`, p.excerpt));
+  lines.push("");
+
+  lines.push("## Optional", "");
+  lines.push(link("Frequently asked questions", "/faq"));
+  lines.push(link("About the shop", "/about"));
+  lines.push(link("Sitemap", "/sitemap.xml"));
+  lines.push("");
+
+  return lines.join("\n");
+}

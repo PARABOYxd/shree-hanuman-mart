@@ -1,6 +1,8 @@
 import { Plus } from "lucide-react";
 import type { Faq } from "@/types/catalog";
 import { Container } from "@/components/shared/Container";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { faqSchema } from "@/lib/seo/schema";
 import { SectionHeading } from "@/components/shared/SectionHeading";
 
 /** Native <details> accordion: accessible, no JavaScript, answers stay in the HTML. */
@@ -36,6 +38,7 @@ export function FAQSection({
         <SectionHeading id="faq-title" title={title} intro={intro} />
         <FaqList faqs={faqs} />
       </Container>
+      <JsonLd data={faqSchema(faqs)} />
     </section>
   );
 }

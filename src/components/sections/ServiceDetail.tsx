@@ -6,6 +6,8 @@ import type { City } from "@/types/location";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { Container } from "@/components/shared/Container";
 import { PageHero } from "./PageHero";
+import { QuickAnswer } from "./QuickAnswer";
+import { serviceAnswer } from "@/lib/seo/answers";
 import { TwoLists } from "./TwoLists";
 import { ProcessSection } from "./ProcessSection";
 import { EnquirySection } from "./EnquirySection";
@@ -48,6 +50,7 @@ export function ServiceDetail({
         topic={context.toLowerCase()}
         quoteLabel={service.form === "bulk" ? "Get a quotation" : "Get a clearance quote"}
       />
+      <QuickAnswer {...serviceAnswer(service, city)} />
       {localDetails && (
         <section className="border-b border-rule py-14 sm:py-18">
           <Container className="max-w-4xl">

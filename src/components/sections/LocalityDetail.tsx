@@ -6,6 +6,8 @@ import type { City, Locality } from "@/types/location";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { Container } from "@/components/shared/Container";
 import { PageHero } from "./PageHero";
+import { QuickAnswer } from "./QuickAnswer";
+import { localityAnswer } from "@/lib/seo/answers";
 import { ServicesSection } from "./ServicesSection";
 import { EnquirySection } from "./EnquirySection";
 import { FAQSection } from "./FAQSection";
@@ -46,6 +48,8 @@ export function LocalityDetail({ city, locality }: { city: City; locality: Local
         topic={`scrap collection in ${place}`}
         quoteLabel={locality.form === "property" ? "Get a clearance quote" : "Get a quotation"}
       />
+
+      <QuickAnswer {...localityAnswer(city, locality)} />
 
       <section className="py-14 sm:py-18" aria-labelledby="coverage-title">
         <Container className="grid gap-12 lg:grid-cols-[1.4fr_1fr] lg:gap-16">

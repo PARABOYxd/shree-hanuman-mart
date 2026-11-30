@@ -28,6 +28,47 @@ export const generalFaqs: { group: string; items: Faq[] }[] = [
     ],
   },
   {
+    // Questions taken from real Google autocomplete demand (Nov 2026). Answer first, no invented prices.
+    group: "Selling scrap in Mumbai",
+    items: [
+      {
+        question: "What is the scrap rate today in Mumbai?",
+        answer:
+          "Scrap rates in Mumbai change every day with metal and paper markets. Copper and brass fetch the highest rates, then aluminium and stainless steel, then iron and mild steel; raddi and cartons are priced by paper type. Your exact rate depends on grade, condition and quantity — send photos on WhatsApp for today's price for your lot.",
+      },
+      {
+        question: "What is the raddi rate in Mumbai?",
+        answer:
+          "The raddi rate in Mumbai depends on the type of paper — newspaper, white office paper, books and cartons are all priced differently — and on whether it is dry and free of plastic. Larger quantities, such as an office record room or a whole society, are easier to price well. Send the type and approximate kilos for a quote.",
+      },
+      {
+        question: "Is there a bhangarwala or kabadiwala near me in Mumbai who picks up from home?",
+        answer:
+          "Yes. Shree Hanuman Mart picks up raddi, bhangar, old furniture and appliances from homes and workplaces across Mumbai, and pickup is free on order. The shop has been on Mogal Lane, Mahim (West) since 1998. Tap what you want to sell on the website or WhatsApp a photo to book.",
+      },
+      {
+        question: "Do you buy old wooden furniture?",
+        answer:
+          "Yes, old furniture and wooden items are bought along with other scrap. Steel almirahs, racks and chair bases are valued by weight; furniture in good condition can be worth more. Particle-board furniture has little scrap value but can be cleared in the same visit. Send photos for a quote.",
+      },
+      {
+        question: "Do you buy old ACs, fridges and washing machines in Mumbai?",
+        answer:
+          "Yes. Old ACs, fridges, washing machines and coolers are bought, working or not. These appliances fall under India's E-Waste (Management) Rules, 2022, so tell us what you have and we will confirm how each item will be handled. Several appliances from one office or building can be collected together.",
+      },
+      {
+        question: "Where can I dispose of e-waste in Mumbai?",
+        answer:
+          "E-waste such as computers, laptops, printers, UPS units and phones must ultimately go to a registered recycler under the E-Waste (Management) Rules, 2022. List your items when you enquire and we will tell you clearly what we can take and which channel the rest needs. Wipe or remove data drives first.",
+      },
+      {
+        question: "Can I sell scrap online in Mumbai?",
+        answer:
+          "Yes. Fill the short form on this website — what you want to sell, your name and area — and WhatsApp opens with your details filled in. Send it with a few photos, get a price on the same chat, and book a free pickup. No app or account is needed.",
+      },
+    ],
+  },
+  {
     group: "Clearance and collection",
     items: [
       {
@@ -43,7 +84,7 @@ export const generalFaqs: { group: string; items: Faq[] }[] = [
       {
         question: "Which areas do you collect from?",
         answer:
-          "Share your pickup location and PIN code with your enquiry and we will confirm whether we can collect from your site.",
+          "All of Mumbai — South Mumbai, the Western Line up to Dahisar, the Central Line up to Mulund and the Harbour Line. Our core area is Lower Parel to Khar Road, and the shop is in Mahim (West). Just outside the city? Send your PIN code and we will confirm.",
       },
     ],
   },
@@ -69,11 +110,19 @@ export const generalFaqs: { group: string; items: Faq[] }[] = [
   },
 ];
 
+const byQuestion = (q: string): Faq => {
+  const f = generalFaqs.flatMap((g) => g.items).find((x) => x.question === q);
+  if (!f) throw new Error(`FAQ not found: ${q}`);
+  return f;
+};
+
+/** Homepage: the questions people search most (rates, pickup, online selling) first. */
 export const homepageFaqs: Faq[] = [
-  generalFaqs[0].items[0],
-  generalFaqs[0].items[1],
-  generalFaqs[0].items[2],
-  generalFaqs[1].items[0],
-  generalFaqs[1].items[2],
-  generalFaqs[2].items[0],
+  byQuestion("What is the scrap rate today in Mumbai?"),
+  byQuestion("Is there a bhangarwala or kabadiwala near me in Mumbai who picks up from home?"),
+  byQuestion("What kinds of scrap does Shree Hanuman Mart buy?"),
+  byQuestion("Can I sell scrap online in Mumbai?"),
+  byQuestion("Do you buy old ACs, fridges and washing machines in Mumbai?"),
+  byQuestion("Can you clear an entire property or premises?"),
+  byQuestion("Which areas do you collect from?"),
 ];
