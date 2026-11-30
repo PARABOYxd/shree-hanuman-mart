@@ -30,8 +30,8 @@ export default function robots(): MetadataRoute.Robots {
   }
   return {
     rules: [
-      { userAgent: AI_AND_SEARCH_BOTS, allow: "/", disallow: ["/thank-you"] },
-      { userAgent: "*", allow: "/", disallow: ["/thank-you"] },
+      { userAgent: AI_AND_SEARCH_BOTS, allow: "/", disallow: ["/thank-you", "/go/", "/review"] },
+      { userAgent: "*", allow: "/", disallow: ["/thank-you", "/go/", "/review"] },
     ],
     sitemap: absoluteUrl("/sitemap.xml"),
   };

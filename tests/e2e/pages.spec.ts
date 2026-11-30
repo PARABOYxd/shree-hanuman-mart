@@ -118,6 +118,16 @@ test("rates page stays hidden until real rates are entered", async ({ page }) =>
   expect(res?.status()).toBe(404);
 });
 
+test("print short links redirect to WhatsApp and Google", async ({ request }) => {
+  const board = await request.get("/go/board", { maxRedirects: 0 });
+  expect(board.status()).toBe(307);
+  expect(decodeURIComponent(board.headers()["location"])).toContain("Scanned the QR on your shop board");
+  const review = await request.get("/review", { maxRedirects: 0 });
+  expect(review.status()).toBe(307);
+  expect(review.headers()["location"]).toMatch(/^https:\/\/(www\.google\.com|g\.page)/);
+  expect((await request.get("/go/unknown")).status()).toBe(404);
+});
+
 test("legacy URLs redirect permanently", async ({ request }) => {
   const res = await request.get("/about-us", { maxRedirects: 0 });
   expect(res.status()).toBe(308);
