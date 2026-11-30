@@ -52,7 +52,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en-IN" className={`${heading.variable} ${body.variable}`}>
+    <html lang="en-IN" className={`${heading.variable} ${body.variable}`} suppressHydrationWarning>
       <body className="flex min-h-dvh flex-col antialiased">
         <Header />
         <main id="main" className="flex-1">

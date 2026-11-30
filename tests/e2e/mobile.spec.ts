@@ -15,6 +15,28 @@ test.describe("mobile layout", () => {
     await expect(page.getByRole("button", { name: "Open menu" })).toBeInViewport();
   });
 
+  test("Get a quote scrolls to the form on the same page, or opens the form page", async ({ page }) => {
+    await page.goto("/services/warehouse-clearance");
+    const bar = page.locator("div.fixed.bottom-0").filter({ hasText: "Get a quote" });
+    await bar.getByRole("link", { name: "Get a quote" }).click();
+    await expect(page).toHaveURL(/\/services\/warehouse-clearance#quote$/);
+    await expect(page.locator("#quote")).toHaveClass(/quote-flash/);
+    await expect(page.locator("#quote form")).toBeInViewport({ ratio: 0.1 });
+    await expect(page.locator("#quote-title")).toBeFocused();
+
+    await page.goto("/about");
+    await page.locator("div.fixed.bottom-0").getByRole("link", { name: "Get a quote" }).click();
+    await expect(page).toHaveURL(/\/bulk-scrap#quote$/);
+  });
+
+  test("bottom bar buttons share one style", async ({ page }) => {
+    await page.goto("/");
+    const bg = await page
+      .locator("div.fixed.bottom-0 a")
+      .evaluateAll((els) => els.map((e) => getComputedStyle(e).backgroundColor));
+    expect(new Set(bg).size).toBe(1);
+  });
+
   for (const width of widths) {
     test(`no horizontal overflow at ${width}px`, async ({ page }) => {
       await page.setViewportSize({ width, height: 800 });

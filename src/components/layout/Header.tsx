@@ -4,7 +4,8 @@ import { primaryNav, servicesMenu } from "@/config/navigation";
 import { siteConfig } from "@/config/site";
 import { Container } from "@/components/shared/Container";
 import { Logo } from "@/components/shared/Logo";
-import { ButtonLink } from "@/components/shared/Button";
+import { ButtonLink, buttonClass } from "@/components/shared/Button";
+import { QuoteLink } from "@/components/shared/QuoteLink";
 import { MobileNavigation } from "./MobileNavigation";
 
 export function Header() {
@@ -89,9 +90,7 @@ export function Header() {
             </ButtonLink>
           </span>
           <span className="hidden lg:block">
-            <ButtonLink href="/bulk-scrap#quote" variant="secondary">
-              Get a quote
-            </ButtonLink>
+            <QuoteLink className={buttonClass("secondary")}>Get a quote</QuoteLink>
           </span>
           <a
             href={`tel:${siteConfig.contact.phone}`}
