@@ -85,7 +85,8 @@ export const siteConfig: SiteConfig = {
   tagline: "Bulk scrap buying and complete clearance",
   description:
     "Shree Hanuman Mart buys bulk scrap and clears factories, warehouses, godowns, offices, shops and residential properties. Request a quotation on WhatsApp or by phone.",
-  url: "https://www.shreehanumanmart.in", // TODO(owner): buy and confirm the production domain (.in / .com).
+  // Primary domain (bought Nov 2026). shreehanumanmart.org and .online redirect here at the DNS/Vercel level.
+  url: "https://www.shreehanumanmart.com",
   locale: "en_IN",
   contact: {
     whatsapp: "919821816308",

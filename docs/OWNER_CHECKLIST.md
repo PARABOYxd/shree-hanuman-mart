@@ -6,7 +6,7 @@ The website does not invent business facts. Everything below is either missing o
 
 | # | Item | Where | Current state |
 |---|---|---|---|
-| 1 | Production domain | `site.ts` → `url`, and `NEXT_PUBLIC_SITE_URL` | Placeholder `https://www.shreehanumanmart.in` |
+| 1 | Production domain | `site.ts` → `url`, and `NEXT_PUBLIC_SITE_URL` | **Done:** `https://www.shreehanumanmart.com` (.org and .online redirect to it). Connect in Vercel and turn on auto-renewal |
 | 2 | Calls go to the same number as WhatsApp (+91 98218 16308)? | `site.ts` → `contact.phone` | Assumed yes |
 | 3 | The four "Why Shree Hanuman Mart" commitments are true in practice | `site.ts` → `commitments` | Drafted, unconfirmed |
 | 4 | Every service listed is actually offered | `data/services.ts` → `published` | All 12 published |

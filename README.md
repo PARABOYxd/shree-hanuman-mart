@@ -72,7 +72,7 @@ tests/unit, tests/integration, tests/e2e
 
 1. Push the repository to GitHub and import it in Vercel. The framework preset is Next.js and no build settings need changing.
 2. Set environment variables, all optional:
-   - `NEXT_PUBLIC_SITE_URL`: the production domain, e.g. `https://www.shreehanumanmart.in`
+   - `NEXT_PUBLIC_SITE_URL`: the production domain, `https://www.shreehanumanmart.com`
    - `NEXT_PUBLIC_GA_ID`: GA4 measurement ID. Leaving it empty disables analytics and the cookie banner.
    - `NEXT_PUBLIC_GSC_VERIFICATION`: Search Console HTML-tag token
 3. **Domain**: in Vercel, open Project → Settings → Domains, add the apex and `www` domains, and set the DNS records Vercel shows at your registrar. Choose one canonical host (for example `www`) and redirect the other to it. Make sure `NEXT_PUBLIC_SITE_URL` matches the canonical host.
