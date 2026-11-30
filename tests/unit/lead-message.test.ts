@@ -1,0 +1,74 @@
+import { describe, expect, it } from "vitest";
+import { siteConfig } from "@/config/site";
+import {
+  bulkScrapMessage,
+  generateReference,
+  propertyClearanceMessage,
+  whatsappIntro,
+  whatsappUrl,
+} from "@/lib/leads/message";
+import type { BulkScrapLead } from "@/schemas/lead.schema";
+
+const lead: BulkScrapLead = {
+  name: "Ravi Kumar",
+  scrapTypes: ["copper", "raddi"],
+  area: "MIDC Bhosari",
+  quantity: "3 tonnes",
+  details: "",
+};
+
+describe("generateReference", () => {
+  it("is date-stamped and uses an unambiguous alphabet", () => {
+    const ref = generateReference(new Date(2026, 10, 30), () => 0);
+    expect(ref).toBe("SHM-261130-AAAA");
+    for (let i = 0; i < 50; i++) expect(generateReference()).toMatch(/^SHM-\d{6}-[A-HJ-NP-Z2-9]{4}$/);
+  });
+});
+
+describe("bulkScrapMessage", () => {
+  const msg = bulkScrapMessage(lead, {
+    reference: "SHM-261130-ABCD",
+    sourcePage: "/services/bulk-scrap-buying",
+    context: "Bulk Scrap Buying",
+    utm: { utm_source: "google", utm_campaign: "copper" },
+  });
+
+  it("includes labelled fields, reference, source page and campaign", () => {
+    expect(msg).toContain(`Hello ${siteConfig.name}, I want to sell scrap.`);
+    expect(msg).toContain("*Name:* Ravi Kumar");
+    expect(msg).toContain("*Scrap:* Copper / Brass, Raddi / Paper / Carton");
+    expect(msg).toContain("*Approx quantity:* 3 tonnes");
+    expect(msg).toContain("*Area:* MIDC Bhosari");
+    expect(msg).toContain("Ref: SHM-261130-ABCD");
+    expect(msg).toContain("Page: /services/bulk-scrap-buying (Bulk Scrap Buying)");
+    expect(msg).toContain("Campaign: source=google, campaign=copper");
+  });
+
+  it("omits empty optional fields", () => {
+    expect(msg).not.toContain("*Details:*");
+  });
+});
+
+describe("propertyClearanceMessage", () => {
+  it("uses human labels for the place", () => {
+    const msg = propertyClearanceMessage(
+      { name: "Asha", propertyType: "godown", area: "Bhiwandi", details: "Old cartons and racks" },
+      { reference: "SHM-1", sourcePage: "/property-clearance" },
+    );
+    expect(msg).toContain("I need a place cleared.");
+    expect(msg).toContain("*Place:* Godown / Warehouse");
+    expect(msg).toContain("*Details:* Old cartons and racks");
+  });
+});
+
+describe("whatsappUrl", () => {
+  it("targets the configured number and encodes the message", () => {
+    const url = whatsappUrl("Hi & bye\nline");
+    expect(url).toBe(`https://wa.me/${siteConfig.contact.whatsapp}?text=Hi%20%26%20bye%0Aline`);
+    expect(siteConfig.contact.whatsapp).toBe("919821816308");
+  });
+
+  it("builds a topic-specific opener", () => {
+    expect(whatsappIntro("copper scrap")).toContain("copper scrap");
+  });
+});

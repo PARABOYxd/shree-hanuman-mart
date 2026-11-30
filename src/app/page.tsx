@@ -1,0 +1,78 @@
+import type { Metadata } from "next";
+import { images } from "@/data/images";
+import { homepageFaqs } from "@/data/faqs";
+import { siteConfig } from "@/config/site";
+import { buildMetadata } from "@/lib/seo/metadata";
+import { languagesForEnPath } from "@/lib/lang";
+import { HeroSection } from "@/components/sections/HeroSection";
+import { ServicesSection } from "@/components/sections/ServicesSection";
+import { MaterialsSection } from "@/components/sections/MaterialsSection";
+import { FeatureSplit, type Feature } from "@/components/sections/FeatureSplit";
+import { ProcessSection } from "@/components/sections/ProcessSection";
+import { TrustSection } from "@/components/sections/TrustSection";
+import { EnquirySection } from "@/components/sections/EnquirySection";
+import { FAQSection } from "@/components/sections/FAQSection";
+import { ServiceAreaSection } from "@/components/sections/ServiceAreaSection";
+import { CTASection } from "@/components/sections/CTASection";
+
+export const metadata: Metadata = buildMetadata({
+  title: `${siteConfig.name} — Bulk Scrap Dealer & Clearance Services in Mumbai`,
+  absoluteTitle: true,
+  description:
+    "Mumbai scrap dealer since 1998, Mahim (W). Sell metal, raddi, plastic and machinery in bulk, or clear offices, shops, godowns and flats. Free pickup on order.",
+  path: "/",
+  image: images.scrapYardGrab,
+  languages: languagesForEnPath("/"),
+});
+
+const clearanceFeatures: Feature[] = [
+  {
+    id: "industrial",
+    title: "Industrial and commercial clearance",
+    body: "Retired machines, process scrap, old racking and years of maintenance waste turned back into floor space and value. Quoted as one job, planned around your production.",
+    points: ["Disused machinery and equipment", "Offcuts, turnings and rejects", "Electrical panels, motors and cable", "One-time lots or regular pickups"],
+    image: images.factoryInterior,
+    link: { label: "Factory scrap clearance", href: "/services/factory-scrap-clearance" },
+  },
+  {
+    id: "warehouse",
+    title: "Warehouse and godown clearance",
+    body: "Dead stock, damaged goods, cartons, pallets and racking cleared from bays and storerooms — partly or completely, including ahead of a lease handover.",
+    points: ["Pallet racking and shelving", "Cartons, film and packaging", "Old or unsellable stock", "Planned around dock and lease dates"],
+    image: images.godownStock,
+    link: { label: "Warehouse clearance", href: "/services/warehouse-clearance" },
+  },
+  {
+    id: "office",
+    title: "Office and shop clearance",
+    body: "Workstations, almirahs, electricals, files, counters and display fixtures removed during moves, closures and refits, within building and market rules.",
+    points: ["Furniture and steel storage", "Aluminium partitions and frames", "Counters, racks and signage", "Goods-lift and loading-time planning"],
+    image: images.officeWorkstations,
+    link: { label: "Office scrap clearance", href: "/services/office-scrap-clearance" },
+  },
+  {
+    id: "property",
+    title: "Room and complete property clearance",
+    body: "A single storeroom or an entire flat, house or building emptied before a sale, a new tenancy or redevelopment, with the recyclable material bought in the process.",
+    points: ["Storerooms, terraces and garages", "Flats, houses and buildings", "Appliances, furniture and fittings", "Clearance to your deadline"],
+    image: images.packedRoom,
+    link: { label: "Property clearance", href: "/services/property-clearance" },
+  },
+];
+
+export default function HomePage() {
+  return (
+    <>
+      <HeroSection />
+      <ServicesSection />
+      <MaterialsSection limit={8} className="border-t border-rule" />
+      <FeatureSplit features={clearanceFeatures} title="Clearance services" />
+      <ProcessSection tone="light" intro="A straightforward process from first message to collection." />
+      <TrustSection />
+      <EnquirySection form="bulk" context="Homepage" />
+      <FAQSection faqs={homepageFaqs} intro="Short answers to what most people ask before selling scrap or booking a clearance." />
+      <ServiceAreaSection />
+      <CTASection />
+    </>
+  );
+}

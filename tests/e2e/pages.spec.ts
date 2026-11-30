@@ -1,0 +1,167 @@
+import { expect, test } from "@playwright/test";
+import { services } from "../../src/data/services";
+import { materials } from "../../src/data/materials";
+
+const WA = "https://wa.me/919821816308";
+
+test("homepage loads with the primary heading and conversion actions", async ({ page }) => {
+  const res = await page.goto("/");
+  expect(res?.status()).toBe(200);
+  await expect(page).toHaveTitle(/Shree Hanuman Mart/);
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("Bulk scrap selling");
+  await expect(page.locator("#quote form")).toBeVisible();
+});
+
+test("navigation works", async ({ page, isMobile }) => {
+  await page.goto("/");
+  if (isMobile) {
+    await page.getByRole("button", { name: "Open menu" }).click();
+    await page.getByRole("navigation", { name: "Mobile" }).getByRole("link", { name: "Contact" }).click();
+    await expect(page).toHaveURL(/\/contact$/);
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Contact us");
+  } else {
+    const nav = page.getByRole("navigation", { name: "Main" });
+    await nav.getByRole("link", { name: "Services" }).hover();
+    await nav.getByRole("link", { name: "Warehouse Clearance" }).click();
+    await expect(page).toHaveURL(/\/services\/warehouse-clearance$/);
+    await nav.getByRole("link", { name: "Materials We Buy" }).click();
+    await expect(page).toHaveURL(/\/materials$/);
+  }
+});
+
+test("all service pages load", async ({ request }) => {
+  for (const s of services.filter((x) => x.published)) {
+    const res = await request.get(`/services/${s.slug}`);
+    expect(res.status(), s.slug).toBe(200);
+    expect(await res.text()).toContain(s.h1.replace(/&/g, "&amp;"));
+  }
+});
+
+test("all material pages load", async ({ request }) => {
+  for (const m of materials.filter((x) => x.published)) {
+    const res = await request.get(`/materials/${m.slug}`);
+    expect(res.status(), m.slug).toBe(200);
+  }
+});
+
+test("WhatsApp CTAs open the configured number", async ({ page }) => {
+  await page.goto("/services/bulk-scrap-buying");
+  const links = page.locator('a[href^="https://wa.me/"]');
+  expect(await links.count()).toBeGreaterThan(2);
+  for (const href of await links.evaluateAll((els) => els.map((e) => e.getAttribute("href")))) {
+    expect(href?.startsWith(WA)).toBe(true);
+  }
+  await expect(page.locator('a[href="tel:+919821816308"]').first()).toBeAttached();
+});
+
+test("invalid routes return 404", async ({ page }) => {
+  for (const path of ["/does-not-exist", "/services/not-a-service", "/materials/gold", "/service-areas/pune", "/service-areas/mumbai/andheri", "/scrap-buyers/mumbai/brass-scrap"]) {
+    const res = await page.goto(path);
+    expect(res?.status(), path).toBe(404);
+  }
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("This page could not be found");
+});
+
+test("Mumbai and its localities are published and linked", async ({ page }) => {
+  const res = await page.goto("/service-areas/mumbai");
+  expect(res?.status()).toBe(200);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Scrap buying and clearance in Mumbai");
+  await expect(page.getByRole("heading", { name: "Core area: Lower Parel to Khar" })).toBeVisible();
+  for (const area of ["Andheri East", "Kurla", "Chembur", "Fort & Nariman Point"]) {
+    await expect(page.locator("main").getByRole("link", { name: area, exact: true })).toBeVisible();
+  }
+  await page.locator("main").getByRole("link", { name: /^Bandra/ }).first().click();
+  await expect(page).toHaveURL(/\/service-areas\/mumbai\/bandra$/);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Scrap buyers and clearance in Bandra");
+  await expect(page.getByText("Bandra Kurla Complex (BKC)")).toBeVisible();
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", /\/service-areas\/mumbai\/bandra$/);
+  await expect(page.getByRole("link", { name: "Scrap buyers in Mahim" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Scrap buyers in Khar" })).toBeVisible();
+});
+
+test("Mumbai service and material pages are published", async ({ request }) => {
+  for (const path of ["/service-areas/mumbai/office-scrap-clearance", "/service-areas/mumbai/andheri-east", "/scrap-buyers/mumbai", "/scrap-buyers/mumbai/paper-scrap"]) {
+    expect((await request.get(path)).status(), path).toBe(200);
+  }
+  const res = await request.get("/service-areas/mumbai/copper-scrap", { maxRedirects: 0 });
+  expect(res.status()).toBe(308);
+  expect(res.headers()["location"]).toBe("/scrap-buyers/mumbai/copper-scrap");
+});
+
+test("Hindi and Marathi pages are served with the right language and hreflang", async ({ page }) => {
+  await page.goto("/hi/kabadiwala-near-me");
+  await expect(page.locator('[lang="hi-IN"]').first()).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("कबाड़ी वाला");
+  await expect(page.locator('link[rel="alternate"][hreflang="mr-IN"]')).toHaveAttribute("href", /\/mr\/bhangarwala-near-me$/);
+  const wa = await page.getByRole("link", { name: "WhatsApp करें" }).first().getAttribute("href");
+  expect(decodeURIComponent(wa ?? "")).toContain("नमस्ते Shree Hanuman Mart");
+
+  await page.goto("/mr");
+  await expect(page.locator('[lang="mr-IN"]').first()).toBeVisible();
+  await expect(page.locator('link[rel="alternate"][hreflang="en-IN"]')).toHaveAttribute("href", /^https?:\/\/[^/]+\/?$/);
+
+  await page.goto("/materials/copper-scrap");
+  await expect(page.locator('link[rel="alternate"][hreflang="hi-IN"]')).toHaveAttribute("href", /\/hi\/copper-scrap$/);
+});
+
+test("shop details appear on the contact page with a map", async ({ page }) => {
+  await page.goto("/contact");
+  await expect(page.getByText("Shree Hanuman Metal & Paper Mart").first()).toBeVisible();
+  await expect(page.getByText(/Mogal Lane/).first()).toBeVisible();
+  await expect(page.getByText(/Since 1998/).first()).toBeVisible();
+  await expect(page.locator('a[href="tel:+919819027767"]').first()).toBeVisible();
+  await expect(page.locator('iframe[title*="Map"]')).toHaveAttribute("src", /400016/);
+});
+
+test("rates page stays hidden until real rates are entered", async ({ page }) => {
+  const res = await page.goto("/scrap-rates");
+  expect(res?.status()).toBe(404);
+});
+
+test("legacy URLs redirect permanently", async ({ request }) => {
+  const res = await request.get("/about-us", { maxRedirects: 0 });
+  expect(res.status()).toBe(308);
+  expect(res.headers()["location"]).toBe("/about");
+});
+
+test("SEO metadata and structured data are present", async ({ page }) => {
+  await page.goto("/services/warehouse-clearance");
+  await expect(page).toHaveTitle("Warehouse Clearance — Dead Stock, Racking and Packaging | Shree Hanuman Mart");
+  await expect(page.locator('meta[name="description"]')).toHaveAttribute("content", /warehouse/i);
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", /\/services\/warehouse-clearance$/);
+  await expect(page.locator('meta[property="og:title"]')).toHaveAttribute("content", /Warehouse Clearance/);
+  await expect(page.locator("h1")).toHaveCount(1);
+
+  const types = await page
+    .locator('script[type="application/ld+json"]')
+    .evaluateAll((els) => els.flatMap((e) => [JSON.parse(e.textContent ?? "null")].flat().map((d) => d["@type"])));
+  expect(types).toEqual(expect.arrayContaining(["RecyclingCenter", "WebSite", "Service", "BreadcrumbList"]));
+
+  await page.goto("/thank-you");
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
+});
+
+test("sitemap.xml lists published pages only", async ({ request }) => {
+  const res = await request.get("/sitemap.xml");
+  expect(res.status()).toBe(200);
+  const xml = await res.text();
+  expect(xml).toContain("/services/factory-scrap-clearance</loc>");
+  expect(xml).toContain("/materials/e-waste</loc>");
+  expect(xml).not.toContain("/thank-you");
+});
+
+test("robots.txt references the sitemap", async ({ request }) => {
+  const res = await request.get("/robots.txt");
+  expect(res.status()).toBe(200);
+  const body = await res.text();
+  expect(body).toMatch(/Sitemap: https?:\/\/.+\/sitemap\.xml/);
+  expect(body).toContain("Disallow: /thank-you");
+});
+
+test("security headers are sent", async ({ request }) => {
+  const res = await request.get("/");
+  const h = res.headers();
+  expect(h["content-security-policy"]).toContain("frame-ancestors 'none'");
+  expect(h["x-content-type-options"]).toBe("nosniff");
+  expect(h["x-powered-by"]).toBeUndefined();
+});

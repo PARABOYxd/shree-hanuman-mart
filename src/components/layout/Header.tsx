@@ -1,0 +1,109 @@
+import Link from "next/link";
+import { ChevronDown, Phone } from "lucide-react";
+import { primaryNav, servicesMenu } from "@/config/navigation";
+import { siteConfig } from "@/config/site";
+import { Container } from "@/components/shared/Container";
+import { Logo } from "@/components/shared/Logo";
+import { ButtonLink } from "@/components/shared/Button";
+import { MobileNavigation } from "./MobileNavigation";
+
+export function Header() {
+  const menu = servicesMenu();
+
+  return (
+    <header className="sticky top-0 z-40 border-b border-rule bg-paper/95 backdrop-blur supports-[backdrop-filter]:bg-paper/85">
+      <a
+        href="#main"
+        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:z-50 focus:bg-forest focus:px-4 focus:py-2 focus:text-paper"
+      >
+        Skip to content
+      </a>
+      <Container className="flex h-[4.5rem] items-center justify-between gap-3 sm:gap-6">
+        <Logo />
+
+        <nav aria-label="Main" className="hidden lg:block">
+          <ul className="flex items-center gap-1">
+            {primaryNav.map((item) =>
+              item.href === "/services" ? (
+                <li key={item.href} className="group relative">
+                  <Link
+                    href="/services"
+                    className="inline-flex items-center gap-1 px-3 py-2 text-[0.94rem] font-medium text-ink-soft hover:text-forest"
+                  >
+                    Services
+                    <ChevronDown
+                      className="size-4 transition-transform group-focus-within:rotate-180 group-hover:rotate-180"
+                      aria-hidden="true"
+                    />
+                  </Link>
+                  <div className="invisible absolute left-1/2 top-full z-50 w-[36rem] -translate-x-1/2 pt-2 opacity-0 transition-opacity duration-150 group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">
+                    <div className="grid grid-cols-2 gap-8 border border-rule bg-white p-7 shadow-[0_18px_40px_-24px_rgba(15,38,29,0.45)]">
+                      {menu.map((group) => (
+                        <div key={group.heading}>
+                          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-muted">{group.heading}</p>
+                          <ul className="mt-3 space-y-0.5">
+                            {group.links.map((l) => (
+                              <li key={l.href}>
+                                <Link href={l.href} className="block py-1.5 text-[0.94rem] text-ink hover:text-accent-strong">
+                                  {l.label}
+                                </Link>
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                      ))}
+                      <Link
+                        href="/services"
+                        className="col-span-2 border-t border-rule pt-4 text-sm font-semibold text-accent-strong hover:underline"
+                      >
+                        View all services
+                      </Link>
+                    </div>
+                  </div>
+                </li>
+              ) : (
+                <li key={item.href}>
+                  <Link href={item.href} className="px-3 py-2 text-[0.94rem] font-medium text-ink-soft hover:text-forest">
+                    {item.label}
+                  </Link>
+                </li>
+              ),
+            )}
+          </ul>
+        </nav>
+
+        <div className="flex items-center gap-2">
+          <a
+            href={`tel:${siteConfig.contact.phone}`}
+            data-placement="header"
+            className="hidden items-center gap-2 px-2 text-[0.94rem] font-semibold text-forest hover:text-accent-strong xl:inline-flex"
+          >
+            <Phone className="size-4" aria-hidden="true" />
+            {siteConfig.contact.phoneDisplay}
+          </a>
+          {/* Display is controlled by wrappers: ButtonLink's own inline-flex would override `hidden`. */}
+          <span className="hidden sm:block xl:hidden">
+            <ButtonLink href={`tel:${siteConfig.contact.phone}`} variant="primary" placement="header">
+              <Phone className="size-4" aria-hidden="true" />
+              Call now
+            </ButtonLink>
+          </span>
+          <span className="hidden lg:block">
+            <ButtonLink href="/bulk-scrap#quote" variant="secondary">
+              Get a quote
+            </ButtonLink>
+          </span>
+          <a
+            href={`tel:${siteConfig.contact.phone}`}
+            data-placement="header-mobile"
+            className="inline-flex size-11 items-center justify-center rounded-sm bg-accent text-white sm:hidden"
+            aria-label={`Call ${siteConfig.contact.phoneDisplay}`}
+          >
+            <Phone className="size-5" aria-hidden="true" />
+          </a>
+          <MobileNavigation primary={primaryNav} services={menu} />
+        </div>
+      </Container>
+    </header>
+  );
+}

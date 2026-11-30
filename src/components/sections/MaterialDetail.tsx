@@ -1,0 +1,105 @@
+import { CircleAlert } from "lucide-react";
+import type { Faq, Material } from "@/types/catalog";
+import type { Crumb } from "@/lib/seo/schema";
+import { serviceSchema } from "@/lib/seo/schema";
+import { resolveServices } from "@/lib/catalog";
+import type { City } from "@/types/location";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { Container } from "@/components/shared/Container";
+import { PageHero } from "./PageHero";
+import { TwoLists } from "./TwoLists";
+import { ProcessSection } from "./ProcessSection";
+import { EnquirySection } from "./EnquirySection";
+import { FAQSection } from "./FAQSection";
+import { RelatedLinks } from "./RelatedLinks";
+import { CTASection } from "./CTASection";
+
+const quoteSteps = [
+  { title: "Describe the material", body: "Type, form and an approximate weight or count. Mention anything attached or mixed in." },
+  { title: "Send photos", body: "Clear photos of the lot, and close-ups that show the grade and condition." },
+  { title: "Get a quotation", body: "We assess the grade and quantity and quote for the lot at current market conditions." },
+];
+
+export function MaterialDetail({
+  material,
+  path,
+  crumbs,
+  title,
+  intro,
+  extraFaqs = [],
+  city,
+}: {
+  material: Material;
+  path: string;
+  crumbs: Crumb[];
+  title?: string;
+  intro?: string[];
+  extraFaqs?: Faq[];
+  city?: City;
+}) {
+  const context = city ? `${material.name}, ${city.name}` : material.name;
+  return (
+    <>
+      <JsonLd
+        data={serviceSchema(
+          { name: `${material.name} buying`, metaDescription: material.metaDescription },
+          path,
+          city ? [city] : undefined,
+        )}
+      />
+      <PageHero title={title ?? material.h1} intro={intro ?? material.intro} crumbs={crumbs} image={material.image} topic={context.toLowerCase()} />
+
+      {material.regulatoryNote && (
+        <section className="border-b border-rule bg-signal/10">
+          <Container className="flex gap-4 py-7">
+            <CircleAlert className="mt-0.5 size-6 shrink-0 text-forest" aria-hidden="true" />
+            <div>
+              <h2 className="font-display text-lg font-bold text-ink">Regulated material</h2>
+              <p className="mt-1 max-w-3xl leading-relaxed text-ink-soft">{material.regulatoryNote}</p>
+            </div>
+          </Container>
+        </section>
+      )}
+
+      <TwoLists
+        left={{ title: "Common examples", items: material.examples }}
+        right={{ title: "Where it is usually found", items: material.foundIn }}
+      />
+
+      <section className="border-y border-rule bg-white py-16 sm:py-20">
+        <Container className="grid gap-12 md:grid-cols-2 md:gap-16">
+          <div>
+            <h2 className="text-2xl font-bold text-ink sm:text-[1.85rem]">What to share for a bulk quotation</h2>
+            <ol className="mt-6 space-y-3.5">
+              {material.bulkRequirements.map((r, i) => (
+                <li key={r} className="flex gap-4 leading-relaxed text-ink-soft">
+                  <span className="font-display font-bold tabular-nums text-accent-strong">{String(i + 1).padStart(2, "0")}</span>
+                  {r}
+                </li>
+              ))}
+            </ol>
+          </div>
+          <div>
+            <h2 className="text-2xl font-bold text-ink sm:text-[1.85rem]">What affects the value</h2>
+            <ul className="mt-6 space-y-3.5">
+              {material.valuationFactors.map((v) => (
+                <li key={v} className="border-l-2 border-accent pl-4 leading-relaxed text-ink-soft">
+                  {v}
+                </li>
+              ))}
+            </ul>
+            <p className="mt-6 text-[0.95rem] text-muted">
+              We do not publish rates. Scrap markets move often, so every lot is quoted on its actual grade and quantity.
+            </p>
+          </div>
+        </Container>
+      </section>
+
+      <ProcessSection steps={quoteSteps} title={`How to get a quotation for ${material.name.toLowerCase()}`} />
+      <EnquirySection form="bulk" context={context} defaults={{ scrapCategory: material.scrapCategory }} />
+      <FAQSection faqs={[...extraFaqs, ...material.faqs]} title={`${material.name}: common questions`} />
+      <RelatedLinks services={resolveServices(material.relatedServices)} materials={[]} />
+      <CTASection title={`Have ${material.name.toLowerCase()} to sell?`} quoteHref="#quote" quoteLabel="Fill in the quotation form" topic={context.toLowerCase()} />
+    </>
+  );
+}

@@ -1,0 +1,86 @@
+import { describe, expect, it } from "vitest";
+import { services } from "@/data/services";
+import { materials } from "@/data/materials";
+import { posts } from "@/data/blog";
+import { getMaterial, getService } from "@/lib/catalog";
+import { siteConfig } from "@/config/site";
+
+const all = [...services, ...materials];
+
+describe("catalogue integrity", () => {
+  it("contains all required service and material pages", () => {
+    expect(services.map((s) => s.slug).sort()).toEqual(
+      [
+        "bulk-scrap-buying",
+        "industrial-scrap-buying",
+        "factory-scrap-clearance",
+        "warehouse-clearance",
+        "godown-clearance",
+        "office-scrap-clearance",
+        "shop-clearance",
+        "room-clearance",
+        "property-clearance",
+        "old-machinery-buying",
+        "construction-scrap-clearance",
+        "commercial-scrap-collection",
+        "society-scrap-drive",
+        "annual-scrap-contract",
+      ].sort(),
+    );
+    expect(materials).toHaveLength(13);
+  });
+
+  it("has unique slugs across services and materials", () => {
+    const slugs = all.map((i) => i.slug);
+    expect(new Set(slugs).size).toBe(slugs.length);
+  });
+
+  it("has unique, reasonably sized titles and descriptions", () => {
+    const titles = [...all.map((i) => i.metaTitle), ...posts.map((p) => p.title)];
+    const descriptions = [...all.map((i) => i.metaDescription), ...posts.map((p) => p.description)];
+    expect(new Set(titles).size).toBe(titles.length);
+    expect(new Set(descriptions).size).toBe(descriptions.length);
+    for (const t of all.map((i) => i.metaTitle)) expect(t.length, t).toBeLessThanOrEqual(70);
+    for (const d of descriptions) {
+      expect(d.length, d).toBeGreaterThanOrEqual(70);
+      expect(d.length, d).toBeLessThanOrEqual(170);
+    }
+  });
+
+  it("only links to services and materials that exist", () => {
+    for (const s of services) {
+      for (const r of s.relatedServices) expect(getService(r), `${s.slug} → ${r}`).toBeDefined();
+      for (const r of s.relatedMaterials) expect(getMaterial(r), `${s.slug} → ${r}`).toBeDefined();
+    }
+    for (const m of materials) for (const r of m.relatedServices) expect(getService(r), `${m.slug} → ${r}`).toBeDefined();
+    for (const p of posts) {
+      for (const r of p.relatedServices) expect(getService(r)).toBeDefined();
+      for (const r of p.relatedMaterials) expect(getMaterial(r)).toBeDefined();
+    }
+  });
+
+  it("never publishes prices or rupee amounts", () => {
+    const text = JSON.stringify([services, materials, posts]);
+    expect(text).not.toMatch(/₹|\bRs\.?\s?\d|\bINR\b|per kg/i);
+  });
+
+  it("gives every image alt text", () => {
+    for (const i of all) expect(i.image.alt.length).toBeGreaterThan(10);
+  });
+
+  it("uses only owner-provided business facts", () => {
+    // From the shop board and Justdial listing supplied by the owner.
+    expect(siteConfig.address?.postalCode).toBe("400016");
+    expect(siteConfig.address?.streetAddress).toContain("Mogal Lane");
+    expect(siteConfig.foundedYear).toBe(1998);
+    expect(siteConfig.contact.whatsapp).toBe("919821816308");
+    // Still unknown — must not be invented.
+    expect(siteConfig.contact.email).toBeNull();
+    expect(siteConfig.businessHours).toBeNull();
+    expect(siteConfig.gstin).toBeNull();
+    expect(siteConfig.compliance.eWasteRegistration).toBeNull();
+    const ewaste = getMaterial("e-waste");
+    expect(ewaste?.regulatoryNote).toMatch(/E-Waste \(Management\) Rules, 2022/);
+    expect(ewaste?.regulatoryNote).not.toMatch(/authori[sz]ed|registered with/i);
+  });
+});

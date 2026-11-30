@@ -1,0 +1,68 @@
+import { describe, expect, it } from "vitest";
+import { langPages } from "@/data/lang-pages";
+import { getMaterial, getService } from "@/lib/catalog";
+import { langPath, languagesForEnPath, languagesForKey } from "@/lib/lang";
+import { getPublishedRates } from "@/lib/rates";
+import sitemap from "@/app/sitemap";
+import { getSiteUrl } from "@/config/site";
+
+describe("Hindi and Marathi pages", () => {
+  it("have unique paths, titles and descriptions", () => {
+    const paths = langPages.map(langPath);
+    expect(new Set(paths).size).toBe(paths.length);
+    expect(new Set(langPages.map((p) => p.title)).size).toBe(langPages.length);
+    expect(new Set(langPages.map((p) => p.description)).size).toBe(langPages.length);
+  });
+
+  it("are actually written in Devanagari", () => {
+    for (const p of langPages) expect(p.h1, p.slug).toMatch(/[ऀ-ॿ]/);
+  });
+
+  it("point to English pages that exist", () => {
+    for (const p of langPages) {
+      if (!p.enPath || p.enPath === "/") continue;
+      const [, kind, slug] = p.enPath.split("/");
+      expect(kind === "materials" ? getMaterial(slug) : getService(slug), p.enPath).toBeDefined();
+    }
+  });
+
+  it("produce reciprocal hreflang groups", () => {
+    for (const p of langPages) {
+      const group = languagesForKey(p.key);
+      expect(Object.values(group)).toContain(langPath(p));
+      // every member of the group must emit the same map
+      for (const [, href] of Object.entries(group)) {
+        const member = langPages.find((q) => langPath(q) === href);
+        if (member) expect(languagesForKey(member.key)).toEqual(group);
+        else expect(languagesForEnPath(href)).toEqual(group);
+      }
+    }
+    expect(languagesForEnPath("/")).toMatchObject({ "en-IN": "/", "hi-IN": "/hi", "mr-IN": "/mr", "x-default": "/" });
+  });
+
+  it("are listed in the sitemap", () => {
+    const urls = sitemap().map((e) => e.url);
+    expect(urls).toContain(`${getSiteUrl()}/hi/kabadiwala-near-me`);
+    expect(urls).toContain(`${getSiteUrl()}/mr/bhangarwala-near-me`);
+  });
+});
+
+describe("scrap rates gate", () => {
+  const now = new Date("2026-12-10T00:00:00Z");
+  const item = { materialSlug: "copper-scrap", grade: "Wire", min: 1, max: 2, unit: "kg" as const };
+
+  it("is hidden while no rates are entered (shipped state)", () => {
+    expect(getPublishedRates()).toBeNull();
+    expect(sitemap().some((e) => e.url.endsWith("/scrap-rates"))).toBe(false);
+  });
+
+  it("publishes recent rates", () => {
+    expect(getPublishedRates({ updatedAt: "2026-12-05", items: [item] }, now)).not.toBeNull();
+  });
+
+  it("hides stale or empty rates", () => {
+    expect(getPublishedRates({ updatedAt: "2026-11-01", items: [item] }, now)).toBeNull();
+    expect(getPublishedRates({ updatedAt: "2026-12-05", items: [] }, now)).toBeNull();
+    expect(getPublishedRates({ updatedAt: null, items: [item] }, now)).toBeNull();
+  });
+});

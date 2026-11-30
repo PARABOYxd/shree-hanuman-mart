@@ -1,0 +1,73 @@
+import type { ScrapCategory, PropertyType, BusinessType } from "@/schemas/lead.schema";
+
+export type ImageRef = {
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+};
+
+export type Faq = {
+  question: string;
+  answer: string;
+};
+
+export type Step = {
+  title: string;
+  body: string;
+};
+
+export type FormKind = "bulk" | "property";
+
+export type Service = {
+  slug: string;
+  name: string;
+  group: "buying" | "clearance";
+  /** One-line summary used in cards, listings and menus. */
+  summary: string;
+  metaTitle: string;
+  metaDescription: string;
+  h1: string;
+  intro: string[];
+  image: ImageRef;
+  audience: string[];
+  accepts: string[];
+  steps: Step[];
+  faqs: Faq[];
+  relatedServices: string[];
+  relatedMaterials: string[];
+  form: FormKind;
+  /** Pre-selected option in the enquiry form. */
+  formDefaults?: {
+    businessType?: BusinessType;
+    scrapCategory?: ScrapCategory;
+    propertyType?: PropertyType;
+  };
+  /**
+   * Publishing switch. When false the page 404s and disappears from
+   * navigation and the sitemap. Set to false for any service the business
+   * cannot currently deliver.
+   */
+  published: boolean;
+};
+
+export type Material = {
+  slug: string;
+  name: string;
+  summary: string;
+  metaTitle: string;
+  metaDescription: string;
+  h1: string;
+  intro: string[];
+  image: ImageRef;
+  examples: string[];
+  foundIn: string[];
+  bulkRequirements: string[];
+  valuationFactors: string[];
+  faqs: Faq[];
+  relatedServices: string[];
+  scrapCategory: ScrapCategory;
+  /** Shown prominently when handling is regulated (e.g. e-waste). */
+  regulatoryNote?: string;
+  published: boolean;
+};

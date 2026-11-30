@@ -1,0 +1,168 @@
+/**
+ * CENTRAL BUSINESS CONFIGURATION — the single source of truth for every
+ * business fact shown on the website.
+ *
+ * Rules:
+ * - Never invent values. Anything unknown stays `null` / empty and is marked TODO.
+ * - Components must read business details from here, never hardcode them.
+ * - Features that depend on a missing value (address → map + LocalBusiness
+ *   schema, email → mailto links, service areas → PSEO pages) switch
+ *   themselves off automatically while the value is missing.
+ */
+
+export type BusinessHours = {
+  /** e.g. "Monday – Saturday" */
+  days: string;
+  /** e.g. "9:00 AM – 7:00 PM" */
+  hours: string;
+};
+
+export type PostalAddress = {
+  streetAddress: string;
+  locality: string;
+  region: string;
+  postalCode: string;
+  country: "IN";
+};
+
+export type SiteConfig = {
+  name: string;
+  legalName: string | null;
+  /** Name on the shop board, if different from the brand. Emitted as schema alternateName. */
+  shopName: string | null;
+  /** Year the shop was established. Drives "Since …" and years-in-business copy. */
+  foundedYear: number | null;
+  tagline: string;
+  description: string;
+  /** Canonical origin. Overridden by NEXT_PUBLIC_SITE_URL at build time. */
+  url: string;
+  locale: string;
+  contact: {
+    /** E.164 without "+", used for wa.me links. */
+    whatsapp: string;
+    /** E.164 with "+", used for tel: links. */
+    phone: string;
+    /** Human-readable phone for display. */
+    phoneDisplay: string;
+    email: string | null;
+    /** Additional phone numbers shown on the contact page. */
+    altPhones: { phone: string; display: string }[];
+  };
+  address: PostalAddress | null;
+  primaryCity: string | null;
+  businessHours: BusinessHours | null;
+  gstin: string | null;
+  socialLinks: Partial<Record<"facebook" | "instagram" | "linkedin" | "youtube" | "googleBusiness", string>>;
+  /**
+   * Commitments the owner must confirm before launch. They are shown in the
+   * "Why Shree Hanuman Mart" section, so each one must be true in practice.
+   */
+  commitments: { title: string; body: string }[];
+  /**
+   * Plain-language description of where the business collects from, shown on
+   * the homepage and contact page. Keep it null until confirmed; the site then
+   * asks visitors to share their PIN code instead of listing areas.
+   */
+  coverageSummary: string | null;
+  compliance: {
+    /**
+     * Registration/authorisation under the E-Waste (Management) Rules, 2022,
+     * exactly as it should be displayed. While null, e-waste copy never implies
+     * authorisation and asks visitors to check with the business first.
+     */
+    eWasteRegistration: string | null;
+  };
+  /** Legal pages: last reviewed date (ISO). */
+  legalLastUpdated: string;
+};
+
+export const siteConfig: SiteConfig = {
+  name: "Shree Hanuman Mart",
+  legalName: null, // TODO(owner): registered legal entity name, if different.
+  // From the shop board and Justdial listing (Year of Establishment: 1998), provided by the owner.
+  shopName: "Shree Hanuman Metal & Paper Mart",
+  foundedYear: 1998,
+  tagline: "Bulk scrap buying and complete clearance",
+  description:
+    "Shree Hanuman Mart buys bulk scrap and clears factories, warehouses, godowns, offices, shops and residential properties. Request a quotation on WhatsApp or by phone.",
+  url: "https://www.shreehanumanmart.in", // TODO(owner): buy and confirm the production domain (.in / .com).
+  locale: "en_IN",
+  contact: {
+    whatsapp: "919821816308",
+    // TODO(owner): confirm that calls should go to the same number as WhatsApp.
+    phone: "+919821816308",
+    phoneDisplay: "+91 98218 16308",
+    email: null, // TODO(owner): business email address.
+    altPhones: [{ phone: "+919819027767", display: "+91 98190 27767" }],
+  },
+  // Shop address as printed on the shop board.
+  address: {
+    streetAddress: "Shop No. 1, Mogal Lane, Opp. United Industrial Estate, Mahim (West)",
+    locality: "Mumbai",
+    region: "Maharashtra",
+    postalCode: "400016",
+    country: "IN",
+  },
+  primaryCity: "Mumbai",
+  businessHours: null, // TODO(owner): working days and hours.
+  gstin: null, // TODO(owner): GSTIN, if it should be displayed.
+  socialLinks: {}, // TODO(owner): social profiles and Google Business Profile URL.
+  // TODO(owner): confirm each commitment below reflects how the business operates.
+  commitments: [
+    {
+      title: "A quotation before anything moves",
+      body: "You share the material, quantity and location. We come back with a quotation, and collection is planned only once you accept it.",
+    },
+    {
+      title: "Mixed loads in one enquiry",
+      body: "Metal, paper, plastic, furniture and machinery can be listed together. You do not need a separate buyer for each material.",
+    },
+    {
+      title: "Free pickup, planned around your site",
+      body: "Pickup from your home or workplace is free on order. Tell us your preferred date and any access limits such as loading hours, lift use or vehicle restrictions, and we plan around them.",
+    },
+    {
+      title: "Straight answers on what we can take",
+      body: "If an item needs a specialist or regulated channel, such as some categories of e-waste, we say so up front instead of collecting it anyway.",
+    },
+  ],
+  // Confirmed by the owner on 2026-11-30: all of Mumbai, core area Lower Parel to Khar Road.
+  coverageSummary:
+    "We collect across Mumbai — South Mumbai, the Western, Central and Harbour line suburbs — with Lower Parel to Khar Road as our core area. Just outside the city? Send your PIN code and we will confirm.",
+  compliance: {
+    eWasteRegistration: null, // TODO(owner): e-waste registration details, only if held.
+  },
+  legalLastUpdated: "2026-11-30",
+};
+
+/** Resolved canonical origin (env override, no trailing slash). */
+export function getSiteUrl(): string {
+  const fromEnv = process.env.NEXT_PUBLIC_SITE_URL?.trim();
+  const base = fromEnv && /^https?:\/\//.test(fromEnv) ? fromEnv : siteConfig.url;
+  return base.replace(/\/+$/, "");
+}
+
+export const whatsappBaseUrl = `https://wa.me/${siteConfig.contact.whatsapp}`;
+
+export function absoluteUrl(path = "/"): string {
+  return `${getSiteUrl()}${path.startsWith("/") ? path : `/${path}`}`;
+}
+
+/** Whole years in business, or null when the founding year is unknown. */
+export function yearsInBusiness(now: Date = new Date()): number | null {
+  return siteConfig.foundedYear ? now.getFullYear() - siteConfig.foundedYear : null;
+}
+
+/** Single-line postal address for display, or null. */
+export function addressLine(): string | null {
+  const a = siteConfig.address;
+  return a ? `${a.streetAddress}, ${a.locality} ${a.postalCode}` : null;
+}
+
+/** Google Maps search link for the shop address. */
+export function mapsUrl(): string | null {
+  const a = siteConfig.address;
+  if (!a) return null;
+  const q = [siteConfig.shopName, a.streetAddress, a.locality, a.postalCode].filter(Boolean).join(", ");
+  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
+}

@@ -1,0 +1,771 @@
+import type { Service } from "@/types/catalog";
+import { images } from "./images";
+
+/**
+ * Service catalogue. Every service listed here comes from the business brief.
+ * TODO(owner): review each service and set `published: false` for anything
+ * Shree Hanuman Mart cannot currently deliver. Unpublished services 404 and are
+ * removed from navigation, internal links and the sitemap automatically.
+ */
+export const services: Service[] = [
+  {
+    slug: "bulk-scrap-buying",
+    name: "Bulk Scrap Buying",
+    group: "buying",
+    summary: "Sell accumulated scrap by the tonne or truckload — metal, paper, plastic and mixed loads.",
+    metaTitle: "Bulk Scrap Buyers — Sell Scrap by the Tonne or Truckload",
+    metaDescription:
+      "Sell accumulated metal, paper, plastic and mixed scrap in bulk. Share the material, quantity and pickup location and get a quotation from Shree Hanuman Mart.",
+    h1: "Bulk scrap buying for businesses and large lots",
+    intro: [
+      "When scrap builds up in tonnes rather than kilos, selling it piece by piece to small buyers wastes time and usually means a lower overall return. Shree Hanuman Mart buys scrap in bulk, so a whole lot can be quoted, collected and settled as one transaction.",
+      "Tell us what you have, roughly how much of it, and where it is. We review the details and photos, quote for the lot and plan collection on a date that suits your site.",
+    ],
+    image: images.scrapBaleLift,
+    audience: [
+      "Manufacturers with production offcuts, rejects and process scrap",
+      "Warehouses and distributors holding damaged or dead stock",
+      "Contractors with surplus steel, pipes and fittings after a project",
+      "Businesses that have accumulated scrap over months or years",
+      "Property owners with a large one-time lot to sell",
+    ],
+    accepts: [
+      "Ferrous scrap: iron, mild steel, cast iron, structural sections",
+      "Non-ferrous scrap: copper, aluminium, brass, stainless steel",
+      "Paper, cardboard and packaging material",
+      "Plastic drums, crates, film and moulded items",
+      "Mixed loads containing several of the above",
+    ],
+    steps: [
+      { title: "Share the lot", body: "Send the material type, approximate quantity, pickup location and PIN code. Photos help us quote accurately." },
+      { title: "Review and quotation", body: "We review the details, ask any follow-up questions about grade or access, and send a quotation." },
+      { title: "Collection", body: "Once you accept, we agree a pickup date and plan the vehicle and loading for your site." },
+      { title: "Weighing and settlement", body: "Quantities are confirmed and payment is settled on the terms agreed in the quotation." },
+    ],
+    faqs: [
+      {
+        question: "What counts as a bulk scrap lot?",
+        answer:
+          "There is no fixed cut-off. As a guide, anything that needs a commercial vehicle to move — usually several hundred kilos and upwards — is worth listing as a bulk enquiry. If you are unsure, send the details and we will tell you.",
+      },
+      {
+        question: "Do I need to separate different materials before selling?",
+        answer:
+          "Not always. Mixed loads can be quoted, but separating high-value metals like copper and brass from iron usually improves the overall value of the lot. We can advise on what is worth separating for your material.",
+      },
+      {
+        question: "Can you give a price over the phone?",
+        answer:
+          "A firm figure depends on the grade, condition and quantity of the material, so we quote after seeing details or photos. Scrap rates move with metal markets, so quotations are valid for a limited period.",
+      },
+    ],
+    relatedServices: ["industrial-scrap-buying", "commercial-scrap-collection", "factory-scrap-clearance"],
+    relatedMaterials: ["iron-scrap", "copper-scrap", "aluminium-scrap", "cardboard-scrap"],
+    form: "bulk",
+    formDefaults: { scrapCategory: "mixed" },
+    published: true,
+  },
+  {
+    slug: "industrial-scrap-buying",
+    name: "Industrial Scrap Buying",
+    group: "buying",
+    summary: "Process scrap, offcuts, turnings and rejects bought from manufacturing and industrial units.",
+    metaTitle: "Industrial Scrap Buyers for Manufacturing Units",
+    metaDescription:
+      "Sell industrial scrap — offcuts, turnings, punching, rejected parts and process waste. Shree Hanuman Mart quotes for one-time lots and regular pickups.",
+    h1: "Industrial scrap buying for manufacturing units",
+    intro: [
+      "Manufacturing generates scrap every day: sheet offcuts, machining turnings, punching, rejected components, damaged dies and worn tooling. Left unmanaged, it takes up floor space and its value is never fully realised.",
+      "Shree Hanuman Mart buys industrial scrap from production units. We quote on the actual grade of your material — clean, segregated scrap is valued differently from mixed scrap — and can collect a single accumulated lot or set up a regular pickup.",
+    ],
+    image: images.metalParts,
+    audience: [
+      "Engineering, fabrication and machining units",
+      "Automotive component and auto-ancillary manufacturers",
+      "Electrical and electronics assembly units",
+      "Packaging, printing and plastics processors",
+      "Plant and maintenance teams disposing of worn equipment",
+    ],
+    accepts: [
+      "Sheet metal offcuts, punching and skeleton scrap",
+      "Machining turnings and borings (steel, brass, aluminium)",
+      "Rejected or obsolete components and finished goods",
+      "Worn tooling, dies, moulds and fixtures",
+      "Used motors, cables, panels and electrical fittings",
+      "Process packaging: drums, cartons, pallets and film",
+    ],
+    steps: [
+      { title: "Tell us your scrap streams", body: "List each type of scrap your unit generates and the approximate monthly or accumulated quantity." },
+      { title: "Grade assessment", body: "We review samples or photos to understand the grade, cleanliness and segregation of each stream." },
+      { title: "Quotation", body: "You receive a quotation for the current lot, and terms for regular collection if you need it." },
+      { title: "Scheduled collection", body: "Pickups are planned around your production and loading schedule." },
+    ],
+    faqs: [
+      {
+        question: "Do turnings and borings need to be dry?",
+        answer:
+          "Turnings with heavy coolant or oil content weigh more than the metal they contain, so they are valued lower. Draining or drying turnings before sale generally gives a better result. Tell us the condition when you enquire.",
+      },
+      {
+        question: "Can you collect scrap regularly instead of in one lot?",
+        answer:
+          "Yes, we can discuss a regular schedule — weekly, fortnightly or monthly — based on how much scrap your unit generates. See our commercial scrap collection service for details.",
+      },
+      {
+        question: "Can you provide documentation for our accounts?",
+        answer:
+          "Tell us what documentation your accounts or compliance team needs when you enquire, and we will confirm what we can provide for your transaction.",
+      },
+    ],
+    relatedServices: ["factory-scrap-clearance", "commercial-scrap-collection", "old-machinery-buying"],
+    relatedMaterials: ["steel-scrap", "brass-scrap", "aluminium-scrap", "stainless-steel-scrap"],
+    form: "bulk",
+    formDefaults: { businessType: "factory" },
+    published: true,
+  },
+  {
+    slug: "factory-scrap-clearance",
+    name: "Factory Scrap Clearance",
+    group: "clearance",
+    summary: "Clearing accumulated scrap, disused machinery and dead stock from factories and industrial units.",
+    metaTitle: "Factory Scrap Clearance — Clear Disused Plant and Stock",
+    metaDescription:
+      "Clear accumulated scrap, disused machinery, racks and dead stock from your factory. Plan a factory scrap clearance with Shree Hanuman Mart.",
+    h1: "Factory scrap clearance",
+    intro: [
+      "Factories collect scrap in corners, yards and storerooms: retired machines, old racking, damaged raw material, obsolete finished goods and years of maintenance waste. A clearance turns that unused space back into working space and converts the material into value.",
+      "Whether you are reorganising a shop floor, shifting premises or shutting down a line, we assess what is on site and quote for the clearance as one job.",
+    ],
+    image: images.factoryInterior,
+    audience: [
+      "Units relocating or consolidating to a new site",
+      "Factories closing a production line or the entire plant",
+      "Plants clearing yards and storerooms before an audit or expansion",
+      "Owners selling or leasing out an industrial shed",
+    ],
+    accepts: [
+      "Disused machinery and production equipment",
+      "Structural steel, sheds, mezzanines and platforms (on discussion)",
+      "Storage racks, bins, trolleys and pallets",
+      "Obsolete raw material and finished goods",
+      "Electrical panels, cabling and motors",
+      "Packaging waste and general recyclable scrap",
+    ],
+    steps: [
+      { title: "Site details", body: "Share the location, what needs clearing and any photos or a rough inventory." },
+      { title: "Site assessment", body: "For larger clearances we may ask for a site visit to understand quantities, access and any dismantling required." },
+      { title: "Quotation and plan", body: "You receive a quotation covering what we will take and how the clearance will be carried out." },
+      { title: "Clearance", body: "The work is carried out on the agreed dates, coordinated with your site team." },
+    ],
+    faqs: [
+      {
+        question: "Can you clear machinery that is still bolted down?",
+        answer:
+          "Tell us which machines are still installed and whether they need disconnection or dismantling. We will confirm what is involved before quoting. Electrical disconnection should be done by your own electrician or authorised contractor.",
+      },
+      {
+        question: "Can the clearance happen while the factory is running?",
+        answer:
+          "Often, yes. Let us know your production hours and loading bay availability so the clearance can be planned without disrupting work.",
+      },
+      {
+        question: "What happens to items that are not scrap?",
+        answer:
+          "If some machines or equipment still work, mention it. Working equipment can sometimes be valued above its scrap weight. Items we cannot take will be identified before work starts.",
+      },
+    ],
+    relatedServices: ["industrial-scrap-buying", "old-machinery-buying", "warehouse-clearance"],
+    relatedMaterials: ["old-machinery", "iron-scrap", "electrical-scrap"],
+    form: "property",
+    formDefaults: { propertyType: "factory" },
+    published: true,
+  },
+  {
+    slug: "warehouse-clearance",
+    name: "Warehouse Clearance",
+    group: "clearance",
+    summary: "Clearing dead stock, damaged goods, racking and packaging from warehouses and distribution centres.",
+    metaTitle: "Warehouse Clearance — Dead Stock, Racking and Packaging",
+    metaDescription:
+      "Clear dead stock, damaged goods, pallet racking and packaging from your warehouse. Get a warehouse clearance quotation from Shree Hanuman Mart.",
+    h1: "Warehouse clearance",
+    intro: [
+      "Warehouse space is expensive. Damaged goods, expired packaging, obsolete stock and surplus racking quietly occupy bays that could be earning money.",
+      "We clear warehouses partly or completely — from a few bays of dead stock to a full handover before your lease ends — and buy the recyclable material in the process.",
+    ],
+    image: images.warehouseAisle,
+    audience: [
+      "Warehouse operators freeing up bays for new inventory",
+      "Distributors and traders with damaged or unsellable stock",
+      "Businesses vacating a leased warehouse",
+      "3PL and logistics providers closing a client account",
+    ],
+    accepts: [
+      "Pallet racking, shelving and mezzanine storage (tell us if still assembled)",
+      "Damaged, obsolete or returned stock (material-dependent)",
+      "Corrugated cartons, stretch film and packaging",
+      "Wooden and plastic pallets",
+      "Material handling equipment: trolleys, cages, bins",
+      "Office furniture and electricals from warehouse offices",
+    ],
+    steps: [
+      { title: "Describe the warehouse", body: "Share the location, approximate area, and what needs clearing — photos of each bay are very helpful." },
+      { title: "Quotation", body: "We quote for the clearance and the material we buy, and confirm what (if anything) needs separate handling." },
+      { title: "Clearance schedule", body: "We agree dates that fit your dock availability and any lease deadline." },
+      { title: "Handover", body: "The agreed areas are cleared and the material is removed from site." },
+    ],
+    faqs: [
+      {
+        question: "Can you clear a warehouse before our lease ends?",
+        answer:
+          "Yes — tell us your handover date when you enquire so we can plan backwards from it. The earlier we know, the easier it is to schedule.",
+      },
+      {
+        question: "Do you take branded or packaged stock?",
+        answer:
+          "It depends on the product. Some brand owners require stock to be destroyed rather than resold. Let us know what the stock is and any conditions attached to it, and we will confirm how it can be handled.",
+      },
+      {
+        question: "Is pallet racking valuable as scrap?",
+        answer:
+          "Steel racking is sold by weight as ferrous scrap. Racking in good condition may be worth more than scrap value. Share photos and the number of bays.",
+      },
+    ],
+    relatedServices: ["godown-clearance", "bulk-scrap-buying", "commercial-scrap-collection"],
+    relatedMaterials: ["cardboard-scrap", "plastic-scrap", "steel-scrap"],
+    form: "property",
+    formDefaults: { propertyType: "godown" },
+    published: true,
+  },
+  {
+    slug: "godown-clearance",
+    name: "Godown Clearance",
+    group: "clearance",
+    summary: "Emptying godowns and storerooms of old stock, cartons, scrap and unused material.",
+    metaTitle: "Godown Clearance — Empty Old Stock and Scrap from Storerooms",
+    metaDescription:
+      "Empty your godown or storeroom of old stock, cartons, metal scrap and unused material. Request a godown clearance quotation from Shree Hanuman Mart.",
+    h1: "Godown clearance",
+    intro: [
+      "Godowns tend to fill up slowly — leftover stock from a past season, old cartons, broken fixtures, retired equipment — until there is no room for anything new. Many owners only notice when they need the space back or want to rent it out.",
+      "We clear godowns and storerooms of all sizes. Share what is inside and we will quote for what we buy and what it takes to empty the space.",
+    ],
+    image: images.godownStock,
+    audience: [
+      "Traders and wholesalers with old or slow-moving stock",
+      "Shop owners using a separate godown for storage",
+      "Owners who want to rent out or sell a godown",
+      "Families clearing a godown after a business has closed",
+    ],
+    accepts: [
+      "Old cartons, paper and packaging",
+      "Metal racks, almirahs, trunks and fixtures",
+      "Leftover or unsellable stock (material-dependent)",
+      "Plastic crates, drums and containers",
+      "Machines, electricals and tools",
+    ],
+    steps: [
+      { title: "Share what is inside", body: "A quick walk-through video or a few photos of the godown is usually enough to start." },
+      { title: "Quotation", body: "We quote for the material and the clearance, and point out anything we cannot take." },
+      { title: "Clearance day", body: "We plan the vehicle and labour for the access available — lane width, floor level and loading point." },
+    ],
+    faqs: [
+      {
+        question: "The godown is in a narrow lane. Can you still collect?",
+        answer:
+          "Mention the access when you enquire — lane width, floor level and how far material must be carried. We plan the vehicle size around it.",
+      },
+      {
+        question: "Do I need to sort the items before you come?",
+        answer:
+          "No. Sorting helps if you have high-value metals mixed in, but we can work with a godown as it is. Remove anything you intend to keep first.",
+      },
+    ],
+    relatedServices: ["warehouse-clearance", "shop-clearance", "property-clearance"],
+    relatedMaterials: ["cardboard-scrap", "iron-scrap", "plastic-scrap"],
+    form: "property",
+    formDefaults: { propertyType: "godown" },
+    published: true,
+  },
+  {
+    slug: "office-scrap-clearance",
+    name: "Office Scrap Clearance",
+    group: "clearance",
+    summary: "Removing old furniture, computers, files and fittings during office moves and refurbishments.",
+    metaTitle: "Office Scrap Clearance — Old Furniture, Equipment and Files",
+    metaDescription:
+      "Clear old office furniture, workstations, almirahs, electricals and paper records during a move or refurbishment. Request a quotation from Shree Hanuman Mart.",
+    h1: "Office scrap clearance",
+    intro: [
+      "Office moves, downsizing and interior refits leave behind workstations, chairs, steel almirahs, old electricals and years of paper files. Most of it has a recyclable value, but it needs to be removed quickly and without disturbing the people still working there.",
+      "We clear offices fully or floor by floor, buy the recyclable material and plan removal around building rules such as goods-lift timings and loading restrictions.",
+    ],
+    image: images.officeWorkstations,
+    audience: [
+      "Companies shifting or downsizing their office",
+      "Facility and admin managers handling a refurbishment",
+      "Landlords getting an office ready for a new tenant",
+      "Co-working operators replacing furniture",
+    ],
+    accepts: [
+      "Workstations, desks, chairs and conference tables",
+      "Steel almirahs, filing cabinets and lockers",
+      "Old paper files and records (see the FAQ on confidential documents)",
+      "Air conditioners, UPS units and electrical fittings",
+      "Computers and IT equipment (see the e-waste page)",
+      "Partitions, false-ceiling grids and aluminium frames",
+    ],
+    steps: [
+      { title: "Send an inventory or photos", body: "A rough list by floor, or photos of each area, helps us quote quickly." },
+      { title: "Building requirements", body: "Tell us about goods-lift timings, loading points and any work permits your building needs." },
+      { title: "Quotation", body: "We quote for the clearance and the material we buy." },
+      { title: "Removal", body: "Removal is carried out on agreed dates, including after hours or weekends if your building requires it and we have agreed it in advance." },
+    ],
+    faqs: [
+      {
+        question: "Can you take confidential paper records?",
+        answer:
+          "Paper is recycled, but if your documents are confidential you may need certified shredding before they leave your premises. Tell us about any confidentiality requirements when you enquire so we can discuss what is appropriate.",
+      },
+      {
+        question: "What about old computers and laptops?",
+        answer:
+          "IT equipment falls under India's e-waste rules. Please wipe or remove storage drives before handover, and read our e-waste page — we will tell you clearly what we can take and what must go to a registered recycler.",
+      },
+      {
+        question: "Is old office furniture worth anything?",
+        answer:
+          "Steel furniture has scrap value by weight. Furniture in good condition may be worth more as reusable furniture. Particle-board furniture has little scrap value but still needs to be removed — we will include it in the quotation.",
+      },
+    ],
+    relatedServices: ["shop-clearance", "commercial-scrap-collection", "property-clearance"],
+    relatedMaterials: ["office-furniture", "e-waste", "paper-scrap"],
+    form: "property",
+    formDefaults: { propertyType: "office" },
+    published: true,
+  },
+  {
+    slug: "shop-clearance",
+    name: "Shop Clearance",
+    group: "clearance",
+    summary: "Clearing fixtures, counters, racks and leftover stock when a shop closes, moves or renovates.",
+    metaTitle: "Shop Clearance — Fixtures, Racks and Leftover Stock",
+    metaDescription:
+      "Closing, moving or renovating a shop? Clear counters, racks, display fixtures and leftover stock with Shree Hanuman Mart. Request a shop clearance quotation.",
+    h1: "Shop clearance",
+    intro: [
+      "When a shop closes, changes hands or is renovated, the counters, racks, display units, signage and leftover stock all need to go — usually within a fixed handover date.",
+      "We clear shops and showrooms and buy the recyclable material: metal racks, aluminium frames, glass-and-steel display units, electricals and packaging.",
+    ],
+    image: images.emptyCommercialFloor,
+    audience: [
+      "Shopkeepers closing or relocating a business",
+      "Retail chains closing or refitting an outlet",
+      "Landlords preparing a shop for a new tenant",
+      "Showrooms replacing display fixtures",
+    ],
+    accepts: [
+      "Metal racks, gondolas and shelving",
+      "Counters, display units and aluminium frames",
+      "Signage boards and lighting fixtures",
+      "Leftover stock and packaging (material-dependent)",
+      "Air conditioners, refrigerators and electricals",
+    ],
+    steps: [
+      { title: "Share the shop details", body: "Location, size and photos of the fixtures and stock." },
+      { title: "Quotation", body: "We quote for the material we buy and the clearance work." },
+      { title: "Clearance", body: "We work to your handover date and any market or society rules on loading times." },
+    ],
+    faqs: [
+      {
+        question: "Can you clear the shop outside business hours?",
+        answer:
+          "Many markets restrict loading during peak hours. Tell us the rules for your area and we will plan accordingly.",
+      },
+      {
+        question: "Will you remove fixtures that are fixed to the wall?",
+        answer:
+          "Let us know which fixtures are fixed and whether you need the walls left in a particular condition. We will confirm what is involved before quoting.",
+      },
+    ],
+    relatedServices: ["office-scrap-clearance", "godown-clearance", "property-clearance"],
+    relatedMaterials: ["aluminium-scrap", "iron-scrap", "electrical-scrap"],
+    form: "property",
+    formDefaults: { propertyType: "shop" },
+    published: true,
+  },
+  {
+    slug: "room-clearance",
+    name: "Room Clearance",
+    group: "clearance",
+    summary: "Clearing a single storeroom, terrace, garage or spare room of scrap and unwanted items.",
+    metaTitle: "Room Clearance — Storerooms, Terraces and Spare Rooms",
+    metaDescription:
+      "Clear a storeroom, terrace, garage or spare room of old scrap, appliances, furniture and newspapers. Request a room clearance quotation from Shree Hanuman Mart.",
+    h1: "Room clearance",
+    intro: [
+      "Most homes have one room that slowly becomes the store: old appliances, broken furniture, newspapers, cartons, pipes and fittings left after repairs. Clearing it yourself means many trips and many buyers.",
+      "We clear single rooms, terraces, garages and storerooms in one visit and pay for the recyclable material. Tell us what is there and we will quote.",
+    ],
+    image: images.packedRoom,
+    audience: [
+      "Households clearing a storeroom, loft or terrace",
+      "Families preparing a room for a new use or a tenant",
+      "Housing societies clearing common storerooms",
+      "Anyone with a room full of scrap after renovation work",
+    ],
+    accepts: [
+      "Old newspapers, books and cartons",
+      "Broken or unused furniture",
+      "Appliances such as coolers, washing machines and refrigerators",
+      "Iron, aluminium and copper items, pipes and fittings",
+      "Plastic items and containers",
+    ],
+    steps: [
+      { title: "Send photos", body: "A few photos of the room on WhatsApp are usually enough to quote." },
+      { title: "Quotation", body: "We confirm what we buy and anything that needs separate handling." },
+      { title: "Clearance visit", body: "We clear the room on the agreed date and settle for the material." },
+    ],
+    faqs: [
+      {
+        question: "Is a single room too small for you?",
+        answer:
+          "Tell us what is in the room. If it includes appliances, furniture or a good amount of metal or paper, it is usually worth a visit. We will be honest if the quantity is too small to collect.",
+      },
+      {
+        question: "Can you take old mattresses and broken wooden furniture?",
+        answer:
+          "These have little or no recyclable value. Mention them when you enquire and we will confirm whether they can be included in the clearance.",
+      },
+    ],
+    relatedServices: ["property-clearance", "godown-clearance", "bulk-scrap-buying"],
+    relatedMaterials: ["paper-scrap", "iron-scrap", "e-waste"],
+    form: "property",
+    formDefaults: { propertyType: "room" },
+    published: true,
+  },
+  {
+    slug: "property-clearance",
+    name: "Complete Property Clearance",
+    group: "clearance",
+    summary: "Emptying entire flats, houses and buildings before a sale, a new tenancy or redevelopment.",
+    metaTitle: "Complete Property Clearance — Flats, Houses and Buildings",
+    metaDescription:
+      "Empty an entire flat, house or building before a sale, new tenancy or redevelopment. Shree Hanuman Mart quotes for complete property clearance.",
+    h1: "Complete property clearance",
+    intro: [
+      "Clearing an entire property is a different job from selling a few items. Whether it is a flat being sold, an inherited house, a building going for redevelopment or premises being handed back to a landlord, everything inside has to be dealt with — and often to a deadline.",
+      "We take on complete clearances: we assess the property, quote for what we buy and what we remove, and empty it on an agreed schedule.",
+    ],
+    image: images.clearedWarehouse,
+    audience: [
+      "Owners selling a flat or house",
+      "Families clearing an inherited or long-vacant property",
+      "Landlords between tenants",
+      "Buildings vacating ahead of redevelopment",
+      "Businesses handing back leased premises",
+    ],
+    accepts: [
+      "Furniture, appliances and household items",
+      "Metal fittings: grills, gates, pipes, water tanks",
+      "Electrical wiring and fittings",
+      "Paper, books and cartons",
+      "Office or business contents in commercial properties",
+    ],
+    steps: [
+      { title: "Tell us about the property", body: "Type, size, location and what needs to go. Photos of every room help." },
+      { title: "Assessment", body: "For larger properties we may arrange a visit to understand quantities and access." },
+      { title: "Quotation", body: "One quotation covering the clearance and the material we buy." },
+      { title: "Clearance", body: "The property is cleared on the agreed dates and handed back to you." },
+    ],
+    faqs: [
+      {
+        question: "Do I need to be present during the clearance?",
+        answer:
+          "Someone authorised should be available at the start to confirm what is to be removed, and at the end to check the property. Discuss the arrangement with us when planning.",
+      },
+      {
+        question: "Can you remove fixtures like grills and old water tanks?",
+        answer:
+          "Mention them in your enquiry. Removing fixed items depends on the fitting and the property rules; we will confirm before quoting.",
+      },
+      {
+        question: "How long does a complete clearance take?",
+        answer:
+          "It depends on the size of the property, the amount of material and access. Most homes take a day or less; larger or commercial properties are planned over several days.",
+      },
+    ],
+    relatedServices: ["room-clearance", "office-scrap-clearance", "construction-scrap-clearance"],
+    relatedMaterials: ["office-furniture", "iron-scrap", "electrical-scrap"],
+    form: "property",
+    formDefaults: { propertyType: "flat" },
+    published: true,
+  },
+  {
+    slug: "old-machinery-buying",
+    name: "Old Machinery Buying",
+    group: "buying",
+    summary: "Buying disused, obsolete and non-working machines, either as equipment or as scrap.",
+    metaTitle: "Old Machinery Buyers — Sell Disused Industrial Machines",
+    metaDescription:
+      "Sell old, disused or non-working industrial machinery — lathes, presses, compressors, generators and more. Share details and photos for a quotation.",
+    h1: "Old machinery buying",
+    intro: [
+      "Old machines occupy valuable floor space long after they stop being useful. Whether a machine still runs or has not moved in years, it has value — as working equipment, as spare parts, or as metal.",
+      "We buy disused machinery from factories, workshops and commercial sites. The more you can tell us about a machine — make, model, age, condition and weight — the more accurately we can quote.",
+    ],
+    image: images.factoryMachinery,
+    audience: [
+      "Factories replacing or upgrading equipment",
+      "Workshops closing down or downsizing",
+      "Plants clearing machines left from discontinued product lines",
+      "Owners of industrial property with machines left on site",
+    ],
+    accepts: [
+      "Lathes, milling, drilling and grinding machines",
+      "Presses, shearing and bending machines",
+      "Compressors, generators, pumps and motors",
+      "Injection moulding and packaging machines",
+      "Boilers, tanks and process equipment (on discussion)",
+      "Workshop tools and fixtures",
+    ],
+    steps: [
+      { title: "Share machine details", body: "Make, model, approximate age, working condition and photos including the nameplate." },
+      { title: "Valuation", body: "We assess whether the machine is best valued as working equipment, parts or scrap." },
+      { title: "Quotation", body: "You receive a quotation, including what is needed to dismantle and lift the machine." },
+      { title: "Removal", body: "Removal is planned around foundation bolts, access and lifting needs." },
+    ],
+    faqs: [
+      {
+        question: "Do you buy machines that do not work?",
+        answer:
+          "Yes. Non-working machines are usually valued on their metal content, but some may have value as spares. Tell us what is wrong with the machine if you know.",
+      },
+      {
+        question: "What information helps you value a machine?",
+        answer:
+          "Clear photos of the whole machine and its nameplate, the make and model, approximate year, whether it runs, and whether it is still installed. Approximate weight is helpful if known.",
+      },
+      {
+        question: "Who handles disconnection from power and utilities?",
+        answer:
+          "Electrical, gas and water disconnection should be done by your own authorised electrician or contractor before removal. We will plan the lifting and removal once it is safe to do so.",
+      },
+    ],
+    relatedServices: ["factory-scrap-clearance", "industrial-scrap-buying", "bulk-scrap-buying"],
+    relatedMaterials: ["old-machinery", "iron-scrap", "electrical-scrap"],
+    form: "bulk",
+    formDefaults: { scrapCategory: "machinery", businessType: "factory" },
+    published: true,
+  },
+  {
+    slug: "construction-scrap-clearance",
+    name: "Construction Scrap Clearance",
+    group: "clearance",
+    summary: "Buying recyclable steel, pipes, fittings and frames from construction, renovation and demolition sites.",
+    metaTitle: "Construction and Demolition Scrap — Steel, Pipes, Fittings",
+    metaDescription:
+      "Sell recyclable scrap from construction, renovation and demolition — rebar, MS sections, pipes, shuttering, wiring and aluminium frames. Get a quotation.",
+    h1: "Construction and renovation scrap clearance",
+    intro: [
+      "Construction, renovation and demolition projects generate recyclable metal alongside the debris: surplus and cut rebar, MS sections, scaffolding, pipes, old window frames, grills and electrical wiring.",
+      "We buy the recyclable scrap from sites. Please note that we deal in recyclable materials such as metal — concrete, brick and mixed debris are construction and demolition waste and are handled under separate rules.",
+    ],
+    image: images.steelPipeStack,
+    audience: [
+      "Building and civil contractors",
+      "Interior and renovation contractors",
+      "Demolition contractors and redevelopment projects",
+      "Property owners after renovation work",
+    ],
+    accepts: [
+      "TMT bars, rebar offcuts and binding wire",
+      "MS angles, channels, beams and plates",
+      "GI and MS pipes, scaffolding and props",
+      "Old grills, gates, shutters and window frames",
+      "Aluminium sections and doors",
+      "Electrical wiring and cable",
+    ],
+    steps: [
+      { title: "Share site details", body: "Site location, the scrap available and photos. Mention if material will be generated in phases." },
+      { title: "Quotation", body: "We quote for the scrap and agree how it will be collected — one lot or in stages." },
+      { title: "Collection", body: "Pickups are coordinated with your site supervisor and vehicle access rules." },
+    ],
+    faqs: [
+      {
+        question: "Do you remove concrete and brick debris?",
+        answer:
+          "No. Concrete, brick and mixed debris are construction and demolition waste, which is handled under separate rules and usually through your local authority's designated facilities. We buy the recyclable scrap such as metal.",
+      },
+      {
+        question: "Can you collect from a site in stages?",
+        answer:
+          "Yes, for larger projects scrap can be collected in phases as it is generated. Discuss the schedule when you enquire.",
+      },
+    ],
+    relatedServices: ["bulk-scrap-buying", "property-clearance", "factory-scrap-clearance"],
+    relatedMaterials: ["steel-scrap", "iron-scrap", "aluminium-scrap"],
+    form: "bulk",
+    formDefaults: { businessType: "contractor", scrapCategory: "steel" },
+    published: true,
+  },
+  {
+    slug: "commercial-scrap-collection",
+    name: "Commercial Scrap Collection",
+    group: "buying",
+    summary: "Scheduled, recurring scrap pickups for businesses that generate scrap every week or month.",
+    metaTitle: "Commercial Scrap Collection — Scheduled Recurring Pickups",
+    metaDescription:
+      "Set up recurring scrap pickups for your business — cartons, plastic, metal and mixed recyclables collected on a fixed schedule. Enquire with Shree Hanuman Mart.",
+    h1: "Commercial scrap collection on a schedule",
+    intro: [
+      "Some businesses produce scrap every week: retail stores and supermarkets with cartons, factories with offcuts, hotels and hospitals with packaging, offices with paper. Dealing with it ad hoc wastes time and storage space.",
+      "A scheduled collection keeps scrap moving off your premises. We agree the materials, the frequency and the basis of payment, and collect on the agreed days.",
+    ],
+    image: images.paperBales,
+    audience: [
+      "Retail stores, supermarkets and malls",
+      "Factories and workshops with steady scrap output",
+      "Hotels, hospitals and institutions",
+      "Offices and business parks",
+      "E-commerce and distribution warehouses",
+    ],
+    accepts: [
+      "Corrugated cartons and paper",
+      "Plastic film, crates and containers",
+      "Metal offcuts and process scrap",
+      "Pallets and packaging material",
+    ],
+    steps: [
+      { title: "Describe your scrap output", body: "Materials, approximate weekly or monthly quantity and current storage arrangement." },
+      { title: "Agree terms", body: "We propose a collection frequency and the basis for valuing each pickup." },
+      { title: "Regular pickups", body: "Collection happens on the agreed schedule, with each pickup weighed and settled as agreed." },
+    ],
+    faqs: [
+      {
+        question: "What is the minimum quantity for regular collection?",
+        answer:
+          "It depends on the material and your location. Share your approximate monthly output and we will suggest a frequency that makes sense.",
+      },
+      {
+        question: "Can we change the schedule later?",
+        answer:
+          "Yes. Output changes with seasons and business volume, and the schedule can be revisited as needed.",
+      },
+    ],
+    relatedServices: ["bulk-scrap-buying", "industrial-scrap-buying", "warehouse-clearance"],
+    relatedMaterials: ["cardboard-scrap", "plastic-scrap", "paper-scrap"],
+    form: "bulk",
+    formDefaults: { scrapCategory: "cardboard" },
+    published: true,
+  },
+  {
+    slug: "society-scrap-drive",
+    name: "Housing Society Scrap Drive",
+    group: "buying",
+    summary: "One collection day for a whole housing society — raddi, bhangar, old appliances and furniture from many flats at once.",
+    metaTitle: "Housing Society Scrap Drive — Raddi & Bhangar Collection Day",
+    metaDescription:
+      "Organise a scrap collection day for your housing society. Residents sell raddi, metal, old appliances and furniture in one drive, weighed flat by flat.",
+    h1: "Scrap drive for housing societies",
+    intro: [
+      "In most housing societies every flat has some raddi, old metal, broken appliances or furniture waiting to go — and every resident deals with it separately. A society scrap drive brings it all together: one announced day, one collection point, and every resident sells their scrap in one go.",
+      "The society committee fixes a date and a place, such as the parking area or society office. Residents bring their scrap down, it is weighed flat by flat, and each resident is settled for their own material on the terms agreed in advance.",
+    ],
+    image: images.paperBales,
+    audience: [
+      "Housing society committees and secretaries",
+      "Residents' welfare associations and building managers",
+      "Societies preparing for redevelopment or a building-wide clean-up",
+      "Office complexes and campuses that want a staff scrap day",
+    ],
+    accepts: [
+      "Raddi: newspapers, magazines, books and cartons",
+      "Household metal: iron, steel, aluminium, copper and brass items",
+      "Old appliances and electricals (e-waste rules apply to some items)",
+      "Plastic items and containers",
+      "Old furniture that residents want to clear",
+    ],
+    steps: [
+      { title: "Agree the date and place", body: "The committee shares the society's location, approximate number of flats, a preferred date and where the collection point will be." },
+      { title: "Inform residents", body: "The society circulates the date, time and what can be sold, so residents can keep their scrap ready." },
+      { title: "Collection day", body: "Scrap is weighed resident by resident at the collection point and settled on the terms agreed beforehand." },
+      { title: "Clean-up", body: "The collection point is cleared at the end of the drive." },
+    ],
+    faqs: [
+      {
+        question: "Does each resident get paid separately?",
+        answer:
+          "That is the usual arrangement — each resident's scrap is weighed and settled separately. The committee can also choose to pool proceeds for the society if residents agree.",
+      },
+      {
+        question: "Can the drive be on a weekend?",
+        answer: "Share the dates that suit your society when you enquire; weekend drives are usually the most convenient for residents.",
+      },
+      {
+        question: "What size of society is worth a drive?",
+        answer: "It depends on participation more than on the number of flats. Share the number of flats and how many residents you expect to take part, and we will suggest whether a drive makes sense.",
+      },
+    ],
+    relatedServices: ["room-clearance", "property-clearance", "commercial-scrap-collection"],
+    relatedMaterials: ["paper-scrap", "iron-scrap", "aluminium-scrap", "e-waste"],
+    form: "bulk",
+    formDefaults: { businessType: "residential", scrapCategory: "mixed" },
+    published: true, // TODO(owner): confirm you run society scrap drives.
+  },
+  {
+    slug: "annual-scrap-contract",
+    name: "Annual Scrap Contract",
+    group: "buying",
+    summary: "A yearly agreement for businesses: agreed materials, pickup frequency and valuation basis for all the scrap you generate.",
+    metaTitle: "Annual Scrap Contract for Factories, Offices and Retail",
+    metaDescription:
+      "Put all your scrap under one annual contract — agreed materials, pickup schedule, valuation basis and paperwork. For factories, offices, retail chains and warehouses.",
+    h1: "Annual scrap contracts for businesses",
+    intro: [
+      "Businesses that generate scrap all year round — factories, warehouses, retail chains, hospitals, hotels and large offices — often sell it informally, to whoever turns up. That makes it hard to track how much is sold, at what value, and whether it was handled properly.",
+      "An annual contract puts it on a clear footing. The materials, pickup frequency, basis of valuation, weighing method and documentation are agreed once, and every pickup during the year follows the same terms.",
+    ],
+    image: images.scrapBaleLift,
+    audience: [
+      "Factories and manufacturing units with continuous process scrap",
+      "Warehouses, distribution centres and e-commerce operations",
+      "Retail chains, malls and supermarkets with regular carton waste",
+      "Hotels, hospitals and institutions (non-hazardous scrap only)",
+      "Facility management companies handling several sites",
+    ],
+    accepts: [
+      "Metal scrap: offcuts, turnings, rejects and maintenance scrap",
+      "Cartons, paper and packaging",
+      "Plastic film, crates, drums and containers",
+      "Pallets and wooden packaging",
+      "Old equipment and furniture replaced during the year",
+    ],
+    steps: [
+      { title: "Scrap audit", body: "List each type of scrap, the approximate monthly quantity and where it is stored. Photos or a site visit help." },
+      { title: "Proposal", body: "We propose the pickup frequency, how each material is valued over the year and the weighing and paperwork process." },
+      { title: "Agreement", body: "Terms are agreed and recorded for the contract period." },
+      { title: "Scheduled pickups", body: "Pickups follow the agreed schedule, each one weighed and settled on the contract terms." },
+    ],
+    faqs: [
+      {
+        question: "How are prices handled over a full year when scrap rates change?",
+        answer:
+          "Scrap rates move with commodity markets, so contracts usually link each material's value to a market reference or review it at agreed intervals, rather than fixing one price for the whole year. The method is agreed up front.",
+      },
+      {
+        question: "Can one contract cover several sites?",
+        answer: "Yes, share the locations and the scrap generated at each site. Pickups can be scheduled per site under one agreement.",
+      },
+      {
+        question: "What documentation do you provide?",
+        answer: "Tell us what your accounts, audit or compliance teams need for each pickup, and we will confirm what can be provided before the contract is agreed.",
+      },
+    ],
+    relatedServices: ["commercial-scrap-collection", "industrial-scrap-buying", "bulk-scrap-buying"],
+    relatedMaterials: ["steel-scrap", "cardboard-scrap", "plastic-scrap", "copper-scrap"],
+    form: "bulk",
+    formDefaults: { businessType: "factory", scrapCategory: "mixed" },
+    published: true, // TODO(owner): confirm you offer annual contracts.
+  },
+];
