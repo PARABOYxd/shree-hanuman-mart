@@ -101,7 +101,7 @@ export default async function CityPage({ params }: PageProps<"/service-areas/[ci
                   <ul className="mt-3 border-b border-rule">
                     {list.map((l) => (
                       <li key={l.slug} className="border-t border-rule">
-                        <Link href={pseoPaths.locality(city.slug, l.slug)} className="group block py-2.5">
+                        <Link href={pseoPaths.locality(city.slug, l.slug)} prefetch={false} className="group block py-2.5">
                           <span className="font-semibold text-ink group-hover:text-accent-strong">{l.name}</span>
                         </Link>
                       </li>

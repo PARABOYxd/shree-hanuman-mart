@@ -19,7 +19,7 @@ export function RelatedLinks({ services, materials }: { services: Service[]; mat
               <ul className="mt-3 border-b border-rule">
                 {services.map((s) => (
                   <li key={s.slug} className="border-t border-rule">
-                    <Link href={`/services/${s.slug}`} className="group flex items-center justify-between gap-4 py-3.5">
+                    <Link href={`/services/${s.slug}`} prefetch={false} className="group flex items-center justify-between gap-4 py-3.5">
                       <span className="font-semibold text-ink group-hover:text-accent-strong">{s.name}</span>
                       <ArrowRight className="size-4 text-forest" aria-hidden="true" />
                     </Link>
@@ -34,7 +34,7 @@ export function RelatedLinks({ services, materials }: { services: Service[]; mat
               <ul className="mt-3 border-b border-rule">
                 {materials.map((m) => (
                   <li key={m.slug} className="border-t border-rule">
-                    <Link href={`/materials/${m.slug}`} className="group flex items-center justify-between gap-4 py-3.5">
+                    <Link href={`/materials/${m.slug}`} prefetch={false} className="group flex items-center justify-between gap-4 py-3.5">
                       <span className="font-semibold text-ink group-hover:text-accent-strong">{m.name}</span>
                       <ArrowRight className="size-4 text-forest" aria-hidden="true" />
                     </Link>

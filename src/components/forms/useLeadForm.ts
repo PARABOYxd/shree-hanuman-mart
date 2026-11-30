@@ -2,20 +2,19 @@
 
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import type * as z from "zod/mini";
 import { track } from "@/lib/analytics";
 import { activeChannel, LAST_ENQUIRY_KEY, type DeliveryResult, type LastEnquiry } from "@/lib/leads/channel";
 import { checkSubmission, recordSubmission } from "@/lib/leads/guard";
 import { generateReference, type LeadKind, type LeadMeta } from "@/lib/leads/message";
 import { readUtm } from "@/lib/utm";
-import { validate, type FieldErrors } from "@/schemas/lead.schema";
+import { validate, type FieldErrors, type Schema } from "@/schemas/lead.schema";
 
 export type Notice = { tone: "error" | "info"; text: string; action?: { label: string; href: string } };
 
-type Options<S extends z.ZodMiniType> = {
+type Options<T> = {
   kind: LeadKind;
-  schema: S;
-  buildMessage: (data: z.infer<S>, meta: LeadMeta) => string;
+  schema: Schema<T>;
+  buildMessage: (data: T, meta: LeadMeta) => string;
   /** Service or material the page is about, included in the lead. */
   context?: string;
   /** Extra analytics event fired on success. */
@@ -38,7 +37,7 @@ function safeStorage(kind: "localStorage" | "sessionStorage") {
   }
 }
 
-export function useLeadForm<S extends z.ZodMiniType>({ kind, schema, buildMessage, context, successEvent }: Options<S>) {
+export function useLeadForm<T>({ kind, schema, buildMessage, context, successEvent }: Options<T>) {
   const router = useRouter();
   const [errors, setErrors] = useState<FieldErrors>({});
   const [notice, setNotice] = useState<Notice | null>(null);

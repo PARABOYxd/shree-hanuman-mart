@@ -13,14 +13,14 @@ const heading = Archivo({
   variable: "--font-heading",
   subsets: ["latin"],
   display: "swap",
-  weight: ["600", "700", "800"],
+  weight: ["700", "800"],
 });
 
 const body = IBM_Plex_Sans({
   variable: "--font-body",
   subsets: ["latin"],
   display: "swap",
-  weight: ["400", "500", "600", "700"],
+  weight: ["400", "600"],
 });
 
 export const metadata: Metadata = {

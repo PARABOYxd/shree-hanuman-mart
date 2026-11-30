@@ -14,7 +14,7 @@ export function LogoMark({ className = "size-9" }: { className?: string }) {
 
 export function Logo({ tone = "dark", className }: { tone?: "dark" | "light"; className?: string }) {
   return (
-    <Link href="/" className={cx("inline-flex items-center gap-2.5", className)} aria-label={`${siteConfig.name}, home`}>
+    <Link href="/" className={cx("inline-flex items-center gap-2.5", className)}>
       <LogoMark className="size-8 sm:size-9" />
       <span className="leading-none">
         <span

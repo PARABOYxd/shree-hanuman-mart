@@ -90,7 +90,7 @@ export function Footer() {
                 <ul className="mt-4 space-y-2 text-[0.92rem]">
                   {g.links.map((l) => (
                     <li key={l.href}>
-                      <Link href={l.href} className="hover:text-paper hover:underline">
+                      <Link href={l.href} prefetch={false} className="hover:text-paper hover:underline">
                         {l.label}
                       </Link>
                     </li>
@@ -109,22 +109,22 @@ export function Footer() {
           </p>
           <ul className="flex flex-wrap gap-5">
             <li>
-              <Link href="/hi" hrefLang="hi-IN" lang="hi-IN" className="hover:text-paper">
+              <Link href="/hi" prefetch={false} hrefLang="hi-IN" lang="hi-IN" className="hover:text-paper">
                 हिंदी
               </Link>
             </li>
             <li>
-              <Link href="/mr" hrefLang="mr-IN" lang="mr-IN" className="hover:text-paper">
+              <Link href="/mr" prefetch={false} hrefLang="mr-IN" lang="mr-IN" className="hover:text-paper">
                 मराठी
               </Link>
             </li>
             <li>
-              <Link href="/privacy-policy" className="hover:text-paper">
+              <Link href="/privacy-policy" prefetch={false} className="hover:text-paper">
                 Privacy policy
               </Link>
             </li>
             <li>
-              <Link href="/terms-and-conditions" className="hover:text-paper">
+              <Link href="/terms-and-conditions" prefetch={false} className="hover:text-paper">
                 Terms and conditions
               </Link>
             </li>

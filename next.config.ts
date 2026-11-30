@@ -43,6 +43,11 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  experimental: {
+    // Most visitors arrive once from search; inlining Tailwind's small CSS saves a
+    // render-blocking request on their first (and usually only) page view.
+    inlineCss: true,
+  },
   reactStrictMode: true,
   images: {
     formats: ["image/avif", "image/webp"],

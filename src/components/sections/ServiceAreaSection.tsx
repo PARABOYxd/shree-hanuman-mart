@@ -55,7 +55,11 @@ export function ServiceAreaSection() {
                     <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-[0.95rem]">
                       {others.map((a) => (
                         <li key={a.slug}>
-                          <Link href={pseoPaths.locality(c.slug, a.slug)} className="text-ink-soft hover:text-accent-strong hover:underline">
+                          <Link
+                            href={pseoPaths.locality(c.slug, a.slug)}
+                            prefetch={false}
+                            className="text-ink-soft hover:text-accent-strong hover:underline"
+                          >
                             {a.name}
                           </Link>
                         </li>

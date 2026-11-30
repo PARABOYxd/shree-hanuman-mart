@@ -114,7 +114,11 @@ export function LangPageView({ page }: { page: LangPage }) {
           <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-[0.95rem]">
             {others.map((l) => (
               <li key={l.slug}>
-                <Link href={pseoPaths.locality("mumbai", l.slug)} className="text-ink-soft hover:text-accent-strong hover:underline">
+                <Link
+                  href={pseoPaths.locality("mumbai", l.slug)}
+                  prefetch={false}
+                  className="text-ink-soft hover:text-accent-strong hover:underline"
+                >
                   {l.name}
                 </Link>
               </li>

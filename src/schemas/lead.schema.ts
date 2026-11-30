@@ -1,4 +1,10 @@
-import * as z from "zod/mini";
+/**
+ * Lead form vocabularies and validation.
+ *
+ * Validation is a few lines of plain TypeScript rather than a schema library:
+ * the forms are tiny, and this keeps ~18 KB (gzip) of JavaScript off every
+ * page that has a form.
+ */
 
 /* -------------------------------------------------------------------------- */
 /* Catalogue vocabularies (used by services/materials data, not shown in forms) */
@@ -62,8 +68,6 @@ export const PROPERTY_TYPES = [
 ] as const;
 
 type Values<T extends readonly { value: string }[]> = T[number]["value"];
-const values = <T extends readonly { value: string }[]>(list: T) =>
-  list.map((o) => o.value) as unknown as [Values<T>, ...Values<T>[]];
 
 export type BusinessType = Values<typeof BUSINESS_TYPES>;
 export type ScrapCategory = Values<typeof SCRAP_CATEGORIES>;
@@ -101,65 +105,112 @@ export function labelFor<T extends readonly { value: string; label: string }[]>(
 }
 
 /* -------------------------------------------------------------------------- */
-/* Field helpers                                                              */
+/* Validation                                                                 */
 /* -------------------------------------------------------------------------- */
 
-const requiredText = (missing: string, min: number, max: number, tooShort = "Please write a little more.") =>
-  z.string().check(
-    z.trim(),
-    z.minLength(1, missing),
-    z.minLength(min, tooShort),
-    z.maxLength(max, `Please keep it under ${max} characters.`),
-  );
+export type FieldErrors = Record<string, string>;
+type Raw = Record<string, unknown>;
 
-const optionalText = (max: number) =>
-  z.optional(z.string().check(z.trim(), z.maxLength(max, `Please keep it under ${max} characters.`)));
+/** A form schema: the fields it reads and a function that checks them. */
+export type Schema<T> = {
+  fields: readonly (keyof T & string)[];
+  check: (input: Raw, errors: FieldErrors) => T;
+};
 
-const name = requiredText("Please write your name.", 2, 60, "Please write your full name.");
-const area = requiredText("Please write your area (e.g. Dadar West).", 2, 120);
+const text = (v: unknown) => (typeof v === "string" ? v.trim() : "");
+const tooLong = (max: number) => `Please keep it under ${max} characters.`;
+
+function required(
+  input: Raw,
+  key: string,
+  errors: FieldErrors,
+  { missing, min, max, tooShort = "Please write a little more." }: { missing: string; min: number; max: number; tooShort?: string },
+): string {
+  const v = text(input[key]);
+  if (!v) errors[key] = missing;
+  else if (v.length < min) errors[key] = tooShort;
+  else if (v.length > max) errors[key] = tooLong(max);
+  return v;
+}
+
+function optional(input: Raw, key: string, errors: FieldErrors, max: number): string | undefined {
+  const v = text(input[key]);
+  if (v.length > max) errors[key] = tooLong(max);
+  return v || undefined;
+}
+
+function oneOf<T extends readonly { value: string }[]>(list: T, v: unknown): v is Values<T> {
+  return typeof v === "string" && list.some((o) => o.value === v);
+}
+
+const nameRule = { missing: "Please write your name.", min: 2, max: 60, tooShort: "Please write your full name." };
+const areaRule = { missing: "Please write your area (e.g. Dadar West).", min: 2, max: 120 };
 
 /* -------------------------------------------------------------------------- */
 /* Form schemas — only what is needed to reply on WhatsApp                     */
 /* -------------------------------------------------------------------------- */
 
-export const bulkScrapSchema = z.object({
-  name,
-  scrapTypes: z.array(z.enum(values(SCRAP_CHOICES))).check(z.minLength(1, "Tap at least one thing you want to sell.")),
-  area,
-  quantity: optionalText(60),
-  details: optionalText(500),
-});
+export type BulkScrapLead = {
+  name: string;
+  scrapTypes: ScrapChoice[];
+  area: string;
+  quantity?: string;
+  details?: string;
+};
 
-export const propertyClearanceSchema = z.object({
-  name,
-  propertyType: z.enum(values(PROPERTY_TYPES), "Tap the place you want cleared."),
-  area,
-  details: optionalText(500),
-});
+export type PropertyClearanceLead = {
+  name: string;
+  propertyType: PropertyType;
+  area: string;
+  details?: string;
+};
 
-export const generalEnquirySchema = z.object({
-  name,
-  message: requiredText("Please write your message.", 5, 500),
-});
+export type GeneralEnquiryLead = { name: string; message: string };
 
-export type BulkScrapLead = z.infer<typeof bulkScrapSchema>;
-export type PropertyClearanceLead = z.infer<typeof propertyClearanceSchema>;
-export type GeneralEnquiryLead = z.infer<typeof generalEnquirySchema>;
+export const bulkScrapSchema: Schema<BulkScrapLead> = {
+  fields: ["name", "scrapTypes", "area", "quantity", "details"],
+  check(input, errors) {
+    const name = required(input, "name", errors, nameRule);
+    const raw = Array.isArray(input.scrapTypes) ? input.scrapTypes : [];
+    const scrapTypes = raw.filter((v): v is ScrapChoice => oneOf(SCRAP_CHOICES, v));
+    if (scrapTypes.length === 0 || scrapTypes.length !== raw.length) errors.scrapTypes = "Tap at least one thing you want to sell.";
+    const area = required(input, "area", errors, areaRule);
+    const quantity = optional(input, "quantity", errors, 60);
+    const details = optional(input, "details", errors, 500);
+    return { name, scrapTypes, area, quantity, details };
+  },
+};
 
-export type FieldErrors = Record<string, string>;
+export const propertyClearanceSchema: Schema<PropertyClearanceLead> = {
+  fields: ["name", "propertyType", "area", "details"],
+  check(input, errors) {
+    const name = required(input, "name", errors, nameRule);
+    const propertyType = input.propertyType;
+    if (!oneOf(PROPERTY_TYPES, propertyType)) errors.propertyType = "Tap the place you want cleared.";
+    const area = required(input, "area", errors, areaRule);
+    const details = optional(input, "details", errors, 500);
+    return { name, propertyType: propertyType as PropertyType, area, details };
+  },
+};
 
-/** Validate raw form values; returns typed data or first error per field. */
-export function validate<S extends z.ZodMiniType>(
-  schema: S,
+export const generalEnquirySchema: Schema<GeneralEnquiryLead> = {
+  fields: ["name", "message"],
+  check(input, errors) {
+    const name = required(input, "name", errors, nameRule);
+    const message = required(input, "message", errors, { missing: "Please write your message.", min: 5, max: 500 });
+    return { name, message };
+  },
+};
+
+/** Validate raw form values; returns typed data or the first error per field (in field order). */
+export function validate<T>(
+  schema: Schema<T>,
   input: unknown,
-): { success: true; data: z.infer<S> } | { success: false; errors: FieldErrors } {
-  const result = schema.safeParse(input);
-  if (result.success) return { success: true, data: result.data as z.infer<S> };
-  const flat = z.flattenError(result.error);
+): { success: true; data: T } | { success: false; errors: FieldErrors } {
+  const found: FieldErrors = {};
+  const data = schema.check(input && typeof input === "object" ? (input as Raw) : {}, found);
+  if (Object.keys(found).length === 0) return { success: true, data };
   const errors: FieldErrors = {};
-  for (const [field, messages] of Object.entries(flat.fieldErrors) as [string, string[] | undefined][]) {
-    if (messages?.[0]) errors[field] = messages[0];
-  }
-  if (flat.formErrors[0]) errors._form = flat.formErrors[0];
+  for (const f of schema.fields) if (found[f]) errors[f] = found[f];
   return { success: false, errors };
 }

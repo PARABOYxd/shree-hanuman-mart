@@ -75,6 +75,7 @@
 }
 
 @layer components {
+
   /* Long-form text used in articles and legal pages. */
   .prose-vm {
     color: var(--color-ink-soft);

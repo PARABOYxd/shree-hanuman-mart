@@ -32,7 +32,7 @@ describe("bulkScrapSchema (simple sell-scrap form)", () => {
   });
 
   it("has no email, phone or other heavy fields", () => {
-    expect(Object.keys(bulkScrapSchema.def.shape).sort()).toEqual(["area", "details", "name", "quantity", "scrapTypes"]);
+    expect([...bulkScrapSchema.fields].sort()).toEqual(["area", "details", "name", "quantity", "scrapTypes"]);
   });
 });
 
