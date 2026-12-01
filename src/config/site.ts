@@ -119,7 +119,10 @@ export const siteConfig: SiteConfig = {
     { label: "Sunday", days: ["Sunday"], opens: "09:00", closes: "18:00" },
   ],
   gstin: null, // TODO(owner): GSTIN, if it should be displayed.
-  socialLinks: {}, // TODO(owner): social profiles and Google Business Profile URL.
+  // TODO(owner): add the Facebook Page and Google Business Profile URLs.
+  socialLinks: {
+    instagram: "https://www.instagram.com/shreehanumanmart/",
+  },
   // TODO(owner): confirm each commitment below reflects how the business operates.
   commitments: [
     {

@@ -5,9 +5,20 @@ import { whatsappIntro, whatsappUrl } from "@/lib/leads/message";
 import { Container } from "@/components/shared/Container";
 import { Logo } from "@/components/shared/Logo";
 
+const SOCIAL_LABELS: Record<keyof typeof siteConfig.socialLinks, string> = {
+  instagram: "Instagram",
+  facebook: "Facebook",
+  youtube: "YouTube",
+  linkedin: "LinkedIn",
+  googleBusiness: "Google",
+};
+
 export function Footer() {
   const groups = footerNav();
   const { contact, address, businessHours, gstin } = siteConfig;
+  const socials = Object.entries(siteConfig.socialLinks).filter(
+    (e): e is [keyof typeof SOCIAL_LABELS, string] => Boolean(e[1]),
+  );
 
   return (
     <footer className="bg-forest-deep pb-24 text-paper/80 lg:pb-0">
@@ -78,6 +89,18 @@ export function Footer() {
                   {hoursLines().map((line) => (
                     <dd key={line}>{line}</dd>
                   ))}
+                </div>
+              )}
+              {socials.length > 0 && (
+                <div>
+                  <dt className="text-xs uppercase tracking-[0.14em] text-paper/50">Follow</dt>
+                  <dd className="flex flex-wrap gap-x-4">
+                    {socials.map(([key, url]) => (
+                      <a key={key} href={url} target="_blank" rel="noopener noreferrer me" className="hover:underline">
+                        {SOCIAL_LABELS[key]}
+                      </a>
+                    ))}
+                  </dd>
                 </div>
               )}
             </dl>
