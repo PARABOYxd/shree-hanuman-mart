@@ -1,0 +1,15 @@
+material_slug,grade,top_rate,min_ratio,unit,min_rate,max_rate
+copper-scrap,"Bare wire, pipe, armature & clean copper",1040,0.72,kg,,
+cable-wire-scrap,"Insulated house wire, armoured & data cable",340,0.70,kg,,
+brass-scrap,"Yellow brass, taps, valves & fittings",640,0.75,kg,,
+aluminium-scrap,"Extruded sections, window frames, utensils & cast",245,0.75,kg,,
+iron-scrap,"Heavy melting iron, cast iron, grills & gates",25,0.72,kg,,
+steel-scrap,"MS angles, sheets, TMT offcuts & pipes",25,0.75,kg,,
+stainless-steel-scrap,"SS 202 / 304 utensils, sheets & kitchen steel",55,0.65,kg,,
+paper-scrap,"Newspaper, books & office paper raddi",14,0.75,kg,,
+cardboard-scrap,"Flattened corrugated cartons & kraft boxes",13,0.75,kg,,
+plastic-scrap,"HDPE, PP, crates & rigid plastic",14,0.70,kg,,
+battery-scrap,"Car, inverter & UPS lead-acid batteries",90,0.75,kg,,
+computer-laptop-scrap,"Desktop CPU, laptop & IT hardware (as e-waste rules)",330,0.70,piece,,
+ac-appliance-scrap,"Split / window AC, fridge & washing machine",,0.70,piece,1350,4050
+drums-barrels,"Empty MS & HDPE plastic drums (200 L)",,,piece,225,630

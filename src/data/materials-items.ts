@@ -17,6 +17,7 @@ export const itemMaterials: Material[] = [
   {
     slug: "ac-appliance-scrap",
     name: "Old AC & Appliances",
+    localAliases: ["Purana AC", "Split / Window AC", "Fridge", "Washing Machine"],
     summary: "Old split and window ACs, fridges, washing machines, coolers and other home appliances — working or not.",
     metaTitle: "Old AC Scrap Rate & Buyers in Mumbai — Split, Window, Fridge",
     metaDescription:
@@ -26,7 +27,7 @@ export const itemMaterials: Material[] = [
       "An old AC, fridge or washing machine still has value even when it no longer works. Inside are copper and aluminium coils, a compressor with copper windings, a steel or aluminium body and motors — all of which are recycled.",
       "Whether you are replacing one AC at home or clearing twenty from an office floor, send a photo of each unit and its label. We will tell you what it is worth, plan removal around your building's rules and collect it.",
     ],
-    image: images.wireScrap,
+    image: images.acAppliances,
     examples: [
       "Split ACs (indoor and outdoor units) and window ACs",
       "Single-door, double-door and side-by-side fridges",
@@ -74,6 +75,7 @@ export const itemMaterials: Material[] = [
   {
     slug: "battery-scrap",
     name: "Battery Scrap",
+    localAliases: ["Purani Battery", "Inverter Battery", "Car / UPS Battery"],
     summary: "Old car, bike, inverter and UPS batteries collected from homes, garages, offices and shops.",
     metaTitle: "Battery Scrap Rate & Buyers in Mumbai — Car, Inverter, UPS",
     metaDescription:
@@ -83,7 +85,7 @@ export const itemMaterials: Material[] = [
       "Old lead-acid batteries — from cars, bikes, inverters and UPS systems — are one of the most recycled products in India, because the lead inside is recovered and reused.",
       "Waste batteries are covered by the Battery Waste Management Rules, 2022 and should go into the recycling chain, never into household garbage. Tell us the type and number of batteries and we will quote and collect them.",
     ],
-    image: images.metalParts,
+    image: images.batteryScrap,
     examples: [
       "Car and bike batteries",
       "Inverter batteries (tubular and flat plate)",
@@ -134,7 +136,7 @@ export const itemMaterials: Material[] = [
       "Old CPUs, laptops, monitors, printers and servers pile up in offices and homes long after they are replaced. Their circuit boards, copper, aluminium and steel are all recyclable — but IT equipment is e-waste, so it has to be handled the right way.",
       "Before anything leaves your premises, wipe or remove the storage drives. Then send us a list or photos, and we will confirm what we can take and how it will be handled.",
     ],
-    image: images.officeWorkstations,
+    image: images.computerScrap,
     examples: [
       "Desktop CPUs, all-in-ones and laptops",
       "LCD/LED monitors and old CRT monitors",
@@ -174,6 +176,7 @@ export const itemMaterials: Material[] = [
   {
     slug: "cable-wire-scrap",
     name: "Cable & Wire Scrap",
+    localAliases: ["Tamba Tar", "Aluminium Cable", "Armoured Wire"],
     summary: "Copper and aluminium cable, house wiring, power cable and armoured cable from rewiring and site work.",
     metaTitle: "Cable & Wire Scrap Rate in Mumbai — Copper and Aluminium Cable",
     metaDescription:
@@ -232,7 +235,7 @@ export const itemMaterials: Material[] = [
       "Empty beer bottles, glass bottles and jars are collected for reuse and recycling. They are usually sold together with raddi and other household scrap rather than on their own.",
       "Homes, bars, restaurants and caterers often have bottles stored in crates or cartons. Tell us roughly how many there are, and they can be picked up with the rest of your scrap.",
     ],
-    image: images.plasticBottles,
+    image: images.glassBottles,
     examples: [
       "Empty beer bottles",
       "Glass soft-drink and sauce bottles",
@@ -264,7 +267,7 @@ export const itemMaterials: Material[] = [
       "Old furniture takes up the most space in a home that is being cleared, sold or redeveloped. Furniture in good condition can be reused and is valued higher; damaged or particle-board furniture has little value but still needs to be removed.",
       "Send photos of the pieces and tell us the floor and lift access. One visit can take the furniture together with raddi, appliances and metal.",
     ],
-    image: images.packedRoom,
+    image: images.woodenFurniture,
     examples: [
       "Sofas and sofa-cum-beds",
       "Beds, cots and mattresses (on discussion)",
@@ -306,7 +309,7 @@ export const itemMaterials: Material[] = [
       "Factories, workshops, paint shops and godowns end up with stacks of empty drums — plastic HDPE drums, metal MS drums and carboys. Clean, undamaged drums can be reused; damaged ones are recycled as plastic or metal.",
       "What the drum held matters. Drums that contained food-grade or harmless material are straightforward, while drums that held hazardous chemicals are handled under separate rules. Always tell us what they contained.",
     ],
-    image: images.mixedScrapPile,
+    image: images.drumsBarrels,
     examples: [
       "200-litre HDPE plastic drums",
       "MS (metal) drums and barrels",
@@ -330,6 +333,7 @@ export const itemMaterials: Material[] = [
   {
     slug: "old-utensils",
     name: "Old Utensils (Bartan)",
+    localAliases: ["Purane Bartan", "Pital Bartan", "Tamba Bartan", "Steel Bartan"],
     summary: "Old steel, brass (pital), copper (tamba) and aluminium utensils, vessels and kitchenware.",
     metaTitle: "Old Utensils Scrap Buyers in Mumbai — Steel, Pital, Tamba Bartan",
     metaDescription:
@@ -339,7 +343,7 @@ export const itemMaterials: Material[] = [
       "Old utensils are one of the most common things people sell from home. Steel thalis and dabbas, brass (pital) and copper (tamba) vessels, aluminium patilas and pressure cookers — each metal has its own value, and brass and copper are worth much more than steel or aluminium.",
       "Keep the metals apart if you can, and sell utensils together with your raddi and other scrap in one pickup.",
     ],
-    image: images.metalGears,
+    image: images.oldUtensils,
     examples: [
       "Stainless steel thalis, katoris, dabbas and vessels",
       "Brass (pital) lotas, diyas, handis and decorative items",
@@ -381,7 +385,7 @@ export const itemMaterials: Material[] = [
       "Old TVs, phones, tablets, set-top boxes, music systems and chargers collect in drawers and lofts in almost every home. They contain circuit boards and metals that can be recovered, but they are e-waste and need to go through the right channel.",
       "Before handing over a phone or tablet, back up your data, sign out of your accounts and factory-reset it. Then send a list or photos and we will confirm what we can take.",
     ],
-    image: images.wireScrap,
+    image: images.tvMobileScrap,
     examples: [
       "LED and LCD TVs and old CRT TVs",
       "Mobile phones and tablets",
@@ -409,6 +413,7 @@ export const itemMaterials: Material[] = [
   {
     slug: "demolition-scrap",
     name: "Building & Demolition Scrap",
+    localAliases: ["Grills & Gates", "Lokhand Tank", "Malba Metal"],
     summary: "Grills, gates, shutters, water tanks, doors, window frames, pipes and steel from buildings being renovated or demolished.",
     metaTitle: "Building Demolition Scrap Buyers in Mumbai — Grills, Gates, Tanks",
     metaDescription:
@@ -418,7 +423,7 @@ export const itemMaterials: Material[] = [
       "When a building in Mumbai is renovated or goes for redevelopment, a lot of recyclable metal comes out before and during demolition: window grills, collapsible gates, rolling shutters, water tanks, pipes, railings, aluminium windows and steel sections.",
       "We buy the recyclable scrap — metal, wiring and fittings. Concrete, brick and mixed debris are construction and demolition waste and are handled through the municipal corporation's channels.",
     ],
-    image: images.steelPipeStack,
+    image: images.mixedScrapPile,
     examples: [
       "Window grills, collapsible gates and rolling shutters",
       "Overhead water tanks (iron and plastic) and pipes",

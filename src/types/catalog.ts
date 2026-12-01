@@ -54,6 +54,8 @@ export type Service = {
 export type Material = {
   slug: string;
   name: string;
+  /** Everyday Hindi/Marathi/Hinglish names people search (e.g. Loha, Lokhand, Tamba). */
+  localAliases?: string[];
   summary: string;
   metaTitle: string;
   metaDescription: string;

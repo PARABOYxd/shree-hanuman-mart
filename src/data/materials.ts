@@ -20,10 +20,11 @@ const coreMaterials: Material[] = [
   {
     slug: "iron-scrap",
     name: "Iron Scrap",
+    localAliases: ["Loha", "Lokhand", "Bhangar", "Cast Iron"],
     summary: "Cast iron, wrought iron and heavy melting scrap from machines, structures and fittings.",
-    metaTitle: "Iron Scrap Rate & Buyers in Mumbai — Cast Iron, Heavy Scrap",
+    metaTitle: "Iron, Loha & Lokhand Scrap Buyers in Mumbai — Heavy & Cast Iron",
     metaDescription:
-      "Sell iron scrap in bulk: cast iron, heavy melting scrap, grills, gates, machine bodies and structural iron. Share quantity and location for a quotation.",
+      "Sell iron (loha / lokhand) scrap in bulk: cast iron, heavy melting scrap, grills, gates and bhangar in Mumbai. Share quantity & location for a quote.",
     h1: "Iron scrap",
     intro: [
       "Iron is the most common scrap by weight. It turns up in almost every clearance: machine beds and bodies, grills and gates, old pipes, manhole covers, brackets, frames and structural pieces.",
@@ -68,8 +69,9 @@ const coreMaterials: Material[] = [
   {
     slug: "steel-scrap",
     name: "Steel Scrap",
+    localAliases: ["Lokhand", "MS Scrap", "Patra", "TMT Bars"],
     summary: "Mild steel sections, sheets, TMT offcuts, pipes and fabrication scrap.",
-    metaTitle: "Steel Scrap Rate & Buyers in Mumbai — MS, TMT, Sections",
+    metaTitle: "Steel & Lokhand Scrap Buyers in Mumbai — MS, TMT, Patra",
     metaDescription:
       "Sell mild steel scrap: MS angles, channels, plates, sheet offcuts, TMT bars and pipes from fabrication and construction. Request a bulk quotation.",
     h1: "Steel scrap",
@@ -116,10 +118,11 @@ const coreMaterials: Material[] = [
   {
     slug: "copper-scrap",
     name: "Copper Scrap",
+    localAliases: ["Tamba", "Tamba Wire", "Copper Cable", "AC Copper Pipe"],
     summary: "Copper wire, cable, tubing, windings and busbars — one of the most valuable scrap metals.",
-    metaTitle: "Copper Scrap Rate in Mumbai — How Copper Scrap Is Priced",
+    metaTitle: "Copper (Tamba) Scrap Rate & Buyers in Mumbai — Wire & Cable",
     metaDescription:
-      "Sell copper scrap in bulk: bare and insulated wire, cable, AC tubing, motor windings and busbars. Valuation depends on grade — share photos for a quotation.",
+      "Sell copper (tamba) scrap in bulk in Mumbai: bare wire, insulated cable, AC tubing, motor windings and busbars. Send photos for today's quotation.",
     h1: "Copper scrap",
     intro: [
       "Copper is among the highest-value scrap metals, which makes grading important. Clean, bright copper wire is valued very differently from insulated cable, burnt wire or copper mixed with brass and steel.",
@@ -164,8 +167,9 @@ const coreMaterials: Material[] = [
   {
     slug: "aluminium-scrap",
     name: "Aluminium Scrap",
+    localAliases: ["Hindalium", "Aluminium Patra", "Window Frame", "Extrusion"],
     summary: "Aluminium sections, sheets, castings, cans, wire and window frames.",
-    metaTitle: "Aluminium Scrap Rate & Buyers in Mumbai — Sections, Castings",
+    metaTitle: "Aluminium (Hindalium) Scrap Buyers in Mumbai — Windows & Sheets",
     metaDescription:
       "Sell aluminium scrap: window and partition sections, castings, sheets, utensils, cable and turnings. Share quantity and photos for a bulk quotation.",
     h1: "Aluminium scrap",
@@ -213,10 +217,11 @@ const coreMaterials: Material[] = [
   {
     slug: "brass-scrap",
     name: "Brass Scrap",
+    localAliases: ["Pital", "Brass Fittings", "Pital Turnings"],
     summary: "Brass fittings, valves, taps, turnings and hardware from plumbing and manufacturing.",
-    metaTitle: "Brass Scrap Rate & Buyers in Mumbai — Taps, Valves, Turnings",
+    metaTitle: "Brass (Pital) Scrap Rate & Buyers in Mumbai — Taps & Valves",
     metaDescription:
-      "Sell brass scrap: plumbing fittings, valves, taps, hardware, castings and brass turnings. Segregated brass is valued higher — share photos for a quotation.",
+      "Sell brass (pital) scrap in Mumbai: plumbing taps, valves, hardware, castings and turnings. Segregated pital gets top value — share photos for a quote.",
     h1: "Brass scrap",
     intro: [
       "Brass is a copper-zinc alloy found in plumbing fittings, valves, taps, locks, hardware, electrical terminals and decorative items. It is a valuable non-ferrous scrap, especially when clean and segregated.",
@@ -309,10 +314,11 @@ const coreMaterials: Material[] = [
   {
     slug: "paper-scrap",
     name: "Raddi & Paper Scrap",
+    localAliases: ["Raddi", "Raddiwala", "Akhbar", "Pustak", "Office Files"],
     summary: "Old files, office paper, newspapers, books and printing waste.",
-    metaTitle: "Raddi & Paper Scrap Rate in Mumbai — Newspaper, Files, Books",
+    metaTitle: "Raddi & Paper Scrap Buyers in Mumbai — Newspaper, Files, Books",
     metaDescription:
-      "Sell paper scrap in bulk: old office files, records, newspapers, books, notebooks and printing waste. Request a quotation from Shree Hanuman Mart.",
+      "Sell paper raddi in bulk in Mumbai: old office files, records, newspapers, books and printing waste. Doorstep raddiwala pickup — request a quote.",
     h1: "Paper scrap",
     intro: [
       "Offices, schools, printers and publishers accumulate large quantities of paper: old files and records, printouts, books, newspapers and printing offcuts. Paper is recycled into new paper and board, and has value when it is dry and reasonably clean.",
@@ -357,10 +363,11 @@ const coreMaterials: Material[] = [
   {
     slug: "cardboard-scrap",
     name: "Carton & Cardboard Scrap",
+    localAliases: ["Gatta", "Khokha", "Corrugated Boxes", "Pootha"],
     summary: "Corrugated cartons, boxes and packaging board from retail, warehousing and manufacturing.",
-    metaTitle: "Carton & Cardboard Scrap Rate in Mumbai — Bulk Carton Buyers",
+    metaTitle: "Carton & Gatta Scrap Buyers in Mumbai — Bulk Khokha Pickup",
     metaDescription:
-      "Sell corrugated cardboard and carton scrap in bulk from warehouses, retail stores and factories. One-time lots and scheduled pickups. Enquire now.",
+      "Sell corrugated cardboard cartons (gatta / khokha) in bulk from Mumbai warehouses, shops and societies. Scheduled pickups — WhatsApp for a quotation.",
     h1: "Cardboard and carton scrap",
     intro: [
       "Corrugated cardboard is one of the highest-volume recyclable materials generated by warehouses, retail stores, e-commerce operations and factories. It is bulky, so regular collection matters as much as price.",
@@ -461,7 +468,7 @@ const coreMaterials: Material[] = [
       "Old computers, laptops, servers, printers, UPS units, mobile phones and other electronics are classed as e-waste. In India, e-waste is governed by the E-Waste (Management) Rules, 2022, which require it to be channelled to registered recyclers or refurbishers rather than dismantled informally.",
       "Offices and factories often have e-waste mixed in with other scrap during a clearance. Tell us what electronic items you have, and we will be clear about what we can handle and what needs to go through a different channel.",
     ],
-    image: images.wireScrap,
+    image: images.eWaste,
     examples: [
       "Desktop computers, laptops and monitors",
       "Servers, networking equipment and UPS units",
@@ -556,7 +563,7 @@ const coreMaterials: Material[] = [
       "Electrical scrap combines several valuable metals: copper and aluminium in cables and windings, steel in panel enclosures and motor bodies, and brass in terminals and fittings.",
       "Rewiring projects, factory maintenance and building clearances produce electrical scrap in bulk. Tell us what you have and whether anything still works.",
     ],
-    image: images.wireScrap,
+    image: images.electricalSwitchgear,
     examples: [
       "Electric motors and starters",
       "Power and control cables",

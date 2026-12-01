@@ -17,8 +17,8 @@ export function generateMetadata(): Metadata {
   const rates = getPublishedRates();
   if (!rates) return { title: "Page not found", robots: { index: false } };
   return buildMetadata({
-    title: "Scrap Rate Today in Mumbai — Copper, Iron, Raddi Price List",
-    description: `Indicative scrap rates in Mumbai, updated ${formatPostDate(rates.updatedAt)}: copper, brass, aluminium, iron, steel, raddi, plastic. Final price depends on grade and quantity.`,
+    title: "Scrap Rate Today in Mumbai — Loha, Copper, Brass, Raddi Price List",
+    description: `Indicative scrap rates in Mumbai, updated ${formatPostDate(rates.updatedAt)}: iron (loha/lokhand), copper (tamba), brass (pital), aluminium, raddi, plastic. Final price depends on grade and lot size.`,
     path: "/scrap-rates",
   });
 }
@@ -31,7 +31,7 @@ export default function ScrapRatesPage() {
     <>
       <PageHero
         title="Scrap rates in Mumbai"
-        intro={`Indicative rates, updated ${formatPostDate(rates.updatedAt)}. The final price for your lot depends on grade, condition, quantity and the market on the day — send photos for an exact quotation.`}
+        intro={`Indicative Mumbai rate ranges, updated ${formatPostDate(rates.updatedAt)}. Rates show a realistic min–max range because final price depends on grade, clean vs mixed condition, lot weight and pickup access — send photos on WhatsApp for an exact quotation.`}
         crumbs={[{ name: "Scrap rates", path: "/scrap-rates" }]}
         quoteHref="/bulk-scrap#quote"
         quoteLabel="Get an exact quotation"
@@ -46,7 +46,7 @@ export default function ScrapRatesPage() {
                 <tr className="border-b-2 border-forest text-sm uppercase tracking-[0.1em] text-forest">
                   <th scope="col" className="py-3 pr-4">Material</th>
                   <th scope="col" className="py-3 pr-4">Grade</th>
-                  <th scope="col" className="py-3 text-right">Indicative rate</th>
+                  <th scope="col" className="py-3 text-right">Indicative range</th>
                 </tr>
               </thead>
               <tbody>
@@ -56,9 +56,16 @@ export default function ScrapRatesPage() {
                     <tr key={`${r.materialSlug}-${r.grade}`} className="border-b border-rule">
                       <td className="py-3.5 pr-4 font-semibold text-ink">
                         {m ? (
-                          <Link href={`/materials/${m.slug}`} className="hover:text-accent-strong hover:underline">
-                            {m.name}
-                          </Link>
+                          <div>
+                            <Link href={`/scrap-rates/${m.slug}`} className="hover:text-accent-strong hover:underline">
+                              {m.name}
+                            </Link>
+                            {m.localAliases && m.localAliases.length > 0 && (
+                              <span className="mt-0.5 block text-xs font-normal text-muted">
+                                {m.localAliases.slice(0, 3).join(" · ")}
+                              </span>
+                            )}
+                          </div>
                         ) : (
                           r.materialSlug
                         )}
@@ -74,8 +81,9 @@ export default function ScrapRatesPage() {
             </table>
           </div>
           <p className="mt-6 text-sm text-muted">
-            Rates are indicative for bulk quantities in Mumbai and are not an offer. Scrap prices follow commodity markets and
-            change frequently. See <Link href="/blog/why-scrap-rates-change" className="underline">why scrap rates change</Link>.
+            Rates are indicative ranges for Mumbai pickups and are not an offer. Clean, sorted bulk lots sit near the top of the range;
+            small, mixed or hard-to-access pickups sit lower. Scrap prices follow commodity markets — see{" "}
+            <Link href="/blog/why-scrap-rates-change" className="underline">why scrap rates change</Link>.
           </p>
         </Container>
       </section>

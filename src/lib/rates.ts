@@ -1,16 +1,73 @@
 import { MAX_AGE_DAYS, scrapRates, type RateItem } from "@/data/rates";
 
+export type ResolvedRateItem = Omit<RateItem, "min" | "max"> & {
+  min: number;
+  max: number;
+};
+
+const DEFAULT_MIN_RATIO = 0.72;
+
+/**
+ * Given a single daily top rate (e.g. Copper ₹700/kg), returns a clean
+ * approximate range (e.g. ₹500–₹700/kg) rounded to an intuitive step so
+ * area, grade and lot-size differences are communicated clearly upfront.
+ */
+export function computeRateRange(topRate: number, minRatio = DEFAULT_MIN_RATIO): { min: number; max: number } {
+  const safeTop = Math.max(0, Math.round(topRate));
+  const clampedRatio = Math.min(1, Math.max(0.1, minRatio));
+  const step = safeTop >= 200 ? 10 : safeTop >= 50 ? 5 : 1;
+  const rawMin = safeTop * clampedRatio;
+  const min = Math.min(safeTop, Math.max(0, Math.round(rawMin / step) * step));
+  return { min, max: safeTop };
+}
+
+export function resolveRateRange(item: RateItem): { min: number; max: number } {
+  if (typeof item.min === "number" && typeof item.max === "number") {
+    return { min: Math.min(item.min, item.max), max: Math.max(item.min, item.max) };
+  }
+  if (typeof item.topRate === "number") {
+    return computeRateRange(item.topRate, item.minRatio);
+  }
+  return { min: 0, max: 0 };
+}
+
 /** Rates are published only when present and recent. */
 export function getPublishedRates(
   data: { updatedAt: string | null; items: RateItem[] } = scrapRates,
   now: Date = new Date(),
-): { updatedAt: string; items: RateItem[] } | null {
+): { updatedAt: string; items: ResolvedRateItem[] } | null {
   if (!data.updatedAt || data.items.length === 0) return null;
   const updated = new Date(`${data.updatedAt}T00:00:00Z`);
   if (Number.isNaN(updated.getTime())) return null;
   const ageDays = (now.getTime() - updated.getTime()) / 86_400_000;
   if (ageDays > MAX_AGE_DAYS || ageDays < -1) return null;
-  return { updatedAt: data.updatedAt, items: data.items };
+  const resolved = data.items
+    .map((item) => ({ ...item, ...resolveRateRange(item) }))
+    .filter((item) => item.max > 0);
+  if (resolved.length === 0) return null;
+  return { updatedAt: data.updatedAt, items: resolved };
+}
+
+/** Distinct material slugs that currently have published indicative rates. */
+export function getPublishedRateMaterialSlugs(
+  data: { updatedAt: string | null; items: RateItem[] } = scrapRates,
+  now: Date = new Date(),
+): string[] {
+  const rates = getPublishedRates(data, now);
+  if (!rates) return [];
+  return [...new Set(rates.items.map((i) => i.materialSlug))];
+}
+
+/** Indicative rate rows for a single material slug, or null when unpublished/absent. */
+export function getPublishedRatesForMaterial(
+  materialSlug: string,
+  data: { updatedAt: string | null; items: RateItem[] } = scrapRates,
+  now: Date = new Date(),
+): { updatedAt: string; items: ResolvedRateItem[] } | null {
+  const rates = getPublishedRates(data, now);
+  if (!rates) return null;
+  const items = rates.items.filter((i) => i.materialSlug === materialSlug);
+  return items.length ? { updatedAt: rates.updatedAt, items } : null;
 }
 
 export const formatInr = (n: number) => `₹${n.toLocaleString("en-IN")}`;

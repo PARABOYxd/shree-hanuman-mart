@@ -4,7 +4,7 @@ import { getPublishedMaterials, getPublishedServices } from "@/lib/catalog";
 import { getPublishedPosts } from "@/lib/blog";
 import { langPages } from "@/data/lang-pages";
 import { langPath } from "@/lib/lang";
-import { getPublishedRates } from "@/lib/rates";
+import { getPublishedRateMaterialSlugs, getPublishedRates } from "@/lib/rates";
 import {
   getPublishedCities,
   getPublishedLocalities,
@@ -43,7 +43,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     entry("/privacy-policy", 0.2, undefined),
     entry("/terms-and-conditions", 0.2, undefined),
     ...(cities.length ? [entry("/service-areas", 0.6)] : []),
-    ...(getPublishedRates() ? [entry("/scrap-rates", 0.8, getPublishedRates()!.updatedAt)] : []),
+    ...(getPublishedRates()
+      ? [
+          entry("/scrap-rates", 0.8, getPublishedRates()!.updatedAt),
+          ...getPublishedRateMaterialSlugs().map((slug) => entry(`/scrap-rates/${slug}`, 0.7, getPublishedRates()!.updatedAt)),
+        ]
+      : []),
   ];
 
   return [

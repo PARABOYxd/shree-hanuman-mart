@@ -19,17 +19,17 @@ export function Header() {
       >
         Skip to content
       </a>
-      <Container className="flex h-[4.5rem] items-center justify-between gap-3 sm:gap-6">
-        <Logo />
+      <Container className="flex h-[4.5rem] items-center justify-between gap-3 sm:gap-5">
+        <Logo className="shrink-0" />
 
         <nav aria-label="Main" className="hidden lg:block">
-          <ul className="flex items-center gap-1">
+          <ul className="flex items-center gap-0.5 xl:gap-1">
             {primaryNav.map((item) =>
               item.href === "/services" ? (
                 <li key={item.href} className="group relative">
                   <Link
                     href="/services"
-                    className="inline-flex items-center gap-1 px-3 py-2 text-[0.94rem] font-medium text-ink-soft hover:text-forest"
+                    className="inline-flex items-center gap-1 whitespace-nowrap px-2 py-2 text-[0.88rem] font-medium text-ink-soft hover:text-forest xl:px-2.5 xl:text-[0.94rem]"
                   >
                     Services
                     <ChevronDown
@@ -64,7 +64,10 @@ export function Header() {
                 </li>
               ) : (
                 <li key={item.href}>
-                  <Link href={item.href} className="px-3 py-2 text-[0.94rem] font-medium text-ink-soft hover:text-forest">
+                  <Link
+                    href={item.href}
+                    className="whitespace-nowrap px-2 py-2 text-[0.88rem] font-medium text-ink-soft hover:text-forest xl:px-2.5 xl:text-[0.94rem]"
+                  >
                     {item.label}
                   </Link>
                 </li>
@@ -73,24 +76,24 @@ export function Header() {
           </ul>
         </nav>
 
-        <div className="flex items-center gap-2">
+        <div className="flex shrink-0 items-center gap-2">
           <a
             href={`tel:${siteConfig.contact.phone}`}
             data-placement="header"
-            className="hidden items-center gap-2 px-2 text-[0.94rem] font-semibold text-forest hover:text-accent-strong xl:inline-flex"
+            className="hidden items-center gap-2 whitespace-nowrap px-2 text-[0.92rem] font-semibold text-forest hover:text-accent-strong xl:inline-flex"
           >
-            <Phone className="size-4" aria-hidden="true" />
+            <Phone className="size-4 shrink-0" aria-hidden="true" />
             {siteConfig.contact.phoneDisplay}
           </a>
           {/* Display is controlled by wrappers: ButtonLink's own inline-flex would override `hidden`. */}
           <span className="hidden sm:block xl:hidden">
-            <ButtonLink href={`tel:${siteConfig.contact.phone}`} variant="primary" placement="header">
-              <Phone className="size-4" aria-hidden="true" />
+            <ButtonLink href={`tel:${siteConfig.contact.phone}`} variant="primary" placement="header" className="whitespace-nowrap">
+              <Phone className="size-4 shrink-0" aria-hidden="true" />
               Call now
             </ButtonLink>
           </span>
           <span className="hidden lg:block">
-            <QuoteLink className={buttonClass("secondary")} placement="header">Get a quote</QuoteLink>
+            <QuoteLink className={buttonClass("secondary", "whitespace-nowrap")} placement="header">Get a quote</QuoteLink>
           </span>
           <a
             href={`tel:${siteConfig.contact.phone}`}

@@ -3,6 +3,7 @@ import { MapPin } from "lucide-react";
 import { absoluteUrl, getSiteUrl, siteConfig } from "@/config/site";
 import { getLocationMaterial, getLocationService, nearbyLocalities, pseoPaths } from "@/lib/pseo";
 import { getPublishedMaterials } from "@/lib/catalog";
+import { getPublishedRates } from "@/lib/rates";
 import type { City, Locality } from "@/types/location";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { Container } from "@/components/shared/Container";
@@ -94,7 +95,16 @@ export function LocalityDetail({ city, locality }: { city: City; locality: Local
             What we buy in {locality.name}
           </h2>
           <p className="mt-3 max-w-2xl text-lg text-muted">
-            From one old AC to a whole godown — tap an item for details, or send everything in one enquiry.
+            Kabadiwala, bhangarwala and raddiwala pickup in {locality.name} — from one old AC or household raddi to a full godown.
+            {getPublishedRates() && (
+              <>
+                {" "}
+                <Link href="/scrap-rates" className="font-semibold text-accent-strong underline">
+                  Check today&apos;s Mumbai rate ranges
+                </Link>
+                .
+              </>
+            )}
           </p>
           <ul className="mt-8 grid grid-cols-2 gap-x-6 sm:grid-cols-3 lg:grid-cols-4">
             {getPublishedMaterials().map((m) => (
@@ -106,7 +116,12 @@ export function LocalityDetail({ city, locality }: { city: City; locality: Local
                   prefetch={false}
                   className="block py-3 font-semibold text-ink hover:text-accent-strong"
                 >
-                  {m.name}
+                  <span>{m.name}</span>
+                  {m.localAliases && m.localAliases.length > 0 && (
+                    <span className="mt-0.5 block text-xs font-normal text-muted">
+                      {m.localAliases.slice(0, 2).join(" / ")}
+                    </span>
+                  )}
                 </Link>
               </li>
             ))}

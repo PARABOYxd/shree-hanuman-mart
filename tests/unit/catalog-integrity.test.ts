@@ -65,8 +65,10 @@ describe("catalogue integrity", () => {
     expect(text).not.toMatch(/₹|\bRs\.?\s?\d|\bINR\b|per kg/i);
   });
 
-  it("gives every image alt text", () => {
+  it("gives every image alt text and unique images across all materials", () => {
     for (const i of all) expect(i.image.alt.length).toBeGreaterThan(10);
+    const matImages = materials.map((m) => m.image.src);
+    expect(new Set(matImages).size).toBe(materials.length);
   });
 
   it("uses only owner-provided business facts", () => {

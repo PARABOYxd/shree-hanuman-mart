@@ -3,7 +3,9 @@ import type { Faq, Material } from "@/types/catalog";
 import type { Crumb } from "@/lib/seo/schema";
 import { serviceSchema } from "@/lib/seo/schema";
 import { resolveServices } from "@/lib/catalog";
+import { getPublishedRatesForMaterial } from "@/lib/rates";
 import type { City } from "@/types/location";
+import Link from "next/link";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { Container } from "@/components/shared/Container";
 import { PageHero } from "./PageHero";
@@ -40,6 +42,7 @@ export function MaterialDetail({
   city?: City;
 }) {
   const context = city ? `${material.name}, ${city.name}` : material.name;
+  const materialRates = getPublishedRatesForMaterial(material.slug);
   return (
     <>
       <JsonLd
@@ -52,6 +55,19 @@ export function MaterialDetail({
       <PageHero title={title ?? material.h1} intro={intro ?? material.intro} crumbs={crumbs} image={material.image} topic={context.toLowerCase()} />
 
       <QuickAnswer {...materialAnswer(material, city)} />
+
+      {material.localAliases && material.localAliases.length > 0 && (
+        <section className="border-b border-rule bg-white py-4" aria-label="Local names">
+          <Container className="flex flex-wrap items-center gap-x-3 gap-y-2 text-sm text-ink-soft">
+            <span className="font-semibold text-forest">Also searched as:</span>
+            {material.localAliases.map((alias) => (
+              <span key={alias} className="rounded-full border border-rule bg-paper px-3 py-0.5 font-medium text-ink">
+                {alias}
+              </span>
+            ))}
+          </Container>
+        </section>
+      )}
 
       {material.regulatoryNote && (
         <section className="border-b border-rule bg-signal/10">
@@ -92,9 +108,19 @@ export function MaterialDetail({
                 </li>
               ))}
             </ul>
-            <p className="mt-6 text-[0.95rem] text-muted">
-              We do not publish rates. Scrap markets move often, so every lot is quoted on its actual grade and quantity.
-            </p>
+            {materialRates ? (
+              <p className="mt-6 text-[0.95rem] text-muted">
+                See today&apos;s indicative Mumbai range on our{" "}
+                <Link href={`/scrap-rates/${material.slug}`} className="font-semibold text-accent-strong underline">
+                  {material.name} rate page
+                </Link>
+                .
+              </p>
+            ) : (
+              <p className="mt-6 text-[0.95rem] text-muted">
+                We do not publish fixed rates because scrap markets move often, so every lot is quoted on its actual grade and quantity.
+              </p>
+            )}
           </div>
         </Container>
       </section>

@@ -2,7 +2,12 @@ import { describe, expect, it } from "vitest";
 import { langPages } from "@/data/lang-pages";
 import { getMaterial, getService } from "@/lib/catalog";
 import { langPath, languagesForEnPath, languagesForKey } from "@/lib/lang";
-import { getPublishedRates } from "@/lib/rates";
+import {
+  computeRateRange,
+  getPublishedRateMaterialSlugs,
+  getPublishedRates,
+  getPublishedRatesForMaterial,
+} from "@/lib/rates";
 import sitemap from "@/app/sitemap";
 import { getSiteUrl } from "@/config/site";
 
@@ -51,9 +56,13 @@ describe("scrap rates gate", () => {
   const now = new Date("2026-12-10T00:00:00Z");
   const item = { materialSlug: "copper-scrap", grade: "Wire", min: 1, max: 2, unit: "kg" as const };
 
-  it("is hidden while no rates are entered (shipped state)", () => {
-    expect(getPublishedRates()).toBeNull();
-    expect(sitemap().some((e) => e.url.endsWith("/scrap-rates"))).toBe(false);
+  it("publishes active rates and includes rate pages in sitemap", () => {
+    const published = getPublishedRates();
+    expect(published).not.toBeNull();
+    expect(published?.items.length).toBeGreaterThan(0);
+    const urls = sitemap().map((e) => e.url);
+    expect(urls.some((u) => u.endsWith("/scrap-rates"))).toBe(true);
+    expect(urls.some((u) => u.endsWith("/scrap-rates/copper-scrap"))).toBe(true);
   });
 
   it("publishes recent rates", () => {
@@ -64,5 +73,19 @@ describe("scrap rates gate", () => {
     expect(getPublishedRates({ updatedAt: "2026-11-01", items: [item] }, now)).toBeNull();
     expect(getPublishedRates({ updatedAt: "2026-12-05", items: [] }, now)).toBeNull();
     expect(getPublishedRates({ updatedAt: null, items: [item] }, now)).toBeNull();
+  });
+
+  it("computes an intuitive min-max range from a single daily top rate", () => {
+    expect(computeRateRange(700)).toEqual({ min: 500, max: 700 });
+    expect(computeRateRange(35)).toEqual({ min: 25, max: 35 });
+    const data = {
+      updatedAt: "2026-12-05",
+      items: [{ materialSlug: "copper-scrap", grade: "Bare wire", topRate: 700, unit: "kg" as const }],
+    };
+    const published = getPublishedRates(data, now);
+    expect(published?.items[0]).toMatchObject({ min: 500, max: 700, unit: "kg" });
+    expect(getPublishedRateMaterialSlugs(data, now)).toEqual(["copper-scrap"]);
+    expect(getPublishedRatesForMaterial("copper-scrap", data, now)?.items).toHaveLength(1);
+    expect(getPublishedRatesForMaterial("iron-scrap", data, now)).toBeNull();
   });
 });

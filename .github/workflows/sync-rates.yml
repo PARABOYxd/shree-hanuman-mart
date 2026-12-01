@@ -1,0 +1,33 @@
+name: Sync Daily Scrap Rates
+
+on:
+  schedule:
+    # Runs every morning at 09:00 IST (03:30 UTC)
+    - cron: "30 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync-rates:
+    runs-on: ubuntu-latest
+    if: ${{ secrets.RATES_SHEET_CSV_URL != '' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Sync rates from Google Sheet CSV
+        env:
+          RATES_SHEET_CSV_URL: ${{ secrets.RATES_SHEET_CSV_URL }}
+        run: npm run sync:rates
+      - name: Commit updated rates
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if ! git diff --quiet src/data/rates.ts; then
+            git add src/data/rates.ts
+            git commit -m "chore: sync daily scrap rates"
+            git push
+          fi

@@ -1,0 +1,104 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { getMaterial } from "@/lib/catalog";
+import { formatPostDate } from "@/lib/blog";
+import { formatInr, getPublishedRateMaterialSlugs, getPublishedRatesForMaterial } from "@/lib/rates";
+import { buildMetadata } from "@/lib/seo/metadata";
+import { faqSchema } from "@/lib/seo/schema";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { PageHero } from "@/components/sections/PageHero";
+import { EnquirySection } from "@/components/sections/EnquirySection";
+import { FAQSection } from "@/components/sections/FAQSection";
+import { CTASection } from "@/components/sections/CTASection";
+import { Container } from "@/components/shared/Container";
+
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+  return getPublishedRateMaterialSlugs().map((slug) => ({ slug }));
+}
+
+export async function generateMetadata({ params }: PageProps<"/scrap-rates/[slug]">): Promise<Metadata> {
+  const { slug } = await params;
+  const material = getMaterial(slug);
+  const rates = getPublishedRatesForMaterial(slug);
+  if (!material || !rates) return { title: "Page not found", robots: { index: false } };
+  const aliases = material.localAliases?.slice(0, 2).join(" / ");
+  const label = aliases ? `${material.name} (${aliases})` : material.name;
+  return buildMetadata({
+    title: `${label} Rate Today in Mumbai`,
+    description: `Indicative ${label.toLowerCase()} scrap rate range in Mumbai, updated ${formatPostDate(rates.updatedAt)}. Clean bulk vs mixed grade estimates — WhatsApp photos for exact quote.`,
+    path: `/scrap-rates/${slug}`,
+  });
+}
+
+export default async function MaterialRatePage({ params }: PageProps<"/scrap-rates/[slug]">) {
+  const { slug } = await params;
+  const material = getMaterial(slug);
+  const rates = getPublishedRatesForMaterial(slug);
+  if (!material || !rates) notFound();
+
+  const aliases = material.localAliases?.length ? ` (${material.localAliases.join(", ")})` : "";
+  const faqs = [
+    {
+      question: `Why is the ${material.name.toLowerCase()} rate shown as a range instead of one fixed price?`,
+      answer: `Scrap rate depends on purity, segregation, total weight and pickup access across Mumbai. Clean sorted bulk lots receive the upper end of the range, while mixed or smaller pickups fall towards the lower end.`,
+    },
+    ...material.faqs,
+  ];
+
+  return (
+    <>
+      <JsonLd data={faqSchema(faqs)} />
+      <PageHero
+        title={`${material.name} rate in Mumbai`}
+        intro={`Indicative Mumbai rate range${aliases}, updated ${formatPostDate(rates.updatedAt)}. Send photos and approximate quantity on WhatsApp for an exact quote.`}
+        crumbs={[
+          { name: "Scrap rates", path: "/scrap-rates" },
+          { name: material.name, path: `/scrap-rates/${slug}` },
+        ]}
+        image={material.image}
+        quoteHref="#quote"
+        quoteLabel="Get an exact quotation"
+        topic={`today's ${material.name.toLowerCase()} rate in Mumbai`}
+      />
+      <section className="py-14 sm:py-18">
+        <Container className="max-w-4xl">
+          <div className="overflow-x-auto">
+            <table className="w-full border-collapse text-left">
+              <caption className="sr-only">Indicative {material.name} rates in Mumbai</caption>
+              <thead>
+                <tr className="border-b-2 border-forest text-sm uppercase tracking-[0.1em] text-forest">
+                  <th scope="col" className="py-3 pr-4">Grade / Type</th>
+                  <th scope="col" className="py-3 text-right">Indicative range</th>
+                </tr>
+              </thead>
+              <tbody>
+                {rates.items.map((r) => (
+                  <tr key={r.grade} className="border-b border-rule">
+                    <td className="py-3.5 pr-4 font-semibold text-ink">{r.grade}</td>
+                    <td className="py-3.5 text-right font-display font-bold tabular-nums text-ink">
+                      {r.min === r.max ? formatInr(r.min) : `${formatInr(r.min)}–${formatInr(r.max)}`} / {r.unit}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm">
+            <Link href={`/materials/${material.slug}`} className="font-semibold text-accent-strong hover:underline">
+              Full {material.name} buying guide →
+            </Link>
+            <Link href="/scrap-rates" className="font-semibold text-accent-strong hover:underline">
+              All Mumbai scrap rates →
+            </Link>
+          </div>
+        </Container>
+      </section>
+      <EnquirySection form="bulk" context={`${material.name} rate enquiry (Mumbai)`} defaults={{ scrapCategory: material.scrapCategory }} />
+      <FAQSection faqs={faqs} title={`${material.name} rate: common questions`} />
+      <CTASection title={`Sell ${material.name.toLowerCase()} in Mumbai`} quoteHref="#quote" quoteLabel="Get an exact quotation" />
+    </>
+  );
+}

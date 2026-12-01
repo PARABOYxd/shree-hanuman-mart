@@ -9,6 +9,7 @@ export const primaryNav: NavLink[] = [
   { label: "About", href: "/about" },
   { label: "Services", href: "/services" },
   { label: "Materials We Buy", href: "/materials" },
+  ...(getPublishedRates() ? [{ label: "Rates", href: "/scrap-rates" }] : []),
   { label: "Bulk Scrap", href: "/bulk-scrap" },
   { label: "Contact", href: "/contact" },
 ];

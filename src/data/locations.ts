@@ -1,6 +1,7 @@
 import type { City, Locality, LocationMaterial, LocationService } from "@/types/location";
 import { mumbai, mumbaiMaterials, mumbaiServices } from "./areas/mumbai-city";
 import { mumbaiCoreLocalities } from "./areas/mumbai-core";
+import { mumbaiExpansionLocalities } from "./areas/mumbai-expansion";
 import { mumbaiLocalities } from "./areas/mumbai-localities";
 
 /**
@@ -28,7 +29,7 @@ import { mumbaiLocalities } from "./areas/mumbai-localities";
 
 export const cities: City[] = [mumbai];
 
-export const localities: Locality[] = [...mumbaiCoreLocalities, ...mumbaiLocalities];
+export const localities: Locality[] = [...mumbaiCoreLocalities, ...mumbaiLocalities, ...mumbaiExpansionLocalities];
 
 export const locationServices: LocationService[] = [...mumbaiServices];
 

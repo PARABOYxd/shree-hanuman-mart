@@ -113,9 +113,15 @@ test("shop details appear on the contact page with a map", async ({ page }) => {
   await expect(page.locator('iframe[title*="Map"]')).toHaveAttribute("src", /400016/);
 });
 
-test("rates page stays hidden until real rates are entered", async ({ page }) => {
+test("rates pages render Mumbai indicative ranges when active", async ({ page }) => {
   const res = await page.goto("/scrap-rates");
-  expect(res?.status()).toBe(404);
+  expect(res?.status()).toBe(200);
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("Scrap rates in Mumbai");
+  await expect(page.getByText("Copper Scrap").first()).toBeVisible();
+
+  const copper = await page.goto("/scrap-rates/copper-scrap");
+  expect(copper?.status()).toBe(200);
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("Copper Scrap rate in Mumbai");
 });
 
 test("print short links redirect to WhatsApp and Google", async ({ request }) => {

@@ -463,7 +463,7 @@ export const services: Service[] = [
       "Most homes have one room that slowly becomes the store: old appliances, broken furniture, newspapers, cartons, pipes and fittings left after repairs. Clearing it yourself means many trips and many buyers.",
       "We clear single rooms, terraces, garages and storerooms in one visit and pay for the recyclable material. Tell us what is there and we will quote.",
     ],
-    image: images.packedRoom,
+    image: images.woodenFurniture,
     audience: [
       "Households clearing a storeroom, loft or terrace",
       "Families preparing a room for a new use or a tenant",
@@ -678,7 +678,7 @@ export const services: Service[] = [
       "Some businesses produce scrap every week: retail stores and supermarkets with cartons, factories with offcuts, hotels and hospitals with packaging, offices with paper. Dealing with it ad hoc wastes time and storage space.",
       "A scheduled collection keeps scrap moving off your premises. We agree the materials, the frequency and the basis of payment, and collect on the agreed days.",
     ],
-    image: images.paperBales,
+    image: images.cardboardScrap,
     audience: [
       "Retail stores, supermarkets and malls",
       "Factories and workshops with steady scrap output",
@@ -782,7 +782,7 @@ export const services: Service[] = [
       "Businesses that generate scrap all year round — factories, warehouses, retail chains, hospitals, hotels and large offices — often sell it informally, to whoever turns up. That makes it hard to track how much is sold, at what value, and whether it was handled properly.",
       "An annual contract puts it on a clear footing. The materials, pickup frequency, basis of valuation, weighing method and documentation are agreed once, and every pickup during the year follows the same terms.",
     ],
-    image: images.scrapBaleLift,
+    image: images.productionFloor,
     audience: [
       "Factories and manufacturing units with continuous process scrap",
       "Warehouses, distribution centres and e-commerce operations",
