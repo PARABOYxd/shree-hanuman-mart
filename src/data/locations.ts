@@ -1,6 +1,7 @@
-import type { City, Locality, LocationMaterial, LocationService } from "@/types/location";
+import type { City, Locality, LocalityTopic, LocationMaterial, LocationService } from "@/types/location";
 import { mumbai, mumbaiMaterials, mumbaiServices } from "./areas/mumbai-city";
 import { mumbaiCoreLocalities } from "./areas/mumbai-core";
+import { mumbaiCoreTopics } from "./areas/mumbai-core-topics";
 import { mumbaiExpansionLocalities } from "./areas/mumbai-expansion";
 import { mumbaiLocalities } from "./areas/mumbai-localities";
 
@@ -34,3 +35,9 @@ export const localities: Locality[] = [...mumbaiCoreLocalities, ...mumbaiLocalit
 export const locationServices: LocationService[] = [...mumbaiServices];
 
 export const locationMaterials: LocationMaterial[] = [...mumbaiMaterials];
+
+/**
+ * Neighbourhood × service/material pages, added in batches of 7 areas.
+ * Batch 1 (Dec 2026): the core, Lower Parel to Khar Road.
+ */
+export const localityTopics: LocalityTopic[] = [...mumbaiCoreTopics];

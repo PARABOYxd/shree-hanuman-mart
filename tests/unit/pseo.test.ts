@@ -2,7 +2,11 @@ import { describe, expect, it } from "vitest";
 import {
   checkCity,
   checkLocality,
+  checkLocalityTopic,
   featuredLocalities,
+  getPublishedLocalityTopics,
+  resolveTopic,
+  topicsInLocality,
   getPublishedLocalities,
   nearbyLocalities,
   getPublishedCities,
@@ -10,8 +14,8 @@ import {
   getPublishedLocationServices,
   PSEO_RULES,
 } from "@/lib/pseo";
-import { cities, localities, locationMaterials, locationServices } from "@/data/locations";
-import type { City, Locality, LocationMaterial, LocationService } from "@/types/location";
+import { cities, localities, localityTopics, locationMaterials, locationServices } from "@/data/locations";
+import type { City, Locality, LocalityTopic, LocationMaterial, LocationService } from "@/types/location";
 
 const words = (n: number) => Array.from({ length: n }, (_, i) => `word${i}`).join(" ");
 
@@ -182,5 +186,68 @@ describe("shipped location data", () => {
     for (const c of cities) if (c.published) expect(checkCity(c)).toEqual({ ok: true });
     expect(getPublishedLocationServices().length).toBe(locationServices.filter((e) => e.published).length);
     expect(getPublishedLocationMaterials().length).toBe(locationMaterials.filter((e) => e.published).length);
+  });
+});
+
+describe("locality × topic pages (batch 1)", () => {
+  const shingles = (text: string, n = 7) => {
+    const w = text.toLowerCase().replace(/[^a-z0-9\s]/g, " ").split(/\s+/).filter(Boolean);
+    const out = new Set<string>();
+    for (let i = 0; i + n <= w.length; i++) out.add(w.slice(i, i + n).join(" "));
+    return out;
+  };
+  const body = (t: LocalityTopic) => [...t.intro, ...t.local, ...t.faqs.flatMap((f) => [f.question, f.answer])].join(" ");
+
+  it("publishes every entry, each passing the gate", () => {
+    for (const t of localityTopics) expect(checkLocalityTopic(t), `${t.localitySlug}/${t.topicSlug}`).toEqual({ ok: true });
+    expect(getPublishedLocalityTopics()).toHaveLength(localityTopics.length);
+  });
+
+  it("covers the seven core areas with five topics each, all different within an area", () => {
+    for (const slug of ["lower-parel", "prabhadevi", "dadar", "matunga", "mahim", "bandra", "khar"]) {
+      const topics = topicsInLocality("mumbai", slug).map((t) => t.topicSlug);
+      expect(topics, slug).toHaveLength(5);
+      expect(new Set(topics).size, slug).toBe(5);
+      for (const t of topics) expect(resolveTopic(t), t).toBeTruthy();
+    }
+  });
+
+  it("gives every page a unique H1, title and description", () => {
+    for (const key of ["h1", "seoTitle", "seoDescription"] as const) {
+      const values = localityTopics.map((t) => t[key]);
+      expect(new Set(values).size, key).toBe(values.length);
+    }
+  });
+
+  it("never repeats a paragraph or FAQ between pages", () => {
+    const seen = new Map<string, string>();
+    for (const t of localityTopics) {
+      for (const p of [...t.intro, ...t.local, ...t.faqs.map((f) => f.question), ...t.faqs.map((f) => f.answer)]) {
+        const id = `${t.localitySlug}/${t.topicSlug}`;
+        expect(seen.get(p) ?? id, `"${p.slice(0, 50)}…" also on ${seen.get(p)}`).toBe(id);
+        seen.set(p, id);
+      }
+    }
+  });
+
+  it("keeps pages substantially different from each other (shared 7-word phrases < 15%)", () => {
+    const sets = localityTopics.map((t) => ({ id: `${t.localitySlug}/${t.topicSlug}`, s: shingles(body(t)) }));
+    for (let i = 0; i < sets.length; i++) {
+      for (let j = i + 1; j < sets.length; j++) {
+        const a = sets[i], b = sets[j];
+        let shared = 0;
+        for (const x of a.s) if (b.s.has(x)) shared++;
+        const ratio = shared / Math.min(a.s.size, b.s.size);
+        expect(ratio, `${a.id} vs ${b.id}`).toBeLessThan(0.15);
+      }
+    }
+  });
+
+  it("rejects thin or unknown topic pages", () => {
+    const good = localityTopics[0];
+    expect(checkLocalityTopic({ ...good, intro: ["Too short."], local: [] }).ok).toBe(false);
+    expect(checkLocalityTopic({ ...good, topicSlug: "gold-scrap" }).ok).toBe(false);
+    expect(checkLocalityTopic({ ...good, localitySlug: "atlantis" }).ok).toBe(false);
+    expect(checkLocalityTopic({ ...good, faqs: good.faqs.slice(0, 1) }).ok).toBe(false);
   });
 });

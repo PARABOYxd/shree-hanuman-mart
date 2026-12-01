@@ -65,6 +65,28 @@ export type LocationService = {
   faqs?: Faq[];
 };
 
+/**
+ * One service or material in one neighbourhood, e.g. "AC scrap in Dadar".
+ * URL: /service-areas/{city}/{locality}/{topic}. Every entry carries its own
+ * local copy and FAQs — the publishing gate and a uniqueness test stop thin
+ * or near-duplicate pages from being built.
+ */
+export type LocalityTopic = {
+  citySlug: string;
+  localitySlug: string;
+  /** Slug of a published service or material. */
+  topicSlug: string;
+  h1: string;
+  /** First paragraph is the hero intro. Unique to this page. */
+  intro: string[];
+  /** How the job works in this neighbourhood. Unique to this page. */
+  local: string[];
+  faqs: Faq[];
+  published: boolean;
+  seoTitle: string;
+  seoDescription: string;
+};
+
 export type LocationMaterial = {
   citySlug: string;
   materialSlug: string;

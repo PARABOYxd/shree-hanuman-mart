@@ -1,6 +1,7 @@
 import { expect, test } from "@playwright/test";
 import { services } from "../../src/data/services";
 import { materials } from "../../src/data/materials";
+import { mumbaiCoreTopics } from "../../src/data/areas/mumbai-core-topics";
 
 const WA = "https://wa.me/919821816308";
 
@@ -44,6 +45,18 @@ test("all material pages load", async ({ request }) => {
   }
 });
 
+test("all area × service pages load and are linked from their area page", async ({ request, page }) => {
+  for (const t of mumbaiCoreTopics) {
+    const res = await request.get(`/service-areas/mumbai/${t.localitySlug}/${t.topicSlug}`);
+    expect(res.status(), `${t.localitySlug}/${t.topicSlug}`).toBe(200);
+  }
+  await page.goto("/service-areas/mumbai/dadar");
+  await page.getByRole("link", { name: "Shop clearance in Dadar" }).first().click();
+  await expect(page).toHaveURL(/\/service-areas\/mumbai\/dadar\/shop-clearance$/);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Shop clearance in Dadar");
+  await expect(page.locator("#quote form")).toBeVisible();
+});
+
 test("WhatsApp CTAs open the configured number", async ({ page }) => {
   await page.goto("/services/bulk-scrap-buying");
   const links = page.locator('a[href^="https://wa.me/"]');
@@ -55,7 +68,7 @@ test("WhatsApp CTAs open the configured number", async ({ page }) => {
 });
 
 test("invalid routes return 404", async ({ page }) => {
-  for (const path of ["/does-not-exist", "/services/not-a-service", "/materials/gold", "/service-areas/pune", "/service-areas/mumbai/andheri", "/scrap-buyers/mumbai/brass-scrap"]) {
+  for (const path of ["/does-not-exist", "/services/not-a-service", "/materials/gold", "/service-areas/pune", "/service-areas/mumbai/andheri", "/service-areas/mumbai/dadar/gold-scrap", "/service-areas/mumbai/worli/shop-clearance", "/scrap-buyers/mumbai/gold-scrap"]) {
     const res = await page.goto(path);
     expect(res?.status(), path).toBe(404);
   }

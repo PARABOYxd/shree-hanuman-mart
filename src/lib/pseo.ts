@@ -1,13 +1,15 @@
 import {
   cities as allCities,
   localities as allLocalities,
+  localityTopics as allLocalityTopics,
   locationMaterials as allLocationMaterials,
   locationServices as allLocationServices,
 } from "@/data/locations";
 import { getMaterial, getService } from "@/lib/catalog";
 import { materials } from "@/data/materials";
 import { services } from "@/data/services";
-import type { City, Locality, LocationMaterial, LocationService } from "@/types/location";
+import type { City, Locality, LocalityTopic, LocationMaterial, LocationService } from "@/types/location";
+import type { Material, Service } from "@/types/catalog";
 
 /**
  * Publishing gates for programmatic SEO pages. A page that fails any gate is
@@ -20,6 +22,9 @@ export const PSEO_RULES = {
   minComboWords: 80,
   minLocalityWords: 100,
   minLocalityPlaces: 2,
+  minTopicWords: 150,
+  minTopicFaqs: 2,
+  maxDescriptionLength: 165,
 } as const;
 
 export function wordCount(paragraphs: string[]): number {
@@ -44,6 +49,7 @@ type Data = {
   localities: Locality[];
   locationServices: LocationService[];
   locationMaterials: LocationMaterial[];
+  localityTopics?: LocalityTopic[];
 };
 
 const defaultData: Data = {
@@ -51,6 +57,7 @@ const defaultData: Data = {
   localities: allLocalities,
   locationServices: allLocationServices,
   locationMaterials: allLocationMaterials,
+  localityTopics: allLocalityTopics,
 };
 
 /** Published cities, de-duplicated by slug (first entry wins). */
@@ -189,10 +196,63 @@ export function materialsInCity(citySlug: string, data: Data = defaultData) {
   return getPublishedLocationMaterials(data).filter((e) => e.citySlug === citySlug);
 }
 
+/* -------------------------------------------------------------------------- */
+/* Locality × topic pages, e.g. /service-areas/mumbai/dadar/shop-clearance     */
+/* -------------------------------------------------------------------------- */
+
+export type ResolvedTopic = { kind: "service"; item: Service } | { kind: "material"; item: Material };
+
+/** A topic slug is a published service or a published material. */
+export function resolveTopic(slug: string): ResolvedTopic | undefined {
+  const service = getService(slug);
+  if (service) return { kind: "service", item: service };
+  const material = getMaterial(slug);
+  return material ? { kind: "material", item: material } : undefined;
+}
+
+export function checkLocalityTopic(entry: LocalityTopic, data: Data = defaultData): GateResult {
+  const reasons: string[] = [];
+  if (!getLocality(entry.citySlug, entry.localitySlug, data)) reasons.push("locality not published");
+  if (!resolveTopic(entry.topicSlug)) reasons.push("topic is not a published service or material");
+  if (!entry.published) reasons.push("not published");
+  if (wordCount([...entry.intro, ...entry.local]) < PSEO_RULES.minTopicWords)
+    reasons.push(`unique content under ${PSEO_RULES.minTopicWords} words`);
+  if (entry.faqs.length < PSEO_RULES.minTopicFaqs) reasons.push(`fewer than ${PSEO_RULES.minTopicFaqs} FAQs`);
+  if (!entry.h1.trim() || !entry.seoTitle.trim() || !entry.seoDescription.trim()) reasons.push("missing H1, SEO title or description");
+  if (entry.seoDescription.length > PSEO_RULES.maxDescriptionLength) reasons.push("SEO description too long");
+  return reasons.length ? { ok: false, reasons } : { ok: true };
+}
+
+export function getPublishedLocalityTopics(data: Data = defaultData): LocalityTopic[] {
+  return dedupe(
+    (data.localityTopics ?? []).filter((e) => checkLocalityTopic(e, data).ok),
+    (e) => `${e.citySlug}/${e.localitySlug}/${e.topicSlug}`,
+  );
+}
+
+export function getLocalityTopic(citySlug: string, localitySlug: string, topicSlug: string, data: Data = defaultData) {
+  return getPublishedLocalityTopics(data).find(
+    (e) => e.citySlug === citySlug && e.localitySlug === localitySlug && e.topicSlug === topicSlug,
+  );
+}
+
+/** Topic pages of one neighbourhood, in data order. */
+export function topicsInLocality(citySlug: string, localitySlug: string, data: Data = defaultData) {
+  return getPublishedLocalityTopics(data).filter((e) => e.citySlug === citySlug && e.localitySlug === localitySlug);
+}
+
+/** The same topic in other neighbourhoods of the city, for cross-links. */
+export function sameTopicElsewhere(entry: LocalityTopic, data: Data = defaultData) {
+  return getPublishedLocalityTopics(data).filter(
+    (e) => e.citySlug === entry.citySlug && e.topicSlug === entry.topicSlug && e.localitySlug !== entry.localitySlug,
+  );
+}
+
 /** Canonical URL helpers — one URL per piece of content. */
 export const pseoPaths = {
   city: (city: string) => `/service-areas/${city}`,
   locality: (city: string, locality: string) => `/service-areas/${city}/${locality}`,
+  localityTopic: (city: string, locality: string, topic: string) => `/service-areas/${city}/${locality}/${topic}`,
   cityService: (city: string, service: string) => `/service-areas/${city}/${service}`,
   /** City × material pages live under /scrap-buyers; /service-areas/{city}/{material} redirects here. */
   cityMaterial: (city: string, material: string) => `/scrap-buyers/${city}/${material}`,

@@ -7,7 +7,9 @@ import { langPath } from "@/lib/lang";
 import { getPublishedRateMaterialSlugs, getPublishedRates } from "@/lib/rates";
 import {
   getPublishedCities,
+  getLocality,
   getPublishedLocalities,
+  getPublishedLocalityTopics,
   getPublishedLocationMaterials,
   getPublishedLocationServices,
   materialsInCity,
@@ -60,6 +62,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...cities.map((c) => entry(pseoPaths.city(c.slug), 0.9)),
     // Core areas (featured) are the top local priority.
     ...getPublishedLocalities().map((l) => entry(pseoPaths.locality(l.citySlug, l.slug), l.featured ? 0.9 : 0.6)),
+    ...getPublishedLocalityTopics().map((t) =>
+      entry(pseoPaths.localityTopic(t.citySlug, t.localitySlug, t.topicSlug), getLocality(t.citySlug, t.localitySlug)?.featured ? 0.8 : 0.6),
+    ),
     ...cities.filter((c) => materialsInCity(c.slug).length > 0).map((c) => entry(pseoPaths.scrapBuyersCity(c.slug), 0.6)),
     ...getPublishedLocationServices().map((e) => entry(pseoPaths.cityService(e.citySlug, e.serviceSlug), 0.6)),
     ...getPublishedLocationMaterials().map((e) => entry(pseoPaths.cityMaterial(e.citySlug, e.materialSlug), 0.6)),

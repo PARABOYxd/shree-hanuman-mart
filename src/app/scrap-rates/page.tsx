@@ -18,7 +18,7 @@ export function generateMetadata(): Metadata {
   if (!rates) return { title: "Page not found", robots: { index: false } };
   return buildMetadata({
     title: "Scrap Rate Today in Mumbai — Loha, Copper, Brass, Raddi Price List",
-    description: `Indicative scrap rates in Mumbai, updated ${formatPostDate(rates.updatedAt)}: iron (loha/lokhand), copper (tamba), brass (pital), aluminium, raddi, plastic. Final price depends on grade and lot size.`,
+    description: `Indicative Mumbai scrap rates (${formatPostDate(rates.updatedAt)}): loha/lokhand, copper (tamba), brass (pital), aluminium, raddi & plastic. Quote on WhatsApp.`,
     path: "/scrap-rates",
   });
 }

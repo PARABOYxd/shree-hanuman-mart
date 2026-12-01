@@ -15,8 +15,8 @@ export const mumbaiCoreLocalities: Locality[] = [
     zone: "Western Line",
     order: 1,
     sides: [
-      { name: "West", places: ["Kamala Mills compound", "Senapati Bapat Marg", "Ganpatrao Kadam Marg", "Phoenix Mills compound", "Todi Mill compound"] },
-      { name: "East", places: ["N. M. Joshi Marg", "Delisle Road"] },
+      { name: "West", places: ["Kamala Mills compound", "Senapati Bapat Marg", "Ganpatrao Kadam Marg", "Phoenix Mills compound", "Todi Mill compound", "Mathuradas Mills compound", "Raghuvanshi Mills compound"] },
+      { name: "East", places: ["N. M. Joshi Marg", "Delisle Road", "Lower Parel bridge area"] },
     ],
     localContent: [
       "Lower Parel grew around Mumbai's textile mills. Many former mill compounds — Kamala Mills, Phoenix Mills, Todi Mills — now hold corporate offices, studios, restaurants and retail, alongside the office towers on Senapati Bapat Marg and Ganpatrao Kadam Marg.",
@@ -51,7 +51,7 @@ export const mumbaiCoreLocalities: Locality[] = [
     zone: "Western Line",
     order: 2,
     sides: [
-      { name: "West", places: ["Appasaheb Marathe Marg", "Kakasaheb Gadgil Marg", "Siddhivinayak temple area", "Senapati Bapat Marg (Prabhadevi side)"] },
+      { name: "West", places: ["Appasaheb Marathe Marg", "Kakasaheb Gadgil Marg", "Siddhivinayak temple area", "Senapati Bapat Marg (Prabhadevi side)", "Veer Savarkar Marg (Prabhadevi)", "Ravindra Natya Mandir area", "Century Bazaar area"] },
       { name: "East", places: ["Parel side of the station", "Elphinstone bridge area"] },
     ],
     localContent: [
@@ -86,8 +86,8 @@ export const mumbaiCoreLocalities: Locality[] = [
     zone: "Western Line",
     order: 3,
     sides: [
-      { name: "West", places: ["Ranade Road", "Gokhale Road", "Shivaji Park", "Dadar flower market area", "Portuguese Church area"] },
-      { name: "East", places: ["Hindmata", "Dadar TT", "Naigaon", "Dr. Ambedkar Road"] },
+      { name: "West", places: ["Ranade Road", "Gokhale Road", "Shivaji Park", "Dadar flower market area", "Portuguese Church area", "Kabutar Khana", "N. C. Kelkar Road", "Dadar Chowpatty side"] },
+      { name: "East", places: ["Hindmata", "Dadar TT", "Naigaon", "Dr. Ambedkar Road", "Hindu Colony", "Parsi Colony"] },
     ],
     localContent: [
       "Dadar is one of Mumbai's busiest junctions and shopping districts, served by both the Western and Central lines. Dadar West has dense retail streets around Ranade Road and Gokhale Road and residential neighbourhoods towards Shivaji Park; Dadar East includes the Hindmata cloth market area, Dadar TT and Naigaon.",
@@ -124,6 +124,7 @@ export const mumbaiCoreLocalities: Locality[] = [
     sides: [
       { name: "West", places: ["Matunga Road station area", "Senapati Bapat Marg (Matunga side)", "Matunga West residential lanes"] },
       { name: "East", places: ["Matunga Labour Camp", "Dharavi border"] },
+      { name: "East (Matunga station, Central line)", places: ["King's Circle", "Telang Road", "Matunga market", "Five Gardens area"] },
     ],
     localContent: [
       "Matunga Road station serves the western side of Matunga — a largely residential area of older housing societies and low-rise buildings — with Matunga Labour Camp and the edge of Dharavi on its eastern side.",
@@ -157,8 +158,8 @@ export const mumbaiCoreLocalities: Locality[] = [
     zone: "Western Line",
     order: 5,
     sides: [
-      { name: "West", places: ["Mogal Lane (our shop)", "Lady Jamshedji Road", "Mahim Causeway", "Mori Road", "Mahim market area"] },
-      { name: "East", places: ["Dharavi", "Mahim–Sion Link Road", "Dharavi industrial compounds"] },
+      { name: "West", places: ["Mogal Lane (our shop)", "Lady Jamshedji Road", "Mahim Causeway", "Mori Road", "Mahim market area", "Mahim Dargah area", "Mahim Koliwada", "Shitaladevi Temple Road"] },
+      { name: "East", places: ["Dharavi", "Mahim–Sion Link Road", "Dharavi industrial compounds", "90 Feet Road (Dharavi)"] },
     ],
     localContent: [
       "Mahim Junction sits where the Western and Harbour lines meet. Mahim West is a mix of residential buildings, markets and small businesses along Lady Jamshedji Road, Mori Road and towards Mahim Causeway. To the east lies Dharavi, one of Mumbai's best-known clusters of small-scale manufacturing and recycling — leather, garments, plastics, metalwork and more.",
@@ -193,7 +194,7 @@ export const mumbaiCoreLocalities: Locality[] = [
     zone: "Western Line",
     order: 6,
     sides: [
-      { name: "West", places: ["Hill Road", "Linking Road", "Turner Road", "Pali Hill", "Bandstand"] },
+      { name: "West", places: ["Hill Road", "Linking Road", "Turner Road", "Pali Hill", "Bandstand", "Carter Road", "Chapel Road and Ranwar", "Mount Mary area", "Bandra Reclamation"] },
       { name: "East", places: ["Bandra Kurla Complex (BKC)", "Kherwadi", "Kalanagar", "Government Colony"] },
     ],
     localContent: [
@@ -229,8 +230,8 @@ export const mumbaiCoreLocalities: Locality[] = [
     zone: "Western Line",
     order: 7,
     sides: [
-      { name: "West", places: ["Linking Road (Khar)", "Khar Danda", "S. V. Road (Khar)", "Khar residential roads"] },
-      { name: "East", places: ["Golibar", "Khar East station area"] },
+      { name: "West", places: ["Linking Road (Khar)", "Khar Danda", "S. V. Road (Khar)", "Khar residential roads", "Khar Gymkhana area", "Pali Mala Road"] },
+      { name: "East", places: ["Golibar", "Khar East station area", "Nirmal Nagar"] },
     ],
     localContent: [
       "Khar Road station serves Khar West — residential roads, bungalows and buildings, with shopping along Linking Road and S. V. Road, and the fishing village of Khar Danda towards the sea — and Khar East around Golibar.",
