@@ -243,6 +243,20 @@ describe("locality × topic pages (batch 1)", () => {
     }
   });
 
+  it("keeps station pages different from each other too (shared 7-word phrases < 15%)", () => {
+    const sets = localities.map((l) => ({
+      id: l.slug,
+      s: shingles([...l.localContent, ...l.faqs.flatMap((f) => [f.question, f.answer])].join(" ")),
+    }));
+    for (let i = 0; i < sets.length; i++) {
+      for (let j = i + 1; j < sets.length; j++) {
+        let shared = 0;
+        for (const x of sets[i].s) if (sets[j].s.has(x)) shared++;
+        expect(shared / Math.min(sets[i].s.size, sets[j].s.size), `${sets[i].id} vs ${sets[j].id}`).toBeLessThan(0.15);
+      }
+    }
+  });
+
   it("rejects thin or unknown topic pages", () => {
     const good = localityTopics[0];
     expect(checkLocalityTopic({ ...good, intro: ["Too short."], local: [] }).ok).toBe(false);
