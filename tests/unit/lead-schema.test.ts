@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   bulkScrapSchema,
+  normalizeMobile,
   generalEnquirySchema,
   propertyClearanceSchema,
   scrapChoiceFor,
@@ -9,18 +10,19 @@ import {
 } from "@/schemas/lead.schema";
 
 describe("bulkScrapSchema (simple sell-scrap form)", () => {
-  const ok = { name: "Ravi Kumar", scrapTypes: ["iron", "copper"], area: "Dadar West", quantity: "", details: "" };
+  const ok = { name: "Ravi Kumar", phone: "98765 43210", scrapTypes: ["iron", "copper"], area: "Dadar West", quantity: "", details: "" };
 
-  it("accepts name + at least one scrap type + area; the rest is optional", () => {
+  it("accepts name + mobile + at least one scrap type + area; the rest is optional", () => {
     expect(validate(bulkScrapSchema, ok).success).toBe(true);
-    expect(validate(bulkScrapSchema, { name: "Ravi", scrapTypes: ["raddi"], area: "Mahim" }).success).toBe(true);
+    expect(validate(bulkScrapSchema, { name: "Ravi", phone: "9876543210", scrapTypes: ["raddi"], area: "Mahim" }).success).toBe(true);
   });
 
-  it("asks for the three required things in plain words", () => {
-    const r = validate(bulkScrapSchema, { name: "", scrapTypes: [], area: "" });
+  it("asks for the required things in plain words", () => {
+    const r = validate(bulkScrapSchema, { name: "", phone: "", scrapTypes: [], area: "" });
     expect(r.success).toBe(false);
     if (!r.success) {
       expect(r.errors.name).toBe("Please write your name.");
+      expect(r.errors.phone).toBe("Please write your mobile number.");
       expect(r.errors.scrapTypes).toBe("Tap at least one thing you want to sell.");
       expect(r.errors.area).toMatch(/write your area/);
     }
@@ -31,15 +33,23 @@ describe("bulkScrapSchema (simple sell-scrap form)", () => {
     expect(validate(bulkScrapSchema, { ...ok, details: "x".repeat(501) }).success).toBe(false);
   });
 
-  it("has no email, phone or other heavy fields", () => {
-    expect([...bulkScrapSchema.fields].sort()).toEqual(["area", "details", "name", "quantity", "scrapTypes"]);
+  it("has no email or other heavy fields", () => {
+    expect([...bulkScrapSchema.fields].sort()).toEqual(["area", "details", "name", "phone", "quantity", "scrapTypes"]);
+  });
+
+  it("checks the mobile number", () => {
+    const r = validate(bulkScrapSchema, { ...ok, phone: "12345" });
+    expect(r.success).toBe(false);
+    if (!r.success) expect(r.errors.phone).toBe("Please write a 10-digit mobile number.");
+    const good = validate(bulkScrapSchema, ok);
+    expect(good.success && good.data.phone).toBe("9876543210");
   });
 });
 
 describe("propertyClearanceSchema", () => {
   it("needs the place type, name and area", () => {
-    expect(validate(propertyClearanceSchema, { name: "Asha", propertyType: "flat", area: "Bandra" }).success).toBe(true);
-    const r = validate(propertyClearanceSchema, { name: "Asha", area: "Bandra" });
+    expect(validate(propertyClearanceSchema, { name: "Asha", phone: "9876543210", propertyType: "flat", area: "Bandra" }).success).toBe(true);
+    const r = validate(propertyClearanceSchema, { name: "Asha", phone: "9876543210", area: "Bandra" });
     expect(r.success).toBe(false);
     if (!r.success) expect(r.errors.propertyType).toBe("Tap the place you want cleared.");
   });
@@ -47,8 +57,8 @@ describe("propertyClearanceSchema", () => {
 
 describe("generalEnquirySchema", () => {
   it("needs a name and a short message", () => {
-    expect(validate(generalEnquirySchema, { name: "Asha", message: "Do you buy old ACs?" }).success).toBe(true);
-    expect(validate(generalEnquirySchema, { name: "Asha", message: "hi" }).success).toBe(false);
+    expect(validate(generalEnquirySchema, { name: "Asha", phone: "9876543210", message: "Do you buy old ACs?" }).success).toBe(true);
+    expect(validate(generalEnquirySchema, { name: "Asha", phone: "9876543210", message: "hi" }).success).toBe(false);
   });
 });
 
@@ -57,5 +67,16 @@ describe("scrapChoiceFor", () => {
     for (const c of SCRAP_CATEGORIES) expect(scrapChoiceFor(c.value), c.value).toBeTruthy();
     expect(scrapChoiceFor("cardboard")).toBe("raddi");
     expect(scrapChoiceFor("brass")).toBe("copper");
+  });
+});
+
+describe("normalizeMobile", () => {
+  it("accepts common ways of writing an Indian mobile number", () => {
+    for (const v of ["9876543210", "98765 43210", "+91 98765-43210", "919876543210", "09876543210"]) {
+      expect(normalizeMobile(v), v).toBe("9876543210");
+    }
+  });
+  it("rejects landlines, short numbers and junk", () => {
+    for (const v of ["", "12345", "1234567890", "022 2444 5566", "abc"]) expect(normalizeMobile(v), v).toBe("");
   });
 });

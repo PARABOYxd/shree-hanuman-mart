@@ -11,6 +11,7 @@ import type { BulkScrapLead } from "@/schemas/lead.schema";
 
 const lead: BulkScrapLead = {
   name: "Ravi Kumar",
+  phone: "9876543210",
   scrapTypes: ["copper", "raddi"],
   area: "MIDC Bhosari",
   quantity: "3 tonnes",
@@ -36,6 +37,7 @@ describe("bulkScrapMessage", () => {
   it("includes labelled fields, reference, source page and campaign", () => {
     expect(msg).toContain(`Hello ${siteConfig.name}, I want to sell scrap.`);
     expect(msg).toContain("*Name:* Ravi Kumar");
+    expect(msg).toContain("*Mobile:* 9876543210");
     expect(msg).toContain("*Scrap:* Copper / Brass, Raddi / Paper / Carton");
     expect(msg).toContain("*Approx quantity:* 3 tonnes");
     expect(msg).toContain("*Area:* MIDC Bhosari");
@@ -52,7 +54,7 @@ describe("bulkScrapMessage", () => {
 describe("propertyClearanceMessage", () => {
   it("uses human labels for the place", () => {
     const msg = propertyClearanceMessage(
-      { name: "Asha", propertyType: "godown", area: "Bhiwandi", details: "Old cartons and racks" },
+      { name: "Asha", phone: "9876543210", propertyType: "godown", area: "Bhiwandi", details: "Old cartons and racks" },
       { reference: "SHM-1", sourcePage: "/property-clearance" },
     );
     expect(msg).toContain("I need a place cleared.");

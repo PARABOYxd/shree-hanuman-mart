@@ -119,6 +119,7 @@ export function leadRow(kind: string, reference: string, data: Record<string, un
     kind,
     context: context ?? "",
     name: text(data.name),
+    phone: text(data.phone),
     items: Array.isArray(data.scrapTypes)
       ? data.scrapTypes.map((v) => labelFor(SCRAP_CHOICES, String(v))).join(", ")
       : data.propertyType

@@ -40,6 +40,7 @@ export function BulkScrapForm({ context, defaults }: { context?: string; default
         error={e.scrapTypes}
       />
       <TextField {...f} name="name" label="Your name" required autoComplete="name" error={e.name} />
+      <TextField {...f} name="phone" label="Mobile number" required type="tel" inputMode="tel" autoComplete="tel" maxLength={16} placeholder="10-digit number" error={e.phone} />
       <TextField {...f} name="area" label="Your area" required autoComplete="address-level2" placeholder="e.g. Dadar West" error={e.area} />
       <TextField
         {...f}

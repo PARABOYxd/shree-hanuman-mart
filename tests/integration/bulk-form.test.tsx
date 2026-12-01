@@ -21,15 +21,16 @@ async function fillValid(user: ReturnType<typeof userEvent.setup>) {
   await user.click(screen.getByRole("checkbox", { name: "Iron / Steel" }));
   await user.click(screen.getByRole("checkbox", { name: "Copper / Brass" }));
   await user.type(screen.getByLabelText(/your name/i), "Ravi Kumar");
+  await user.type(screen.getByLabelText(/mobile number/i), "98765 43210");
   await user.type(screen.getByLabelText(/your area/i), "Dadar West");
   now += 30_000; // a human takes a while to fill the form
 }
 
 describe("BulkScrapForm (simple)", () => {
-  it("only asks for what is needed — no email, phone, company or date", () => {
+  it("only asks for what is needed — no email, company or date", () => {
     render(<BulkScrapForm />);
     expect(screen.queryByLabelText(/email/i)).toBeNull();
-    expect(screen.queryByLabelText(/mobile|phone/i)).toBeNull();
+    expect(screen.getByLabelText(/mobile number/i)).toHaveAttribute("type", "tel");
     expect(screen.queryByLabelText(/company/i)).toBeNull();
     expect(screen.queryByLabelText(/date/i)).toBeNull();
     expect(screen.queryByRole("combobox")).toBeNull();
@@ -79,6 +80,7 @@ describe("BulkScrapForm (simple)", () => {
     expect(url.startsWith("https://wa.me/919821816308?text=")).toBe(true);
     const text = decodeURIComponent(url.split("?text=")[1]);
     expect(text).toContain("*Name:* Ravi Kumar");
+    expect(text).toContain("*Mobile:* 9876543210");
     expect(text).toContain("*Scrap:* Iron / Steel, Copper / Brass");
     expect(text).toContain("*Area:* Dadar West");
     expect(text).toMatch(/Ref: SHM-\d{6}-[A-Z0-9]{4}/);

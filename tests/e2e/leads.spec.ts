@@ -13,6 +13,7 @@ async function fillBulk(page: Page) {
   await form.getByText("Iron / Steel", { exact: true }).click();
   await form.getByText("Glass bottles", { exact: true }).click();
   await form.getByLabel("Your name").fill("Ravi Kumar");
+  await form.getByLabel("Mobile number").fill("98765 43210");
   await form.getByLabel("Your area").fill("Mahim West");
   await form.getByLabel(/How much/).fill("2 tempo");
   return form;
@@ -21,13 +22,14 @@ async function fillBulk(page: Page) {
 test("sell-scrap form is short and blocks incomplete submissions", async ({ page }) => {
   await page.goto("/bulk-scrap");
   const form = page.locator("#quote form");
-  for (const gone of [/email/i, /mobile/i, /company/i, /PIN code/i, /date/i]) {
+  for (const gone of [/email/i, /company/i, /PIN code/i, /date/i]) {
     await expect(form.getByLabel(gone)).toHaveCount(0);
   }
   await form.getByRole("button", { name: /send on whatsapp/i }).click();
   await expect(form.getByRole("alert").first()).toContainText("fields need attention");
   await expect(form.getByText("Tap at least one thing you want to sell.")).toBeVisible();
   await expect(form.getByText("Please write your name.")).toBeVisible();
+  await expect(form.getByText("Please write your mobile number.")).toBeVisible();
   await expect(page).toHaveURL(/\/bulk-scrap$/);
 });
 
@@ -43,6 +45,7 @@ test("a valid sell-scrap enquiry opens WhatsApp with the lead and shows the refe
   const text = decodeURIComponent(new URL(popup.url()).searchParams.get("text") ?? "");
   expect(popup.url()).toContain("https://wa.me/919821816308");
   expect(text).toContain("*Name:* Ravi Kumar");
+  expect(text).toContain("*Mobile:* 9876543210");
   expect(text).toContain("*Scrap:* Iron / Steel, Glass bottles");
   expect(text).toContain("*Approx quantity:* 2 tempo");
   expect(text).toContain("*Area:* Mahim West");
@@ -84,6 +87,7 @@ test("clearance form submits a clearance enquiry", async ({ page }) => {
   const form = page.locator("#quote form");
   await form.getByText("Godown / Warehouse", { exact: true }).click();
   await form.getByLabel("Your name").fill("Asha Patel");
+  await form.getByLabel("Mobile number").fill("+91 91234 56789");
   await form.getByLabel("Your area").fill("Bhiwandi");
   await form.getByLabel(/Anything else/).fill("Old cartons, steel racks and two almirahs");
   await humanPause(page);

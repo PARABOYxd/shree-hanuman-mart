@@ -64,6 +64,7 @@ export function bulkScrapMessage(d: BulkScrapLead, meta: LeadMeta): string {
     "I want to sell scrap.",
     [
       ["Name", d.name],
+      ["Mobile", d.phone],
       ["Scrap", d.scrapTypes.map((t) => labelFor(SCRAP_CHOICES, t)).join(", ")],
       ["Approx quantity", d.quantity],
       ["Area", d.area],
@@ -79,6 +80,7 @@ export function propertyClearanceMessage(d: PropertyClearanceLead, meta: LeadMet
     "I need a place cleared.",
     [
       ["Name", d.name],
+      ["Mobile", d.phone],
       ["Place", labelFor(PROPERTY_TYPES, d.propertyType)],
       ["Area", d.area],
       ["Details", d.details],
@@ -89,7 +91,7 @@ export function propertyClearanceMessage(d: PropertyClearanceLead, meta: LeadMet
 }
 
 export function generalEnquiryMessage(d: GeneralEnquiryLead, meta: LeadMeta): string {
-  return compose("I have a question.", [["Name", d.name], ["Message", d.message]], meta, "Please reply here.");
+  return compose("I have a question.", [["Name", d.name], ["Mobile", d.phone], ["Message", d.message]], meta, "Please reply here.");
 }
 
 /** Click-to-chat URL with a prefilled message (wa.me works on mobile and desktop). */

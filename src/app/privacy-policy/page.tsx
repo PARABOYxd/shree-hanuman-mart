@@ -25,7 +25,7 @@ export default function PrivacyPolicyPage() {
       <h2>What this website does with your enquiry</h2>
       {SHEET_URL ? (
         <p>
-          When you submit a form, your browser checks the details, saves a copy of what you entered (name, area, what you want
+          When you submit a form, your browser checks the details, saves a copy of what you entered (name, mobile number, area, what you want
           to sell or clear, quantity and details, plus the page and how you reached the site) to our private enquiry log in
           Google Sheets, and opens WhatsApp with a message containing them. The copy lets us follow up even if the WhatsApp
           message is not sent. Only {name} can see this log.

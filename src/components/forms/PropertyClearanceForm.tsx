@@ -39,6 +39,7 @@ export function PropertyClearanceForm({ context, defaults }: { context?: string;
         error={e.propertyType}
       />
       <TextField {...f} name="name" label="Your name" required autoComplete="name" error={e.name} />
+      <TextField {...f} name="phone" label="Mobile number" required type="tel" inputMode="tel" autoComplete="tel" maxLength={16} placeholder="10-digit number" error={e.phone} />
       <TextField {...f} name="area" label="Your area" required autoComplete="address-level2" placeholder="e.g. Bandra West" error={e.area} />
       <TextareaField
         {...f}

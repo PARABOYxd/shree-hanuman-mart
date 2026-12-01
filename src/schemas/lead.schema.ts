@@ -149,6 +149,22 @@ function oneOf<T extends readonly { value: string }[]>(list: T, v: unknown): v i
 }
 
 const nameRule = { missing: "Please write your name.", min: 2, max: 60, tooShort: "Please write your full name." };
+/** Indian mobile number: 10 digits starting 6-9; a leading +91, 91 or 0 and spaces/dashes are fine. */
+export function normalizeMobile(v: unknown): string {
+  let d = text(v).replace(/[^\d]/g, "");
+  if (d.length === 12 && d.startsWith("91")) d = d.slice(2);
+  else if (d.length === 11 && d.startsWith("0")) d = d.slice(1);
+  return /^[6-9]\d{9}$/.test(d) ? d : "";
+}
+
+function mobile(input: Raw, errors: FieldErrors): string {
+  const raw = text(input.phone);
+  const v = normalizeMobile(raw);
+  if (!raw) errors.phone = "Please write your mobile number.";
+  else if (!v) errors.phone = "Please write a 10-digit mobile number.";
+  return v;
+}
+
 const areaRule = { missing: "Please write your area (e.g. Dadar West).", min: 2, max: 120 };
 
 /* -------------------------------------------------------------------------- */
@@ -157,6 +173,7 @@ const areaRule = { missing: "Please write your area (e.g. Dadar West).", min: 2,
 
 export type BulkScrapLead = {
   name: string;
+  phone: string;
   scrapTypes: ScrapChoice[];
   area: string;
   quantity?: string;
@@ -165,45 +182,49 @@ export type BulkScrapLead = {
 
 export type PropertyClearanceLead = {
   name: string;
+  phone: string;
   propertyType: PropertyType;
   area: string;
   details?: string;
 };
 
-export type GeneralEnquiryLead = { name: string; message: string };
+export type GeneralEnquiryLead = { name: string; phone: string; message: string };
 
 export const bulkScrapSchema: Schema<BulkScrapLead> = {
-  fields: ["name", "scrapTypes", "area", "quantity", "details"],
+  fields: ["scrapTypes", "name", "phone", "area", "quantity", "details"],
   check(input, errors) {
     const name = required(input, "name", errors, nameRule);
+    const phone = mobile(input, errors);
     const raw = Array.isArray(input.scrapTypes) ? input.scrapTypes : [];
     const scrapTypes = raw.filter((v): v is ScrapChoice => oneOf(SCRAP_CHOICES, v));
     if (scrapTypes.length === 0 || scrapTypes.length !== raw.length) errors.scrapTypes = "Tap at least one thing you want to sell.";
     const area = required(input, "area", errors, areaRule);
     const quantity = optional(input, "quantity", errors, 60);
     const details = optional(input, "details", errors, 500);
-    return { name, scrapTypes, area, quantity, details };
+    return { name, phone, scrapTypes, area, quantity, details };
   },
 };
 
 export const propertyClearanceSchema: Schema<PropertyClearanceLead> = {
-  fields: ["name", "propertyType", "area", "details"],
+  fields: ["propertyType", "name", "phone", "area", "details"],
   check(input, errors) {
     const name = required(input, "name", errors, nameRule);
+    const phone = mobile(input, errors);
     const propertyType = input.propertyType;
     if (!oneOf(PROPERTY_TYPES, propertyType)) errors.propertyType = "Tap the place you want cleared.";
     const area = required(input, "area", errors, areaRule);
     const details = optional(input, "details", errors, 500);
-    return { name, propertyType: propertyType as PropertyType, area, details };
+    return { name, phone, propertyType: propertyType as PropertyType, area, details };
   },
 };
 
 export const generalEnquirySchema: Schema<GeneralEnquiryLead> = {
-  fields: ["name", "message"],
+  fields: ["name", "phone", "message"],
   check(input, errors) {
     const name = required(input, "name", errors, nameRule);
+    const phone = mobile(input, errors);
     const message = required(input, "message", errors, { missing: "Please write your message.", min: 5, max: 500 });
-    return { name, message };
+    return { name, phone, message };
   },
 };
 

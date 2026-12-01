@@ -15,7 +15,8 @@ export function GeneralEnquiryForm({ context }: { context?: string }) {
 
   return (
     <FormShell {...form} idPrefix={idPrefix} ariaLabel="Ask a question" submitLabel="Send on WhatsApp">
-      <TextField {...f} name="name" label="Your name" required autoComplete="name" className="sm:col-span-2" error={e.name} />
+      <TextField {...f} name="name" label="Your name" required autoComplete="name" error={e.name} />
+      <TextField {...f} name="phone" label="Mobile number" required type="tel" inputMode="tel" autoComplete="tel" maxLength={16} placeholder="10-digit number" error={e.phone} />
       <TextareaField {...f} name="message" label="Your question" required rows={4} maxLength={500} className="sm:col-span-2" error={e.message} />
     </FormShell>
   );
