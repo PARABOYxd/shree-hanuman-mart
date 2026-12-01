@@ -7,6 +7,7 @@ import { activeChannel, LAST_ENQUIRY_KEY, type DeliveryResult, type LastEnquiry 
 import { checkSubmission, recordSubmission } from "@/lib/leads/guard";
 import { generateReference, type LeadKind, type LeadMeta } from "@/lib/leads/message";
 import { readUtm } from "@/lib/utm";
+import { leadRow, sendToSheet } from "@/lib/tracking";
 import { validate, type FieldErrors, type Schema } from "@/schemas/lead.schema";
 
 export type Notice = { tone: "error" | "info"; text: string; action?: { label: string; href: string } };
@@ -86,6 +87,8 @@ export function useLeadForm<T>({ kind, schema, buildMessage, context, successEve
     }
     const url = result.status === "handoff" ? result.url : "";
     recordSubmission({ payload, reference, url, store: safeStorage("localStorage") });
+    // Keep a copy in the owner's Google Sheet even if the visitor never presses Send in WhatsApp.
+    sendToSheet(leadRow(kind, reference, payload as Record<string, unknown>, context));
     const last: LastEnquiry = { reference, kind, url, at: Date.now() };
     safeStorage("sessionStorage").setItem(LAST_ENQUIRY_KEY, JSON.stringify(last));
     track("enquiry_form_success", { form_type: kind, page: window.location.pathname });

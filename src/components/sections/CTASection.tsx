@@ -33,7 +33,7 @@ export function CTASection({
           </p>
         </div>
         <div className="flex flex-col gap-3">
-          <ButtonLink href={quoteHref} variant="primary" size="lg">
+          <ButtonLink href={quoteHref} variant="primary" size="lg" placement={placement}>
             {quoteLabel}
           </ButtonLink>
           <WhatsAppButton variant="light" placement={placement} topic={topic} size="lg" />

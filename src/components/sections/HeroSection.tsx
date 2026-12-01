@@ -27,7 +27,7 @@ export function HeroSection() {
             your scrap selling requirements anywhere in Mumbai.
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-            <ButtonLink href="#quote" variant="primary" size="lg">
+            <ButtonLink href="#quote" variant="primary" size="lg" placement="hero">
               Get a bulk scrap quote
             </ButtonLink>
             <WhatsAppButton variant="light" placement="hero" size="lg" label="WhatsApp us" />

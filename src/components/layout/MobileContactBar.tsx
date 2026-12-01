@@ -32,7 +32,7 @@ export function MobileContactBar() {
           </a>
         </li>
         <li>
-          <QuoteLink className={item}>
+          <QuoteLink className={item} placement="mobile-bar">
             <FileText className="size-5" aria-hidden="true" />
             Get a quote
           </QuoteLink>

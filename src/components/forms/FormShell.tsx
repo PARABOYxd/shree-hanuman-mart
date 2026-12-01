@@ -39,6 +39,8 @@ export function FormShell({
     <form
       noValidate
       aria-label={ariaLabel}
+      // Never let session-recording tools capture what visitors type.
+      data-clarity-mask="true"
       onSubmit={onSubmit}
       onChange={onChange}
       onFocusCapture={onFocusCapture}

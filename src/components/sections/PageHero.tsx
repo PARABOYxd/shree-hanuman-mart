@@ -41,7 +41,7 @@ export function PageHero({
           </div>
           {showCtas && (
             <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-              <ButtonLink href={quoteHref} variant="primary" size="lg">
+              <ButtonLink href={quoteHref} variant="primary" size="lg" placement="page-hero">
                 {quoteLabel}
               </ButtonLink>
               <WhatsAppButton placement="page-hero" topic={topic} size="lg" />

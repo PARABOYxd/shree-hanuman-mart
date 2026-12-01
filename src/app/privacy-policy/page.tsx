@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { siteConfig } from "@/config/site";
-import { GA_ID } from "@/lib/analytics";
+import { CLARITY_ID, GA_ID } from "@/lib/analytics";
+import { SHEET_URL } from "@/lib/tracking";
 import { buildMetadata } from "@/lib/seo/metadata";
 import { LegalPage } from "@/components/sections/LegalPage";
 
@@ -22,11 +23,20 @@ export default function PrivacyPolicyPage() {
       </p>
 
       <h2>What this website does with your enquiry</h2>
-      <p>
-        The enquiry forms on this website do not send your details to a server and do not store them in a database. When you
-        submit a form, your browser checks the details and opens WhatsApp with a message containing them. The enquiry reaches
-        us only if you choose to send that message in WhatsApp.
-      </p>
+      {SHEET_URL ? (
+        <p>
+          When you submit a form, your browser checks the details, saves a copy of what you entered (name, area, what you want
+          to sell or clear, quantity and details, plus the page and how you reached the site) to our private enquiry log in
+          Google Sheets, and opens WhatsApp with a message containing them. The copy lets us follow up even if the WhatsApp
+          message is not sent. Only {name} can see this log.
+        </p>
+      ) : (
+        <p>
+          The enquiry forms on this website do not send your details to a server and do not store them in a database. When you
+          submit a form, your browser checks the details and opens WhatsApp with a message containing them. The enquiry
+          reaches us only if you choose to send that message in WhatsApp.
+        </p>
+      )}
       <p>
         Once you send it, we receive the information you included — your name, area, what you want to sell or clear and any
         details or photos you add — along with your WhatsApp number, which WhatsApp shares with us when you message. WhatsApp&apos;s own terms and privacy policy
@@ -51,15 +61,24 @@ export default function PrivacyPolicyPage() {
       <p>This information stays on your device. You can clear it at any time through your browser settings.</p>
 
       <h2>Analytics</h2>
-      {GA_ID ? (
+      {SHEET_URL && (
         <p>
-          With your consent, we use Google Analytics to understand how visitors use the website, such as which pages are viewed
-          and whether call or WhatsApp buttons are clicked. We do not send your name, phone number, address or enquiry contents
-          to analytics. You can decline analytics in the cookie banner, and change your choice by clearing this site&apos;s data
-          in your browser.
+          When you tap a Call, WhatsApp or Get-a-quote button, we record the button, the page, the type of device and how you
+          reached the site (for example Google search or a QR code) in our private log. This record contains no name, phone
+          number or other personal details and uses no cookies.
+        </p>
+      )}
+      {GA_ID || CLARITY_ID ? (
+        <p>
+          With your consent, we use {GA_ID ? "Google Analytics" : ""}
+          {GA_ID && CLARITY_ID ? " and " : ""}
+          {CLARITY_ID ? "Microsoft Clarity" : ""} to understand how visitors use the website — which pages are viewed, where
+          people tap and scroll, and where they leave. These tools use cookies and may record anonymised interactions with the
+          page; text typed into forms is masked and we do not send your name, phone number or enquiry contents to them. You can
+          decline in the cookie banner, and change your choice by clearing this site&apos;s data in your browser.
         </p>
       ) : (
-        <p>This website does not currently use analytics or advertising cookies.</p>
+        !SHEET_URL && <p>This website does not currently use analytics or advertising cookies.</p>
       )}
 
       <h2>How long we keep information</h2>

@@ -20,6 +20,10 @@ export type EventParams = Record<string, string | number | boolean | undefined>;
 const rawGaId = process.env.NEXT_PUBLIC_GA_ID?.trim() ?? "";
 /** Only a well-formed GA4 measurement ID is accepted (it is injected into an inline script). */
 export const GA_ID = /^G-[A-Z0-9]{4,20}$/.test(rawGaId) ? rawGaId : "";
+const rawClarity = process.env.NEXT_PUBLIC_CLARITY_ID?.trim() ?? "";
+/** Microsoft Clarity project ID (heatmaps & session recordings). Loaded only after consent. */
+export const CLARITY_ID = /^[a-z0-9]{6,20}$/i.test(rawClarity) ? rawClarity : "";
+
 export const CONSENT_KEY = "vm:consent";
 export type ConsentValue = "granted" | "denied";
 

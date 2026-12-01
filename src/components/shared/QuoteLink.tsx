@@ -11,8 +11,11 @@ export function QuoteLink({
   className,
   children,
   fallbackHref = "/bulk-scrap#quote",
+  placement,
 }: {
   className?: string;
+  /** Where the link sits (header, mobile-bar…), recorded with click analytics. */
+  placement?: string;
   children: React.ReactNode;
   fallbackHref?: string;
 }) {
@@ -31,7 +34,7 @@ export function QuoteLink({
   };
 
   return (
-    <Link href={fallbackHref} onClick={onClick} className={className}>
+    <Link href={fallbackHref} onClick={onClick} className={className} data-placement={placement}>
       {children}
     </Link>
   );

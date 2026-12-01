@@ -90,7 +90,7 @@ export function Header() {
             </ButtonLink>
           </span>
           <span className="hidden lg:block">
-            <QuoteLink className={buttonClass("secondary")}>Get a quote</QuoteLink>
+            <QuoteLink className={buttonClass("secondary")} placement="header">Get a quote</QuoteLink>
           </span>
           <a
             href={`tel:${siteConfig.contact.phone}`}
