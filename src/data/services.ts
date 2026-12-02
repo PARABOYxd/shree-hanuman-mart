@@ -348,9 +348,9 @@ export const services: Service[] = [
     name: "Office Scrap Clearance",
     group: "clearance",
     summary: "Removing old furniture, computers, files and fittings during office moves and refurbishments.",
-    metaTitle: "Office Scrap Clearance — Old Furniture, Equipment and Files",
+    metaTitle: "Office Clearance in Mumbai — Vacate, Shift or Refit an Office",
     metaDescription:
-      "Clear old office furniture, workstations, almirahs, electricals and paper records during a move or refurbishment. Request a quotation from Shree Hanuman Mart.",
+      "Vacating, shifting or refitting an office? We clear workstations, chairs, almirahs, ACs, electricals and old files, and buy the scrap. Request a quotation.",
     h1: "Office scrap clearance",
     intro: [
       "Office moves, downsizing and interior refits leave behind workstations, chairs, steel almirahs, old electricals and years of paper files. Most of it has a recyclable value, but it needs to be removed quickly and without disturbing the people still working there.",
@@ -551,10 +551,67 @@ export const services: Service[] = [
           "It depends on the size of the property, the amount of material and access. Most homes take a day or less; larger or commercial properties are planned over several days.",
       },
     ],
-    relatedServices: ["room-clearance", "office-scrap-clearance", "construction-scrap-clearance"],
+    relatedServices: ["redevelopment-clearance", "room-clearance", "office-scrap-clearance"],
     relatedMaterials: ["office-furniture", "iron-scrap", "electrical-scrap"],
     form: "property",
     formDefaults: { propertyType: "flat" },
+    published: true,
+  },
+  {
+    slug: "redevelopment-clearance",
+    name: "Redevelopment Clearance",
+    group: "clearance",
+    summary: "Emptying flats, shops and common areas when a building or society goes for redevelopment.",
+    metaTitle: "Building Redevelopment Clearance in Mumbai — Flats and Society",
+    metaDescription:
+      "Building going for redevelopment? We clear flats, shops, terraces and society storerooms before handover and buy the scrap. Send photos on WhatsApp for a quotation.",
+    h1: "Clearance before building redevelopment",
+    intro: [
+      "When a Mumbai building goes for redevelopment, every family has to move out to a rented or transit flat by a fixed date. Most of what was collected over decades — old cupboards, beds, fridges, coolers, newspapers, utensils, loft cartons — does not fit in the new place, and the building has to be empty before the developer takes possession.",
+      "We clear flats one by one or several on the same day, buy whatever has recyclable value, and take the leftover household material out of the building. The society can also hand over common-area items such as old grills, pump-room fittings, meter-room panels and terrace junk while members are still moving out.",
+    ],
+    image: images.packedRoom,
+    audience: [
+      "Families moving out of a flat that is going for redevelopment",
+      "Society committees planning the move-out of all members",
+      "Shop owners in the ground floor of a redevelopment building",
+      "Landlords whose tenanted flat has to be handed over empty",
+    ],
+    accepts: [
+      "Household furniture: steel cupboards, beds, sofas, tables, lofts",
+      "Fridges, washing machines, coolers, ACs and geysers",
+      "Newspapers, books, cartons and old files",
+      "Iron and aluminium items: grills, gates, sliding windows, water tanks",
+      "Kitchen utensils and copper, brass or aluminium vessels",
+      "Society common-area scrap: pump and meter-room fittings, terrace scrap",
+    ],
+    steps: [
+      { title: "Share the move-out date", body: "Tell us the building name, the area and the date by which flats must be empty." },
+      { title: "Photos of each flat", body: "Members can send photos on WhatsApp. For several flats, the society can send one combined list." },
+      { title: "Quotation per flat", body: "Each flat gets its own quotation, so every family knows what their material is worth." },
+      { title: "Clearance before handover", body: "Flats are cleared on the agreed days, and material is weighed in front of the owner." },
+    ],
+    faqs: [
+      {
+        question: "Do you also take the building's demolition scrap?",
+        answer:
+          "Once the building is handed to the developer, the structural steel and debris usually belong to the developer or the demolition contractor. We deal with them directly for that — see our construction scrap clearance page. Before handover, we clear what belongs to the members and the society.",
+      },
+      {
+        question: "Can many flats be cleared on the same day?",
+        answer:
+          "Yes, if the society plans it with us. Tell us how many flats are moving out and when, and we will plan the visits so that the lift, staircase and gate are not blocked for long.",
+      },
+      {
+        question: "Is old furniture worth anything at the time of redevelopment?",
+        answer:
+          "Steel cupboards, metal beds and appliances have value by weight. Particle-board or broken wooden furniture has little or no scrap value, but it still has to go — mention it when you enquire and we will include it in the quotation.",
+      },
+    ],
+    relatedServices: ["property-clearance", "society-scrap-drive", "construction-scrap-clearance"],
+    relatedMaterials: ["wooden-furniture", "ac-appliance-scrap", "old-utensils"],
+    form: "property",
+    formDefaults: { propertyType: "building" },
     published: true,
   },
   {
@@ -763,7 +820,7 @@ export const services: Service[] = [
         answer: "It depends on participation more than on the number of flats. Share the number of flats and how many residents you expect to take part, and we will suggest whether a drive makes sense.",
       },
     ],
-    relatedServices: ["room-clearance", "property-clearance", "commercial-scrap-collection"],
+    relatedServices: ["redevelopment-clearance", "room-clearance", "property-clearance"],
     relatedMaterials: ["paper-scrap", "iron-scrap", "aluminium-scrap", "e-waste"],
     form: "bulk",
     formDefaults: { businessType: "residential", scrapCategory: "mixed" },

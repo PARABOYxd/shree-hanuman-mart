@@ -20,6 +20,7 @@ describe("catalogue integrity", () => {
         "shop-clearance",
         "room-clearance",
         "property-clearance",
+        "redevelopment-clearance",
         "old-machinery-buying",
         "construction-scrap-clearance",
         "commercial-scrap-collection",
