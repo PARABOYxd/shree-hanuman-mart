@@ -9,24 +9,48 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: sync-rates
+  cancel-in-progress: false
+
 jobs:
   sync-rates:
     runs-on: ubuntu-latest
-    if: ${{ secrets.RATES_SHEET_CSV_URL != '' }}
+    # `secrets` cannot be used in a job-level `if`, so the secret is exposed as
+    # an env var and checked in the first step instead.
+    env:
+      RATES_SHEET_CSV_URL: ${{ secrets.RATES_SHEET_CSV_URL }}
     steps:
+      - name: Check the rates sheet is configured
+        id: config
+        run: |
+          if [ -z "$RATES_SHEET_CSV_URL" ]; then
+            echo "RATES_SHEET_CSV_URL secret is not set — skipping. Add it under Settings → Secrets and variables → Actions."
+            echo "enabled=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "enabled=true" >> "$GITHUB_OUTPUT"
+          fi
+
       - uses: actions/checkout@v4
+        if: steps.config.outputs.enabled == 'true'
+
       - uses: actions/setup-node@v4
+        if: steps.config.outputs.enabled == 'true'
         with:
           node-version: "20"
+
       - name: Sync rates from Google Sheet CSV
-        env:
-          RATES_SHEET_CSV_URL: ${{ secrets.RATES_SHEET_CSV_URL }}
-        run: npm run sync:rates
+        if: steps.config.outputs.enabled == 'true'
+        run: node scripts/sync-rates.mjs
+
       - name: Commit updated rates
+        if: steps.config.outputs.enabled == 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          if ! git diff --quiet src/data/rates.ts; then
+          if git diff --quiet src/data/rates.ts; then
+            echo "Rates unchanged."
+          else
             git add src/data/rates.ts
             git commit -m "chore: sync daily scrap rates"
             git push
