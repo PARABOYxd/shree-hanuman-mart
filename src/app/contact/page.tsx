@@ -42,14 +42,12 @@ export default function ContactPage() {
                     {contact.phoneDisplay}
                   </a>
                   {contact.altPhones.map((p) => (
-                    <a
-                      key={p.phone}
-                      href={`tel:${p.phone}`}
-                      data-placement="contact-page"
-                      className="block font-display text-xl font-bold text-ink hover:text-accent-strong"
-                    >
-                      {p.display}
-                    </a>
+                    <p key={p.phone} className="mt-1 text-[0.95rem] text-muted">
+                      If this number is busy or not reachable, call{" "}
+                      <a href={`tel:${p.phone}`} data-placement="contact-page-alt" className="font-semibold text-ink hover:text-accent-strong">
+                        {p.display}
+                      </a>
+                    </p>
                   ))}
                 </div>
               </li>

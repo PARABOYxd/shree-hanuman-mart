@@ -40,9 +40,9 @@ export function Footer() {
                     {contact.phoneDisplay}
                   </a>
                   {contact.altPhones.map((p) => (
-                    <span key={p.phone}>
-                      {" · "}
-                      <a href={`tel:${p.phone}`} data-placement="footer" className="font-semibold text-paper hover:underline">
+                    <span key={p.phone} className="mt-1 block text-sm text-paper/70">
+                      Not reachable? Call{" "}
+                      <a href={`tel:${p.phone}`} data-placement="footer-alt" className="hover:text-paper hover:underline">
                         {p.display}
                       </a>
                     </span>

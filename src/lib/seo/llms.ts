@@ -32,7 +32,7 @@ export function buildLlmsTxt(): string {
   if (address) lines.push(`- Address: ${addressLine()}, ${address.region}, India`);
   if (hoursLines().length) lines.push(`- Opening hours: ${hoursLines().join("; ")}`);
   lines.push(`- Phone / WhatsApp: ${contact.phoneDisplay}`);
-  for (const p of contact.altPhones) lines.push(`- Phone: ${p.display}`);
+  for (const p of contact.altPhones) lines.push(`- Alternate phone (only if the main number is busy or not reachable): ${p.display}`);
   if (contact.email) lines.push(`- Email: ${contact.email}`);
   if (siteConfig.coverageSummary) lines.push(`- Service area: ${siteConfig.coverageSummary}`);
   for (const p of siteConfig.pickupPromises) lines.push(`- ${p}`);
