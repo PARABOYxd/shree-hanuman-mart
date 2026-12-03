@@ -148,12 +148,12 @@ export const siteConfig: SiteConfig = {
   ],
   // Confirmed by the owner on 2026-11-30: all of Mumbai, core area Lower Parel to Khar Road.
   // Thane, Navi Mumbai and Bhiwandi added on 2026-12-03 (owner: "our team works there too").
-  // DRAFT written for the owner to review (30 Nov 2026). Edit or delete any line that is not true.
+  // Reviewed with the owner on 2026-12-03: pickup is sometimes delayed when staff are short, so no same-day promise.
   pickupPromises: [
     "Free pickup from home or workplace, on order",
     "Weighed on a digital scale in front of you",
     "Paid on the spot — cash or UPI",
-    "Same-day or next-day pickup across most of Mumbai",
+    "Pickup date fixed with you when you book — usually within a day or two",
   ],
   coverageSummary:
     "We collect across Mumbai — South Mumbai, the Western, Central and Harbour line suburbs — and in Thane, Navi Mumbai and Bhiwandi, with Lower Parel to Khar Road as our core area. Somewhere else nearby? Send your PIN code and we will confirm.",

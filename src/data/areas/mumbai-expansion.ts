@@ -154,7 +154,7 @@ export const mumbaiExpansionLocalities: Locality[] = [
     localContent: [
       "Chinchpokli and Currey Road sit right next to Lower Parel and Lalbaug, combining old industrial galas, commercial printing presses, small fabrication workshops, wholesale godowns and redeveloping residential chawls and apartment towers.",
       "Scrap from this stretch ranges from printing paper offcuts, cartons (gatta) and binding wire to mild steel offcuts, cast iron (loha / lokhand) machine parts, copper windings, electrical switchgear, and complete flat, shop or gala clearances before redevelopment.",
-      "Being just minutes away from our Mahim shop on Mogal Lane, our team can inspect bulk lots quickly and arrange calibrated digital weighing, instant UPI or cash settlement, and same-day or next-day pickup according to gala or society loading rules.",
+      "Being just minutes away from our Mahim shop on Mogal Lane, our team can inspect bulk lots quickly and arrange digital weighing, UPI or cash payment on the spot, and a pickup date that fits gala or society loading rules.",
     ],
     faqs: [
       {
@@ -349,7 +349,7 @@ export const mumbaiExpansionLocalities: Locality[] = [
     localContent: [
       "Jogeshwari and Ram Mandir sit between Andheri and Goregaon along S. V. Road, the Western Express Highway and the Jogeshwari–Vikhroli Link Road (JVLR). The area includes Oshiwara's furniture and timber markets, commercial estates near Ram Mandir station, and busy residential neighbourhoods on both sides.",
       "Common scrap enquiries here include office and showroom refits in Oshiwara, workshop and garage scrap (iron, aluminium, batteries, motors), commercial packaging cartons, and residential flat or building clearances along Caves Road and Behram Baug.",
-      "Quick access via Western Express Highway and S. V. Road lets our pickup vehicles reach Jogeshwari East and West promptly for scheduled or same-day bulk pickups.",
+      "Quick access via Western Express Highway and S. V. Road lets our pickup vehicles reach Jogeshwari East and West for bulk pickups on a date agreed with you.",
     ],
     faqs: [
       {
@@ -509,7 +509,7 @@ export const mumbaiExpansionLocalities: Locality[] = [
     localContent: [
       "Wadala and GTB Nagar sit along the Harbour Line and Monorail corridor, combining Wadala Truck Terminal, transport godowns and port-linked logistics yards with large residential complexes in Bhakti Park, Antop Hill, R. A. Kidwai Road and Sion Koliwada.",
       "Transport yards and godowns around Wadala Truck Terminal generate pallets, cartons (gatta), empty drums, heavy iron parts (loha / lokhand), lead-acid batteries and steel racking. Residential complexes across Wadala West, Bhakti Park and GTB Nagar regularly book home scrap pickups, flat clearances, old ACs and society raddi drives.",
-      "Located right next to Mahim and Dadar, our team reaches Wadala and GTB Nagar quickly for transparent digital weighing and same-day or next-day collection.",
+      "Located right next to Mahim and Dadar, our team reaches Wadala and GTB Nagar quickly for digital weighing in front of you and collection on a date agreed with you.",
     ],
     faqs: [
       {
