@@ -48,5 +48,5 @@ next-env.d.ts
 /playwright-report/
 /blob-report/
 
-# marketing videos (large, keep local only)
-/marketing/video/
+# marketing material (videos, QR codes, social posts) — kept local only
+/marketing/

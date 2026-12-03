@@ -120,9 +120,10 @@ export const siteConfig: SiteConfig = {
     { label: "Sunday", days: ["Sunday"], opens: "09:00", closes: "18:00" },
   ],
   gstin: null, // TODO(owner): GSTIN, if it should be displayed.
-  // TODO(owner): add the Facebook Page and Google Business Profile URLs.
+  // TODO(owner): add the Google Business Profile URL when verified.
   socialLinks: {
     instagram: "https://www.instagram.com/shreehanumanmart/",
+    facebook: "https://www.facebook.com/shreehanumanmart/",
   },
   // TODO(owner): confirm each commitment below reflects how the business operates.
   commitments: [
@@ -203,4 +204,19 @@ export function formatTime(hhmm: string): string {
 /** Opening hours as display lines, e.g. ["Mon–Sat: 9:00 AM – 8:00 PM", "Sunday: 9:00 AM – 6:00 PM"]. */
 export function hoursLines(): string[] {
   return (siteConfig.businessHours ?? []).map((h) => `${h.label}: ${formatTime(h.opens)} – ${formatTime(h.closes)}`);
+}
+
+export const SOCIAL_LABELS: Record<keyof typeof siteConfig.socialLinks, string> = {
+  instagram: "Instagram",
+  facebook: "Facebook",
+  youtube: "YouTube",
+  linkedin: "LinkedIn",
+  googleBusiness: "Google",
+};
+
+/** Active social profile links with display labels. */
+export function socialEntries(): { key: keyof typeof SOCIAL_LABELS; label: string; url: string }[] {
+  return Object.entries(siteConfig.socialLinks)
+    .filter((e): e is [keyof typeof SOCIAL_LABELS, string] => Boolean(e[1]))
+    .map(([key, url]) => ({ key, label: SOCIAL_LABELS[key], url }));
 }

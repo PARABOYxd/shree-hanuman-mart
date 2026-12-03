@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import { Clock, Mail, MapPin, Phone } from "lucide-react";
-import { hoursLines, mapsUrl, siteConfig, yearsInBusiness } from "@/config/site";
+import { Clock, Globe, Mail, MapPin, Phone } from "lucide-react";
+import { hoursLines, mapsUrl, siteConfig, socialEntries, yearsInBusiness } from "@/config/site";
 import { buildMetadata } from "@/lib/seo/metadata";
 import { whatsappIntro, whatsappUrl } from "@/lib/leads/message";
 import { PageHero } from "@/components/sections/PageHero";
@@ -18,6 +18,7 @@ export const metadata: Metadata = buildMetadata({
 
 export default function ContactPage() {
   const { contact, address, businessHours } = siteConfig;
+  const socials = socialEntries();
   const mapQuery = address
     ? encodeURIComponent(`${address.streetAddress}, ${address.locality}, ${address.region} ${address.postalCode}`)
     : null;
@@ -114,6 +115,28 @@ export default function ContactPage() {
                         {line}
                       </p>
                     ))}
+                  </div>
+                </li>
+              )}
+              {socials.length > 0 && (
+                <li className="flex gap-4 py-5">
+                  <Globe className="mt-1 size-5 shrink-0 text-forest" aria-hidden="true" />
+                  <div>
+                    <p className="text-sm text-muted">Follow</p>
+                    <div className="mt-1 flex flex-wrap gap-x-5 gap-y-1">
+                      {socials.map(({ key, label, url }) => (
+                        <a
+                          key={key}
+                          href={url}
+                          target="_blank"
+                          rel="noopener noreferrer me"
+                          data-placement="contact-page-social"
+                          className="font-semibold text-ink underline hover:text-accent-strong"
+                        >
+                          {label}
+                        </a>
+                      ))}
+                    </div>
                   </div>
                 </li>
               )}
