@@ -84,7 +84,7 @@ export const generalFaqs: { group: string; items: Faq[] }[] = [
       {
         question: "Which areas do you collect from?",
         answer:
-          "All of Mumbai — South Mumbai, the Western Line up to Dahisar, the Central Line up to Mulund and the Harbour Line. Our core area is Lower Parel to Khar Road, and the shop is in Mahim (West). Just outside the city? Send your PIN code and we will confirm.",
+          "All of Mumbai — South Mumbai, the Western Line up to Dahisar, the Central Line up to Mulund and the Harbour Line. Our core area is Lower Parel to Khar Road, and the shop is in Mahim (West). We also collect in Thane, Navi Mumbai and Bhiwandi. Anywhere else nearby? Send your PIN code and we will confirm.",
       },
     ],
   },

@@ -5,7 +5,7 @@ import { cityAnswer, localityAnswer, materialAnswer, serviceAnswer } from "@/lib
 import { faqSchema, organizationSchema } from "@/lib/seo/schema";
 import { generalFaqs, homepageFaqs } from "@/data/faqs";
 import { getPublishedMaterials, getPublishedServices } from "@/lib/catalog";
-import { getCity, getPublishedLocalities } from "@/lib/pseo";
+import { getCity, getPublishedCities, getPublishedLocalities } from "@/lib/pseo";
 import { siteConfig } from "@/config/site";
 
 const words = (s: string) => s.trim().split(/\s+/).length;
@@ -35,7 +35,7 @@ describe("llms.txt", () => {
   it("links every service, material and area page", () => {
     for (const s of getPublishedServices()) expect(txt).toContain(`/services/${s.slug})`);
     for (const m of getPublishedMaterials()) expect(txt).toContain(`/materials/${m.slug})`);
-    for (const l of getPublishedLocalities()) expect(txt).toContain(`/service-areas/mumbai/${l.slug})`);
+    for (const l of getPublishedLocalities()) expect(txt).toContain(`/service-areas/${l.citySlug}/${l.slug})`);
   });
 
   it("never states prices", () => {
@@ -49,8 +49,8 @@ describe("answer-first copy", () => {
   it("keeps every quick answer self-contained and quotable (35–90 words)", () => {
     const answers = [
       businessSummary(),
-      cityAnswer(mumbai).answer,
-      ...getPublishedLocalities().map((l) => localityAnswer(mumbai, l).answer),
+      ...getPublishedCities().map((c) => cityAnswer(c).answer),
+      ...getPublishedLocalities().map((l) => localityAnswer(getCity(l.citySlug)!, l).answer),
       ...getPublishedServices().map((s) => serviceAnswer(s, mumbai).answer),
       ...getPublishedMaterials().map((m) => materialAnswer(m, mumbai).answer),
     ];

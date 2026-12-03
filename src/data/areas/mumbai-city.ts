@@ -19,7 +19,7 @@ export const mumbai: City = {
     {
       question: "Which parts of Mumbai do you cover?",
       answer:
-        "All of Mumbai — South Mumbai, the Western Line from Churchgate to Dahisar, the Central Line suburbs up to Mulund and the Harbour Line. Lower Parel to Khar Road is our core area. If you are just outside the city, send your PIN code and we will tell you honestly whether we can collect.",
+        "All of Mumbai — South Mumbai, the Western Line from Churchgate to Dahisar, the Central Line suburbs up to Mulund and the Harbour Line. Lower Parel to Khar Road is our core area. We also collect in Thane, Navi Mumbai and Bhiwandi. Anywhere else nearby, send your PIN code and we will tell you honestly whether we can collect.",
     },
     {
       question: "Are you a bhangarwala or raddiwala?",

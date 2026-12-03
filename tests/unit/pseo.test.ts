@@ -14,6 +14,8 @@ import {
   getPublishedLocationServices,
   PSEO_RULES,
 } from "@/lib/pseo";
+import { services } from "@/data/services";
+import { materials } from "@/data/materials";
 import { cities, localities, localityTopics, locationMaterials, locationServices } from "@/data/locations";
 import type { City, Locality, LocalityTopic, LocationMaterial, LocationService } from "@/types/location";
 
@@ -159,8 +161,8 @@ describe("locality publishing gate", () => {
 });
 
 describe("shipped location data", () => {
-  it("publishes Mumbai with every area passing the gates", () => {
-    expect(getPublishedCities().map((c) => c.slug)).toEqual(["mumbai"]);
+  it("publishes Mumbai, Thane, Navi Mumbai and Bhiwandi with every area passing the gates", () => {
+    expect(getPublishedCities().map((c) => c.slug)).toEqual(["mumbai", "thane", "navi-mumbai", "bhiwandi"]);
     for (const l of localities) expect(checkLocality(l), l.slug).toEqual({ ok: true });
     expect(getPublishedLocalities()).toHaveLength(localities.length);
     expect(new Set(localities.map((l) => l.slug)).size).toBe(localities.length);
@@ -170,8 +172,8 @@ describe("shipped location data", () => {
     expect(featuredLocalities("mumbai").map((l) => l.slug)).toEqual(["lower-parel", "prabhadevi", "dadar", "matunga", "mahim", "bandra", "khar"]);
   });
 
-  it("orders zones South Mumbai, Western, Central, Harbour", () => {
-    expect([...new Set(getPublishedLocalities().map((l) => l.zone))]).toEqual(["South Mumbai", "Western Line", "Central Line", "Harbour Line"]);
+  it("orders zones South Mumbai, Western, Central, Harbour, then the other cities", () => {
+    expect([...new Set(getPublishedLocalities().map((l) => l.zone))]).toEqual(["South Mumbai", "Western Line", "Central Line", "Harbour Line", "Navi Mumbai", "Thane"]);
   });
 
   it("gives every locality unique titles and descriptions", () => {
@@ -180,6 +182,11 @@ describe("shipped location data", () => {
     expect(new Set(titles).size).toBe(titles.length);
     expect(new Set(descs).size).toBe(descs.length);
     for (const d of descs) expect(d.length, d).toBeLessThanOrEqual(170);
+  });
+
+  it("never reuses a service or material title on its city page", () => {
+    const catalog = new Set([...services.map((s) => s.metaTitle), ...materials.map((m) => m.metaTitle)]);
+    for (const e of [...locationServices, ...locationMaterials]) expect(catalog.has(e.seoTitle), e.seoTitle).toBe(false);
   });
 
   it("contains no entries that fail the gates silently (all entries are either valid or explicitly unpublished)", () => {

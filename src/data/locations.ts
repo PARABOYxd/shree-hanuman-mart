@@ -4,6 +4,7 @@ import { mumbaiCoreLocalities } from "./areas/mumbai-core";
 import { mumbaiCoreTopics } from "./areas/mumbai-core-topics";
 import { mumbaiExpansionLocalities } from "./areas/mumbai-expansion";
 import { mumbaiLocalities } from "./areas/mumbai-localities";
+import { bhiwandi, mmrLocalities, naviMumbai, thane } from "./areas/mmr-cities";
 
 /**
  * PROGRAMMATIC SEO DATA — aggregated from src/data/areas/*.
@@ -28,9 +29,9 @@ import { mumbaiLocalities } from "./areas/mumbai-localities";
  * and never claims about past jobs or clients.
  */
 
-export const cities: City[] = [mumbai];
+export const cities: City[] = [mumbai, thane, naviMumbai, bhiwandi];
 
-export const localities: Locality[] = [...mumbaiCoreLocalities, ...mumbaiLocalities, ...mumbaiExpansionLocalities];
+export const localities: Locality[] = [...mumbaiCoreLocalities, ...mumbaiLocalities, ...mumbaiExpansionLocalities, ...mmrLocalities];
 
 export const locationServices: LocationService[] = [...mumbaiServices];
 

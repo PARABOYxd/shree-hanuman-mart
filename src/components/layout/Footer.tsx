@@ -90,6 +90,9 @@ export function Footer() {
                         {label}
                       </a>
                     ))}
+                    <a href="/review" target="_blank" rel="noopener" data-placement="footer-review" className="hover:underline">
+                      Review us on Google
+                    </a>
                   </dd>
                 </div>
               )}

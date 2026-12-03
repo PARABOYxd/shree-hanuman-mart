@@ -30,13 +30,22 @@ export function servicesMenu(): { heading: string; links: NavLink[] }[] {
 
 /** Core service areas, linked from every page footer. */
 function areaNav(): { heading: string; links: NavLink[] }[] {
-  return getPublishedCities().map((c) => ({
-    heading: `${c.name} areas`,
-    links: [
-      ...featuredLocalities(c.slug).map((l) => ({ label: `Scrap dealer in ${l.name}`, href: pseoPaths.locality(c.slug, l.slug) })),
-      { label: `All ${c.name} areas`, href: pseoPaths.city(c.slug) },
-    ],
-  }));
+  const cities = getPublishedCities();
+  // Cities with a featured core get their own column; the rest share one.
+  const withCore = cities.filter((c) => featuredLocalities(c.slug).length > 0);
+  const others = cities.filter((c) => featuredLocalities(c.slug).length === 0);
+  return [
+    ...withCore.map((c) => ({
+      heading: `${c.name} areas`,
+      links: [
+        ...featuredLocalities(c.slug).map((l) => ({ label: `Scrap dealer in ${l.name}`, href: pseoPaths.locality(c.slug, l.slug) })),
+        { label: `All ${c.name} areas`, href: pseoPaths.city(c.slug) },
+      ],
+    })),
+    ...(others.length
+      ? [{ heading: "Beyond Mumbai", links: others.map((c) => ({ label: `Scrap dealer in ${c.name}`, href: pseoPaths.city(c.slug) })) }]
+      : []),
+  ];
 }
 
 export function footerNav(): { heading: string; links: NavLink[] }[] {

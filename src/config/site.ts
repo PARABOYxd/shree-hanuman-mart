@@ -120,10 +120,12 @@ export const siteConfig: SiteConfig = {
     { label: "Sunday", days: ["Sunday"], opens: "09:00", closes: "18:00" },
   ],
   gstin: null, // TODO(owner): GSTIN, if it should be displayed.
-  // TODO(owner): add the Google Business Profile URL when verified.
+  // Instagram, Facebook and the verified Google Business Profile.
   socialLinks: {
     instagram: "https://www.instagram.com/shreehanumanmart/",
     facebook: "https://www.facebook.com/shreehanumanmart/",
+    // Google Business Profile, verified 2026-12-03.
+    googleBusiness: "https://g.page/r/CRWjl958zi7OEAI",
   },
   // TODO(owner): confirm each commitment below reflects how the business operates.
   commitments: [
@@ -145,6 +147,7 @@ export const siteConfig: SiteConfig = {
     },
   ],
   // Confirmed by the owner on 2026-11-30: all of Mumbai, core area Lower Parel to Khar Road.
+  // Thane, Navi Mumbai and Bhiwandi added on 2026-12-03 (owner: "our team works there too").
   // DRAFT written for the owner to review (30 Nov 2026). Edit or delete any line that is not true.
   pickupPromises: [
     "Free pickup from home or workplace, on order",
@@ -153,7 +156,7 @@ export const siteConfig: SiteConfig = {
     "Same-day or next-day pickup across most of Mumbai",
   ],
   coverageSummary:
-    "We collect across Mumbai — South Mumbai, the Western, Central and Harbour line suburbs — with Lower Parel to Khar Road as our core area. Just outside the city? Send your PIN code and we will confirm.",
+    "We collect across Mumbai — South Mumbai, the Western, Central and Harbour line suburbs — and in Thane, Navi Mumbai and Bhiwandi, with Lower Parel to Khar Road as our core area. Somewhere else nearby? Send your PIN code and we will confirm.",
   compliance: {
     eWasteRegistration: null, // TODO(owner): e-waste registration details, only if held.
   },

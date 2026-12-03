@@ -4,9 +4,9 @@ import { whatsappUrl } from "@/lib/leads/message";
 /**
  * Google review link from Google Business Profile → "Ask for reviews" /
  * "Share review form" (looks like https://g.page/r/XXXX/review).
- * TODO(owner): paste it here. Until then /review opens the business on Google.
+ * Added by the owner on 2026-12-03.
  */
-export const googleReviewUrl: string | null = null;
+export const googleReviewUrl: string | null = "https://g.page/r/CRWjl958zi7OEAI/review";
 
 const googleBusinessSearch = `https://www.google.com/search?q=${encodeURIComponent(
   `${siteConfig.name} Mahim Mumbai`,

@@ -71,7 +71,7 @@ const coreMaterials: Material[] = [
     name: "Steel Scrap",
     localAliases: ["Lokhand", "MS Scrap", "Patra", "TMT Bars"],
     summary: "Mild steel sections, sheets, TMT offcuts, pipes and fabrication scrap.",
-    metaTitle: "Steel & Lokhand Scrap Buyers in Mumbai — MS, TMT, Patra",
+    metaTitle: "Steel Scrap (Lokhand) — MS, TMT Bar Ends, Angles and Sheets",
     metaDescription:
       "Sell mild steel scrap: MS angles, channels, plates, sheet offcuts, TMT bars and pipes from fabrication and construction. Request a bulk quotation.",
     h1: "Steel scrap",

@@ -111,6 +111,14 @@ export function LangPageView({ page }: { page: LangPage }) {
             ))}
           </ul>
           <h3 className="mt-7 text-sm font-semibold uppercase tracking-[0.12em] text-forest">{ui.also}</h3>
+          {/* The full area list is on the language home page only, so topic pages are not dominated by the same list. */}
+          {page.slug ? (
+            <p className="mt-3">
+              <Link href={pseoPaths.city("mumbai")} className="font-semibold text-accent-strong underline">
+                {ui.also} →
+              </Link>
+            </p>
+          ) : (
           <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-[0.95rem]">
             {others.map((l) => (
               <li key={l.slug}>
@@ -124,6 +132,7 @@ export function LangPageView({ page }: { page: LangPage }) {
               </li>
             ))}
           </ul>
+          )}
         </Container>
       </section>
 

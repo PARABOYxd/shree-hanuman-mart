@@ -678,13 +678,13 @@ export const mumbaiLocalities: Locality[] = [
     localContent: [
       "Mulund is the last Mumbai suburb on the Central Line before Thane. Mulund West has industrial and commercial premises along L. B. S. Marg alongside large residential areas, and Mulund East has established residential neighbourhoods and markets, with the check naka on the Eastern Express Highway.",
       "Industrial units produce metal, machinery, packaging and electrical scrap, while warehouses and transporters near the highway produce pallets, cartons and old racking. Residential societies across Mulund generate home clearances, raddi and appliances.",
-      "If your premises are just across the boundary in Thane, send your location and PIN code — we will tell you honestly whether we can collect.",
+      "If your premises are just across the boundary in Thane, we collect there too — Thane station area, Wagle Estate and Ghodbunder Road included. Send the location and PIN code with your photos.",
     ],
     faqs: [
       {
         question: "Do you collect from Thane?",
         answer:
-          "Our coverage is within Mumbai. Send the exact location and PIN code and we will confirm whether a pickup just across the boundary is possible.",
+          "Yes. We collect in Thane as well — around Thane station, Wagle Estate and along Ghodbunder Road. Send photos, the location and PIN code on WhatsApp.",
       },
     ],
     seoTitle: "Scrap Dealer in Mulund East & West, Mumbai",
@@ -742,7 +742,7 @@ export const mumbaiLocalities: Locality[] = [
       {
         question: "Do you collect from Navi Mumbai, such as Vashi or Turbhe?",
         answer:
-          "Our coverage is within Mumbai. Send your location and PIN code and we will confirm whether a pickup in Navi Mumbai is possible.",
+          "Yes. We collect across Navi Mumbai, including Vashi, the TTC industrial area from Turbhe to Rabale, Nerul, Belapur, Kharghar and Taloja. Send photos, your sector and PIN code on WhatsApp.",
       },
     ],
     seoTitle: "Scrap Dealer in Govandi & Mankhurd, Mumbai",

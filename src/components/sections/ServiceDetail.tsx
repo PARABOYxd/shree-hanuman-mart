@@ -63,10 +63,14 @@ export function ServiceDetail({
           </Container>
         </section>
       )}
-      <TwoLists left={{ title: "Who this is for", items: service.audience }} right={{ title: "What we take", items: service.accepts }} />
+      {/* City pages skip the generic audience list; the full service page carries it. */}
+      <TwoLists
+        left={city ? { title: `Where in ${city.name} we work`, items: city.coveredAreas } : { title: "Who this is for", items: service.audience }}
+        right={{ title: "What we take", items: service.accepts }}
+      />
       <ProcessSection steps={service.steps} title={`How ${service.name.toLowerCase()} works`} tone="light" />
       <EnquirySection form={service.form} context={context} defaults={service.formDefaults} />
-      <FAQSection faqs={[...extraFaqs, ...service.faqs]} title={`${service.name}: common questions`} />
+      <FAQSection faqs={city ? extraFaqs : [...extraFaqs, ...service.faqs]} title={`${service.name}: common questions`} />
       <RelatedLinks services={resolveServices(service.relatedServices)} materials={resolveMaterials(service.relatedMaterials)} />
       <CTASection
         title={`Ready to discuss ${service.name.toLowerCase()}?`}

@@ -81,53 +81,100 @@ export function MaterialDetail({
         </section>
       )}
 
-      <TwoLists
-        left={{ title: "Common examples", items: material.examples }}
-        right={{ title: "Where it is usually found", items: material.foundIn }}
-      />
-
-      <section className="border-y border-rule bg-white py-16 sm:py-20">
-        <Container className="grid gap-12 md:grid-cols-2 md:gap-16">
-          <div>
-            <h2 className="text-2xl font-bold text-ink sm:text-[1.85rem]">What to share for a bulk quotation</h2>
-            <ol className="mt-6 space-y-3.5">
-              {material.bulkRequirements.map((r, i) => (
-                <li key={r} className="flex gap-4 leading-relaxed text-ink-soft">
-                  <span className="font-display font-bold tabular-nums text-accent-strong">{String(i + 1).padStart(2, "0")}</span>
-                  {r}
-                </li>
-              ))}
-            </ol>
-          </div>
-          <div>
-            <h2 className="text-2xl font-bold text-ink sm:text-[1.85rem]">What affects the value</h2>
-            <ul className="mt-6 space-y-3.5">
-              {material.valuationFactors.map((v) => (
-                <li key={v} className="border-l-2 border-accent pl-4 leading-relaxed text-ink-soft">
-                  {v}
-                </li>
-              ))}
-            </ul>
-            {materialRates ? (
+      {city ? (
+        // City pages keep only what is specific to the city. The full material
+        // guide lives on /materials/[slug], so the two pages do not duplicate each other.
+        <section className="border-y border-rule bg-white py-14 sm:py-18">
+          <Container className="grid gap-12 md:grid-cols-2 md:gap-16">
+            <div>
+              <h2 className="text-2xl font-bold text-ink sm:text-[1.85rem]">What we buy</h2>
+              <ul className="mt-6 space-y-2.5">
+                {material.examples.map((e) => (
+                  <li key={e} className="border-l-2 border-accent pl-4 leading-relaxed text-ink-soft">
+                    {e}
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div>
+              <h2 className="text-2xl font-bold text-ink sm:text-[1.85rem]">Where in {city.name} we collect</h2>
+              <ul className="mt-6 space-y-2.5">
+                {city.coveredAreas.map((a) => (
+                  <li key={a} className="border-l-2 border-accent pl-4 leading-relaxed text-ink-soft">
+                    {a}
+                  </li>
+                ))}
+              </ul>
               <p className="mt-6 text-[0.95rem] text-muted">
-                See today&apos;s indicative Mumbai range on our{" "}
-                <Link href={`/scrap-rates/${material.slug}`} className="font-semibold text-accent-strong underline">
-                  {material.name} rate page
+                What affects the value, and what to share for a bulk quotation:{" "}
+                <Link href={`/materials/${material.slug}`} className="font-semibold text-accent-strong underline">
+                  {material.name} guide
                 </Link>
+                {materialRates && (
+                  <>
+                    {" "}
+                    · today&apos;s range:{" "}
+                    <Link href={`/scrap-rates/${material.slug}`} className="font-semibold text-accent-strong underline">
+                      {material.name} rates
+                    </Link>
+                  </>
+                )}
                 .
               </p>
-            ) : (
-              <p className="mt-6 text-[0.95rem] text-muted">
-                We do not publish fixed rates because scrap markets move often, so every lot is quoted on its actual grade and quantity.
-              </p>
-            )}
-          </div>
-        </Container>
-      </section>
+            </div>
+          </Container>
+        </section>
+      ) : (
+        <>
+        <TwoLists
+          left={{ title: "Common examples", items: material.examples }}
+          right={{ title: "Where it is usually found", items: material.foundIn }}
+        />
+
+        <section className="border-y border-rule bg-white py-16 sm:py-20">
+          <Container className="grid gap-12 md:grid-cols-2 md:gap-16">
+            <div>
+              <h2 className="text-2xl font-bold text-ink sm:text-[1.85rem]">What to share for a bulk quotation</h2>
+              <ol className="mt-6 space-y-3.5">
+                {material.bulkRequirements.map((r, i) => (
+                  <li key={r} className="flex gap-4 leading-relaxed text-ink-soft">
+                    <span className="font-display font-bold tabular-nums text-accent-strong">{String(i + 1).padStart(2, "0")}</span>
+                    {r}
+                  </li>
+                ))}
+              </ol>
+            </div>
+            <div>
+              <h2 className="text-2xl font-bold text-ink sm:text-[1.85rem]">What affects the value</h2>
+              <ul className="mt-6 space-y-3.5">
+                {material.valuationFactors.map((v) => (
+                  <li key={v} className="border-l-2 border-accent pl-4 leading-relaxed text-ink-soft">
+                    {v}
+                  </li>
+                ))}
+              </ul>
+              {materialRates ? (
+                <p className="mt-6 text-[0.95rem] text-muted">
+                  See today&apos;s indicative Mumbai range on our{" "}
+                  <Link href={`/scrap-rates/${material.slug}`} className="font-semibold text-accent-strong underline">
+                    {material.name} rate page
+                  </Link>
+                  .
+                </p>
+              ) : (
+                <p className="mt-6 text-[0.95rem] text-muted">
+                  We do not publish fixed rates because scrap markets move often, so every lot is quoted on its actual grade and quantity.
+                </p>
+              )}
+            </div>
+          </Container>
+        </section>
+        </>
+      )}
 
       <ProcessSection steps={quoteSteps} title={`How to get a quotation for ${material.name.toLowerCase()}`} />
       <EnquirySection form="bulk" context={context} defaults={{ scrapCategory: material.scrapCategory }} />
-      <FAQSection faqs={[...extraFaqs, ...material.faqs]} title={`${material.name}: common questions`} />
+      <FAQSection faqs={city ? extraFaqs : [...extraFaqs, ...material.faqs]} title={`${material.name}: common questions`} />
       <RelatedLinks services={resolveServices(material.relatedServices)} materials={[]} />
       <CTASection title={`Have ${material.name.toLowerCase()} to sell?`} quoteHref="#quote" quoteLabel="Fill in the quotation form" topic={context.toLowerCase()} />
     </>
