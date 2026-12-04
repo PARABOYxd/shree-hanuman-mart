@@ -30,12 +30,18 @@ export default function ServicesPage() {
       body: "For premises that need emptying. We buy the recyclable material and plan the removal of the rest of the contents as one job.",
       items: servicesByGroup("clearance"),
     },
+    {
+      id: "dismantling",
+      heading: "Dismantling",
+      body: "For interiors that have to be taken apart, not just emptied: hotels, offices, flats and bungalows. Our own labour opens up the fittings and removes everything; we do not do civil work.",
+      items: servicesByGroup("dismantling"),
+    },
   ];
   return (
     <>
       <PageHero
-        title="Scrap buying and clearance services"
-        intro="Whether you have a lot of scrap to sell or an entire space to clear, start with the service closest to your situation. Every enquiry is quoted individually."
+        title="Scrap buying, clearance and dismantling services"
+        intro="Whether you have a lot of scrap to sell an entire space to clear or an interior to dismantle, start with the service closest to your situation. Every enquiry is quoted individually."
         crumbs={[{ name: "Services", path: "/services" }]}
         quoteHref="/bulk-scrap#quote"
         quoteLabel="Get a bulk scrap quote"

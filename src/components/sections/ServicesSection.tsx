@@ -27,7 +27,7 @@ export function ServiceRow({ service, href }: { service: Service; href?: string 
 
 export function ServicesSection({
   title = "What we do",
-  intro = "Two kinds of work: buying scrap in bulk, and clearing premises of everything that needs to go. Most enquiries involve both.",
+  intro = "Three kinds of work: buying scrap in bulk, clearing premises of everything that needs to go, and dismantling interiors with our own labour. Most enquiries involve more than one.",
   hrefFor,
 }: {
   title?: string;
@@ -38,12 +38,13 @@ export function ServicesSection({
   const groups = [
     { heading: "Scrap buying", items: servicesByGroup("buying") },
     { heading: "Clearance", items: servicesByGroup("clearance") },
+    { heading: "Dismantling", items: servicesByGroup("dismantling") },
   ];
   return (
     <section className="py-16 sm:py-22" aria-labelledby="services-title">
       <Container>
         <SectionHeading id="services-title" title={title} intro={intro} />
-        <div className="mt-12 grid gap-12 lg:grid-cols-2 lg:gap-16">
+        <div className="mt-12 grid gap-12 lg:grid-cols-3 lg:gap-12">
           {groups.map((g) => (
             <div key={g.heading}>
               <h3 className="text-sm font-semibold uppercase tracking-[0.14em] text-forest">{g.heading}</h3>

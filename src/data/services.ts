@@ -394,7 +394,7 @@ export const services: Service[] = [
           "Steel furniture has scrap value by weight. Furniture in good condition may be worth more as reusable furniture. Particle-board furniture has little scrap value but still needs to be removed — we will include it in the quotation.",
       },
     ],
-    relatedServices: ["shop-clearance", "commercial-scrap-collection", "property-clearance"],
+    relatedServices: ["shop-clearance", "office-dismantling", "property-clearance"],
     relatedMaterials: ["office-furniture", "e-waste", "paper-scrap"],
     form: "property",
     formDefaults: { propertyType: "office" },
@@ -551,7 +551,7 @@ export const services: Service[] = [
           "It depends on the size of the property, the amount of material and access. Most homes take a day or less; larger or commercial properties are planned over several days.",
       },
     ],
-    relatedServices: ["redevelopment-clearance", "room-clearance", "office-scrap-clearance"],
+    relatedServices: ["redevelopment-clearance", "home-dismantling", "villa-bungalow-dismantling"],
     relatedMaterials: ["office-furniture", "iron-scrap", "electrical-scrap"],
     form: "property",
     formDefaults: { propertyType: "flat" },
@@ -610,6 +610,244 @@ export const services: Service[] = [
     ],
     relatedServices: ["property-clearance", "society-scrap-drive", "construction-scrap-clearance"],
     relatedMaterials: ["wooden-furniture", "ac-appliance-scrap", "old-utensils"],
+    form: "property",
+    formDefaults: { propertyType: "building" },
+    published: true,
+  },
+  {
+    slug: "hotel-dismantling",
+    name: "Hotel Dismantling",
+    group: "dismantling",
+    summary: "Stripping out hotels, lodges and restaurants — rooms, kitchen, ACs, ceilings and fittings — when they close or renovate.",
+    metaTitle: "Hotel & Restaurant Dismantling in Mumbai — Rooms to Kitchen",
+    metaDescription:
+      "Hotel, lodge or restaurant closing or renovating? Our own labour dismantles rooms, kitchen, ACs, false ceilings and fittings, removes the junk and buys the scrap.",
+    h1: "Hotel and restaurant dismantling",
+    intro: [
+      "When a hotel, lodge or restaurant shuts down, changes owners or goes for a full renovation, everything inside has to come out: beds and wardrobes from every room, split and central AC units, the commercial kitchen, false ceilings, partitions, wiring, light fittings, doors, bathroom fittings and years of stored junk.",
+      "We take the whole interior apart with our own labour, sort what is recyclable — steel, copper, aluminium, kitchen equipment, appliances — and take away the rest, so the owner gets back empty rooms on a date agreed in advance. We do not do civil work such as breaking walls or removing debris; the strip-out stops at the structure.",
+    ],
+    image: images.woodenFurniture,
+    audience: [
+      "Hotel and lodge owners closing or selling the property",
+      "Restaurants and banquet halls shutting down or refitting",
+      "New owners or lessees who want the old interior removed before their own work starts",
+      "Interior contractors who need the old fit-out cleared first",
+    ],
+    accepts: [
+      "Room furniture: beds, wardrobes, side tables, sofas and mirrors",
+      "Split, window and central AC units, geysers and refrigerators",
+      "Commercial kitchen: steel tables, burners, chimneys, hoods and sinks",
+      "False ceilings, partitions, aluminium and glass sections",
+      "Electrical wiring, cables, light fittings, panels and DG sets",
+      "Doors, windows, grills, railings and bathroom fittings",
+    ],
+    steps: [
+      { title: "Share the property details", body: "Number of rooms and floors, whether there is a kitchen or banquet area, the location and the date the property must be empty. Photos or a walk-through video on WhatsApp help." },
+      { title: "Site visit if needed", body: "For a large hotel we may visit first, to see access, lift and loading space and plan the labour." },
+      { title: "Choose how to settle", body: "We either pay you for the scrap, charge only for the dismantling labour, or adjust one against the other — whichever suits the job and you." },
+      { title: "Dismantling and removal", body: "Our team strips the interior floor by floor, loads it out and leaves the rooms empty for handover." },
+    ],
+    faqs: [
+      {
+        question: "Do you break walls or remove debris as well?",
+        answer:
+          "No. We do not do civil work. We dismantle and remove everything fitted inside — furniture, ACs, kitchen, ceilings, partitions, wiring and fittings — and leave the structure as it is. If walls must be broken, that is for a civil contractor.",
+      },
+      {
+        question: "Who pays whom in a hotel dismantling job?",
+        answer:
+          "It depends on how much recyclable material there is and how much work is involved. We offer three ways: we pay for the scrap, we charge only for labour, or the two are adjusted against each other. You will know which before work starts.",
+      },
+      {
+        question: "Can you take the commercial kitchen equipment?",
+        answer:
+          "Yes. Stainless steel tables, sinks, hoods, burners and chimneys are dismantled and removed with the rest of the hotel. Gas connections must be closed and certified safe by your gas supplier before we start.",
+      },
+      {
+        question: "Do you buy old hotel furniture, ACs and kitchen equipment?",
+        answer:
+          "Yes. Steel and stainless steel, copper, aluminium, ACs and appliances are valued and paid for, or set against the labour if you choose that option. Furniture in reusable condition can be worth more than its scrap weight — mention it when you send photos.",
+      },
+    ],
+    relatedServices: ["office-dismantling", "property-clearance", "shop-clearance"],
+    relatedMaterials: ["stainless-steel-scrap", "ac-appliance-scrap", "wooden-furniture"],
+    form: "property",
+    formDefaults: { propertyType: "building" },
+    published: true,
+  },
+  {
+    slug: "office-dismantling",
+    name: "Office Dismantling",
+    group: "dismantling",
+    summary: "Taking apart workstations, partitions, false ceilings, cabling and ACs so an office can be handed back bare.",
+    metaTitle: "Office Dismantling in Mumbai — Workstations, Cabins and Ceilings",
+    metaDescription:
+      "Lease ending or fresh fit-out? Our team dismantles workstations, cabins, partitions, false ceilings, cabling and ACs, removes everything and buys the scrap value.",
+    h1: "Office dismantling",
+    intro: [
+      "Many leases say the office must be handed back bare: no cabins, no workstations, no false ceiling, no extra wiring. Moving the furniture out is the easy part; unscrewing modular workstations, opening glass and gypsum partitions, bringing down ceiling grids and pulling out cabling takes a team and a plan.",
+      "Our own labour dismantles the fit-out, separates the aluminium, steel, copper cabling and appliances that have value, and takes away the rest. Work is planned around your building's goods-lift timings and permits, and we stop at the civil structure — no wall breaking.",
+    ],
+    image: images.emptyCommercialFloor,
+    audience: [
+      "Companies whose lease requires the premises to be returned bare",
+      "Businesses moving to a new office and leaving the old fit-out behind",
+      "Landlords stripping an old interior before re-letting",
+      "Interior firms that need the old fit-out removed before a new one",
+    ],
+    accepts: [
+      "Modular workstations, cabins, conference tables and chairs",
+      "Glass, aluminium and gypsum partitions and doors",
+      "False ceiling grids, tiles and light fittings",
+      "Network and power cabling, raceways and electrical panels",
+      "Split, cassette and ducted AC units, UPS and batteries",
+      "Pantry fittings, storage, compactors and steel almirahs",
+    ],
+    steps: [
+      { title: "Send the floor plan or photos", body: "Carpet area, number of cabins and workstations, and the date the keys must be returned." },
+      { title: "Building rules", body: "Tell us the goods-lift slots, work permits and any after-hours rules. We plan the job inside them." },
+      { title: "Choose how to settle", body: "We pay for the scrap, charge for labour only, or adjust one against the other — agreed before work starts." },
+      { title: "Strip-out", body: "Our team dismantles and removes the fit-out and leaves the floor bare for handover." },
+    ],
+    faqs: [
+      {
+        question: "Our lease says 'bare shell'. Can you handle that?",
+        answer:
+          "We remove everything that was fitted in — workstations, partitions, ceilings, wiring, ACs and fittings. We do not do civil work, so any flooring that is cemented down or any wall that must be broken needs a civil contractor. Tell us the lease condition and we will say exactly what we will remove.",
+      },
+      {
+        question: "What happens to our computers and files?",
+        answer:
+          "Wipe or remove hard drives before handover; IT equipment is handled under the e-waste rules (see our e-waste page). Confidential files may need certified shredding before they leave — tell us when you enquire.",
+      },
+      {
+        question: "Can the work be done at night or on weekends?",
+        answer:
+          "If your building allows contractors only after office hours or at weekends, tell us in advance and we will plan the team for those slots.",
+      },
+      {
+        question: "Is office dismantling the same as office demolition?",
+        answer:
+          "People often use both words for the same job. What we do is the interior part: taking out the fit-out — cabins, workstations, ceilings, partitions, cabling, ACs. Breaking walls, floors or slabs is civil demolition, which we do not do.",
+      },
+    ],
+    relatedServices: ["office-scrap-clearance", "hotel-dismantling", "commercial-scrap-collection"],
+    relatedMaterials: ["office-furniture", "aluminium-scrap", "cable-wire-scrap"],
+    form: "property",
+    formDefaults: { propertyType: "office" },
+    published: true,
+  },
+  {
+    slug: "home-dismantling",
+    name: "Home Dismantling",
+    group: "dismantling",
+    summary: "Opening up old wardrobes, kitchens, lofts, grills and fittings in a flat before a sale, renovation or redevelopment.",
+    metaTitle: "Home & Flat Dismantling in Mumbai — Before Renovation or Sale",
+    metaDescription:
+      "Renovating, selling or vacating a flat? We dismantle fitted wardrobes, old kitchens, lofts, grills, ACs and wiring with our own labour and clear out all the junk.",
+    h1: "Home and flat dismantling",
+    intro: [
+      "Clearing a flat is more than carrying out loose furniture. Fitted wardrobes, loft doors, the old modular kitchen, window grills, ACs, geysers, fans, light fittings and old wiring are all fixed to the walls, and they have to come off before a renovation can start or before the flat is handed over.",
+      "Our team opens and removes these fittings, takes out the junk that has collected over the years, and keeps whatever has value — iron, steel, aluminium, copper, appliances — to settle against the job. We leave the walls and flooring for your civil contractor; we do not break them.",
+    ],
+    image: images.packedRoom,
+    audience: [
+      "Owners starting a full renovation of an old flat",
+      "Families selling or handing over a flat that must be emptied",
+      "Members moving out ahead of building redevelopment",
+      "Landlords stripping an old interior before new tenants",
+    ],
+    accepts: [
+      "Fitted wardrobes, loft doors, beds and old furniture",
+      "Kitchen cabinets, chimneys, sinks and taps",
+      "Window and balcony grills, sliding windows and safety doors",
+      "ACs, geysers, fans, light fittings and old wiring",
+      "Bathroom fittings, water tanks and pipes",
+      "All the loose junk: cartons, raddi, utensils, broken items",
+    ],
+    steps: [
+      { title: "Photos of each room", body: "Send them on WhatsApp with the area and the date the flat must be ready." },
+      { title: "What stays, what goes", body: "Mark the things you want to keep. Everything else is dismantled and removed." },
+      { title: "Choose how to settle", body: "We pay for the scrap, charge only for labour, or adjust one against the other." },
+      { title: "Dismantling day", body: "Our team does the work on the agreed date and the metal is weighed in front of you." },
+    ],
+    faqs: [
+      {
+        question: "Will you break the kitchen platform or bathroom tiles?",
+        answer:
+          "No, that is civil work and we do not do it. We remove the fittings — cabinets, chimney, sink, taps, geyser — and leave the platform, tiles and walls for your civil contractor.",
+      },
+      {
+        question: "Our building has no lift. Is that a problem?",
+        answer:
+          "No. Our labour carries the material down the stairs. Mention the floor and the staircase width when you enquire, so we send enough people.",
+      },
+      {
+        question: "Do you take the junk that has no value?",
+        answer:
+          "Yes, the whole flat is cleared, not only the valuable items. Material with no scrap value is taken away as part of the job, and it is accounted for in the settlement.",
+      },
+    ],
+    relatedServices: ["property-clearance", "redevelopment-clearance", "villa-bungalow-dismantling"],
+    relatedMaterials: ["wooden-furniture", "iron-scrap", "ac-appliance-scrap"],
+    form: "property",
+    formDefaults: { propertyType: "flat" },
+    published: true,
+  },
+  {
+    slug: "villa-bungalow-dismantling",
+    name: "Villa & Bungalow Dismantling",
+    group: "dismantling",
+    summary: "Stripping old bungalows and villas — gates, grills, fittings, wiring and furniture — before rebuilding or sale.",
+    metaTitle: "Bungalow & Villa Dismantling — Gates, Grills, Fittings, Furniture",
+    metaDescription:
+      "Old bungalow or villa to rebuild or sell? We dismantle gates, grills, fittings, wiring, ACs and furniture on every floor and in the compound, and buy the scrap.",
+    h1: "Villa and bungalow dismantling",
+    intro: [
+      "An old bungalow or villa holds far more than a flat: several floors of furniture, heavy iron gates and compound grills, staircase railings, water tanks and pumps, garden fixtures, servant quarters, garages and decades of stored material. Before the owner can rebuild, sell or hand it to a developer, all of it has to come out.",
+      "We dismantle the property floor by floor and the compound with it, keep the iron, steel, copper, brass and aluminium aside for valuation, and take away the rest of the contents. The building structure itself is left untouched — we do not do civil work or demolition.",
+    ],
+    image: images.mixedScrapPile,
+    audience: [
+      "Families rebuilding an old bungalow",
+      "Owners selling a villa or bungalow empty",
+      "Heirs clearing an inherited bungalow",
+      "Owners handing a bungalow plot to a developer",
+    ],
+    accepts: [
+      "Main gates, compound grills, railings and window grills",
+      "Water tanks, pumps, pipes and old motor sets",
+      "Furniture and appliances from every floor and the servant quarters",
+      "Wiring, panels, light fittings, ACs and geysers",
+      "Doors, windows and staircase railings",
+      "Garage and storeroom contents",
+    ],
+    steps: [
+      { title: "Tell us about the property", body: "Location, number of floors, compound size, and what must be kept. A walk-through video on WhatsApp is ideal." },
+      { title: "Site visit if needed", body: "For a large property we may visit first, to plan vehicle access, the labour needed and the number of days." },
+      { title: "Choose how to settle", body: "We pay for the scrap, charge only for labour, or adjust one against the other — decided before work starts." },
+      { title: "Dismantling", body: "Our team clears the property floor by floor and the compound last, on the agreed dates." },
+    ],
+    faqs: [
+      {
+        question: "Do you demolish the bungalow?",
+        answer:
+          "No. We dismantle and remove everything fitted inside and around it — gates, grills, fittings, wiring, furniture — but we do not do demolition or civil work. The structure is left for the demolition contractor.",
+      },
+      {
+        question: "Are old iron gates and grills worth something?",
+        answer:
+          "Yes. Heavy iron gates, grills and railings are valued by weight and are often a large part of the scrap in a bungalow. The metal is weighed in front of you.",
+      },
+      {
+        question: "Can family members keep some things back?",
+        answer:
+          "Of course. Mark or move aside anything you want to keep before the dismantling day; we only remove what you have agreed to.",
+      },
+    ],
+    relatedServices: ["home-dismantling", "property-clearance", "construction-scrap-clearance"],
+    relatedMaterials: ["iron-scrap", "brass-scrap", "wooden-furniture"],
     form: "property",
     formDefaults: { propertyType: "building" },
     published: true,

@@ -11,7 +11,7 @@ export function businessSummary(): string {
   const since = foundedYear ? ` since ${foundedYear}` : "";
   const shop = shopName ? ` (shop: ${shopName})` : "";
   const where = siteConfig.address ? ` in Mahim (West), Mumbai` : " in Mumbai";
-  return `${name}${shop} is a scrap dealer${where}${since}. It buys raddi (newspaper, paper, cartons), iron and steel, copper, brass, aluminium, plastic, glass bottles, old ACs and appliances, batteries, computers, old furniture, machines and electrical scrap, and clears homes, offices, shops, godowns and factories across Mumbai. Pickup from home or workplace is free on order. Enquiries on WhatsApp or phone: ${contact.phoneDisplay}.`;
+  return `${name}${shop} is a scrap dealer${where}${since}. It buys raddi, iron and steel, copper, brass, aluminium, plastic, old ACs and appliances, batteries, computers, furniture, machines and electrical scrap, clears homes, offices, shops, godowns and factories across Mumbai, and dismantles hotel, office, flat and bungalow interiors with its own labour (no civil work). Pickup from home or workplace is free on order. Enquiries on WhatsApp or phone: ${contact.phoneDisplay}.`;
 }
 
 /**
@@ -39,11 +39,14 @@ export function buildLlmsTxt(): string {
   lines.push("- Prices: quoted per lot from photos and details; scrap rates follow the market and change often");
   lines.push("- How to enquire: fill a short form on the website (opens WhatsApp) or call/WhatsApp directly");
   lines.push("- Languages: English, Hindi, Marathi");
+  lines.push("- Dismantling: hotels, restaurants, offices, flats, villas and bungalows, done by our own labour. We take apart and remove furniture, ACs, kitchens, false ceilings, partitions, wiring, fittings, grills and all the junk; we do not do civil work (no wall breaking or debris removal)");
+  lines.push("- Dismantling settlement, agreed before work starts: we pay for the scrap, or charge only for labour, or adjust one against the other");
   lines.push("");
 
   lines.push("## Get a quote", "");
   lines.push(link("Sell scrap (bulk scrap enquiry)", "/bulk-scrap#quote"));
   lines.push(link("Clear a room, flat, office, shop, godown or factory", "/property-clearance#quote"));
+  lines.push(link("Dismantle a hotel, office, flat or bungalow interior", "/services#dismantling"));
   lines.push(link("Contact, address and map", "/contact"));
   lines.push("");
 

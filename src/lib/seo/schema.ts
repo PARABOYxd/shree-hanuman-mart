@@ -57,10 +57,16 @@ export function organizationSchema(): JsonLd {
       ...getPublishedMaterials().map((m) => m.name.toLowerCase()),
       "office clearance",
       "property clearance",
+      "hotel dismantling",
+      "restaurant dismantling",
+      "office dismantling",
+      "flat and home dismantling",
+      "bungalow and villa dismantling",
+      "interior strip-out",
     ],
     hasOfferCatalog: {
       "@type": "OfferCatalog",
-      name: "Scrap buying and clearance services",
+      name: "Scrap buying, clearance and dismantling services",
       itemListElement: getPublishedServices().map((s) => ({
         "@type": "Offer",
         itemOffered: { "@type": "Service", name: s.name, url: absoluteUrl(`/services/${s.slug}`) },

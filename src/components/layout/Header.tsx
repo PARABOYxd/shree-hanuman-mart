@@ -37,8 +37,8 @@ export function Header() {
                       aria-hidden="true"
                     />
                   </Link>
-                  <div className="invisible absolute left-1/2 top-full z-50 w-[36rem] -translate-x-1/2 pt-2 opacity-0 transition-opacity duration-150 group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">
-                    <div className="grid grid-cols-2 gap-8 border border-rule bg-white p-7 shadow-[0_18px_40px_-24px_rgba(15,38,29,0.45)]">
+                  <div className="invisible absolute left-1/2 top-full z-50 w-[52rem] -translate-x-1/2 pt-2 opacity-0 transition-opacity duration-150 group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">
+                    <div className="grid grid-cols-3 gap-8 border border-rule bg-white p-7 shadow-[0_18px_40px_-24px_rgba(15,38,29,0.45)]">
                       {menu.map((group) => (
                         <div key={group.heading}>
                           <p className="text-xs font-semibold uppercase tracking-[0.14em] text-muted">{group.heading}</p>
@@ -55,7 +55,7 @@ export function Header() {
                       ))}
                       <Link
                         href="/services"
-                        className="col-span-2 border-t border-rule pt-4 text-sm font-semibold text-accent-strong hover:underline"
+                        className="col-span-3 border-t border-rule pt-4 text-sm font-semibold text-accent-strong hover:underline"
                       >
                         View all services
                       </Link>

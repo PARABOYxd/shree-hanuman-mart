@@ -22,7 +22,7 @@ export type FormKind = "bulk" | "property";
 export type Service = {
   slug: string;
   name: string;
-  group: "buying" | "clearance";
+  group: "buying" | "clearance" | "dismantling";
   /** One-line summary used in cards, listings and menus. */
   summary: string;
   metaTitle: string;

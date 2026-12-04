@@ -40,7 +40,7 @@ export function cityAnswer(city: City) {
   return {
     question: `Looking for a scrap dealer (bhangarwala / raddiwala) in ${city.name}?`,
     answer: [
-      `${siteConfig.name} buys raddi, metal, plastic, old furniture, machines and electrical scrap in bulk across ${city.name}, and clears homes, offices, shops, godowns and factories.`,
+      `${siteConfig.name} buys raddi, metal, plastic, old furniture, machines and electrical scrap in bulk across ${city.name}, clears homes, offices, shops, godowns and factories, and dismantles hotel, office, flat and bungalow interiors.`,
       "Our core area is Lower Parel to Khar Road on the Western Line.",
       shopLine(),
       contactLine(),
