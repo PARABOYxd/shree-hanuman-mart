@@ -84,13 +84,13 @@ export function Footer() {
               {socials.length > 0 && (
                 <div>
                   <dt className="text-xs uppercase tracking-[0.14em] text-paper/50">Follow</dt>
-                  <dd className="flex flex-wrap gap-x-4">
+                  <dd className="flex flex-wrap gap-x-5 gap-y-1">
                     {socials.map(({ key, label, url }) => (
-                      <a key={key} href={url} target="_blank" rel="noopener noreferrer me" className="hover:underline">
+                      <a key={key} href={url} target="_blank" rel="noopener noreferrer me" className="inline-block py-1 hover:underline">
                         {label}
                       </a>
                     ))}
-                    <a href="/review" target="_blank" rel="noopener" data-placement="footer-review" className="hover:underline">
+                    <a href="/review" target="_blank" rel="noopener" data-placement="footer-review" className="inline-block py-1 hover:underline">
                       Review us on Google
                     </a>
                   </dd>
