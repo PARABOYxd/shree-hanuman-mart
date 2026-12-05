@@ -260,6 +260,38 @@ export const images = {
     credit: "Zohasheikh (CC BY-SA 4.0)",
     source: "https://commons.wikimedia.org/wiki/File:Wooden_Sofa_with_Red_Cushions.jpg",
   },
+  mumbaiHotelRoom: {
+    src: "/images/mumbai-hotel-room.webp",
+    alt: "Hotel room in Mumbai with a large bed, armchair, floor lamp and carpet",
+    width: 1600,
+    height: 1066,
+    credit: "Chrislyn Dsouza (Pexels)",
+    source: "https://www.pexels.com/photo/luxurious-boutique-hotel-room-in-mumbai-34496701/",
+  },
+  officeCubicles: {
+    src: "/images/office-workstations-ceiling.webp",
+    alt: "Open-plan office with rows of workstations, partitions and a false ceiling with lights",
+    width: 1600,
+    height: 1066,
+    credit: "Pexels",
+    source: "https://www.pexels.com/photo/modern-open-office-space-with-workspace-cubicles-36631701/",
+  },
+  mumbaiLivingRoom: {
+    src: "/images/mumbai-living-room.webp",
+    alt: "Living room of a Mumbai flat with fitted TV unit, wall panels, sofas and ceiling fan",
+    width: 1600,
+    height: 1066,
+    credit: "Souranshi Fashion and Lifestyle Magazine (Pexels)",
+    source: "https://www.pexels.com/photo/brown-leather-couch-in-the-living-room-7148849/",
+  },
+  heritageBungalow: {
+    src: "/images/heritage-bungalow-gate.webp",
+    alt: "Old heritage bungalow with a tiled roof, veranda, compound wall and iron gate",
+    width: 1600,
+    height: 1066,
+    credit: "Pexels",
+    source: "https://www.pexels.com/photo/charming-goan-heritage-house-with-lush-foliage-39555167/",
+  },
 } satisfies Record<string, RegisteredImage>;
 
 export type ImageKey = keyof typeof images;

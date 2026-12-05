@@ -627,7 +627,7 @@ export const services: Service[] = [
       "When a hotel, lodge or restaurant shuts down, changes owners or goes for a full renovation, everything inside has to come out: beds and wardrobes from every room, split and central AC units, the commercial kitchen, false ceilings, partitions, wiring, light fittings, doors, bathroom fittings and years of stored junk.",
       "We take the whole interior apart with our own labour, sort what is recyclable — steel, copper, aluminium, kitchen equipment, appliances — and take away the rest, so the owner gets back empty rooms on a date agreed in advance. We do not do civil work such as breaking walls or removing debris; the strip-out stops at the structure.",
     ],
-    image: images.woodenFurniture,
+    image: images.mumbaiHotelRoom,
     audience: [
       "Hotel and lodge owners closing or selling the property",
       "Restaurants and banquet halls shutting down or refitting",
@@ -689,7 +689,7 @@ export const services: Service[] = [
       "Many leases say the office must be handed back bare: no cabins, no workstations, no false ceiling, no extra wiring. Moving the furniture out is the easy part; unscrewing modular workstations, opening glass and gypsum partitions, bringing down ceiling grids and pulling out cabling takes a team and a plan.",
       "Our own labour dismantles the fit-out, separates the aluminium, steel, copper cabling and appliances that have value, and takes away the rest. Work is planned around your building's goods-lift timings and permits, and we stop at the civil structure — no wall breaking.",
     ],
-    image: images.emptyCommercialFloor,
+    image: images.officeCubicles,
     audience: [
       "Companies whose lease requires the premises to be returned bare",
       "Businesses moving to a new office and leaving the old fit-out behind",
@@ -751,7 +751,7 @@ export const services: Service[] = [
       "Clearing a flat is more than carrying out loose furniture. Fitted wardrobes, loft doors, the old modular kitchen, window grills, ACs, geysers, fans, light fittings and old wiring are all fixed to the walls, and they have to come off before a renovation can start or before the flat is handed over.",
       "Our team opens and removes these fittings, takes out the junk that has collected over the years, and keeps whatever has value — iron, steel, aluminium, copper, appliances — to settle against the job. We leave the walls and flooring for your civil contractor; we do not break them.",
     ],
-    image: images.packedRoom,
+    image: images.mumbaiLivingRoom,
     audience: [
       "Owners starting a full renovation of an old flat",
       "Families selling or handing over a flat that must be emptied",
@@ -808,7 +808,7 @@ export const services: Service[] = [
       "An old bungalow or villa holds far more than a flat: several floors of furniture, heavy iron gates and compound grills, staircase railings, water tanks and pumps, garden fixtures, servant quarters, garages and decades of stored material. Before the owner can rebuild, sell or hand it to a developer, all of it has to come out.",
       "We dismantle the property floor by floor and the compound with it, keep the iron, steel, copper, brass and aluminium aside for valuation, and take away the rest of the contents. The building structure itself is left untouched — we do not do civil work or demolition.",
     ],
-    image: images.mixedScrapPile,
+    image: images.heritageBungalow,
     audience: [
       "Families rebuilding an old bungalow",
       "Owners selling a villa or bungalow empty",

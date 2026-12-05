@@ -50,7 +50,10 @@ const nextConfig: NextConfig = {
   },
   reactStrictMode: true,
   images: {
-    formats: ["image/avif", "image/webp"],
+    // Photos are pre-sized by scripts/image-sizes.mjs and served as static files,
+    // avoiding the first-view delay of on-demand optimisation.
+    loader: "custom",
+    loaderFile: "./src/lib/image-loader.ts",
   },
   turbopack: {
     rules: {
