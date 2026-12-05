@@ -28,7 +28,7 @@ export type RateItem = {
 export const MAX_AGE_DAYS = 14;
 
 export const scrapRates: { updatedAt: string | null; items: RateItem[] } = {
-  updatedAt: "2026-12-04",
+  updatedAt: "2026-12-05",
   items: [
   { materialSlug: "copper-scrap", grade: "Bare wire, pipe, armature & clean copper", min: 750, max: 1040, unit: "kg" },
   { materialSlug: "cable-wire-scrap", grade: "Insulated house wire, armoured & data cable", min: 240, max: 340, unit: "kg" },
