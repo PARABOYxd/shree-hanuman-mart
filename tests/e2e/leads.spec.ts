@@ -81,14 +81,17 @@ test("submitting the same enquiry twice does not create a duplicate", async ({ p
   await expect(page).toHaveURL(/\/bulk-scrap$/);
 });
 
-test("clearance form submits a clearance enquiry", async ({ page }) => {
+test("clearance form sends job type, size and timing on WhatsApp", async ({ page }) => {
   await stubWhatsApp(page);
   await page.goto("/property-clearance");
   const form = page.locator("#quote form");
-  await form.getByText("Godown / Warehouse", { exact: true }).click();
+  await form.getByText("Godown / warehouse clearance", { exact: true }).click();
   await form.getByLabel("Your name").fill("Asha Patel");
   await form.getByLabel("Mobile number").fill("+91 91234 56789");
   await form.getByLabel("Your area").fill("Bhiwandi");
+  await expect(form.getByLabel(/Job size/)).toHaveAttribute("placeholder", "e.g. 3,000 sq ft");
+  await form.getByLabel(/Job size/).fill("3,000 sq ft");
+  await form.getByText("Within a week", { exact: true }).click();
   await form.getByLabel(/Anything else/).fill("Old cartons, steel racks and two almirahs");
   await humanPause(page);
 
@@ -96,8 +99,28 @@ test("clearance form submits a clearance enquiry", async ({ page }) => {
   await form.getByRole("button", { name: /send on whatsapp/i }).click();
   const popup = await popupPromise;
   const text = decodeURIComponent(new URL(popup.url()).searchParams.get("text") ?? "");
-  expect(text).toContain("I need a place cleared.");
-  expect(text).toContain("*Place:* Godown / Warehouse");
+  expect(text).toContain("I need a quote for: Godown / warehouse clearance.");
+  expect(text).toContain("*Job type:* Godown / warehouse clearance");
+  expect(text).toContain("*Job size:* 3,000 sq ft");
+  expect(text).toContain("*When:* Within a week");
   expect(text).toContain("*Details:* Old cartons, steel racks and two almirahs");
   await expect(page).toHaveURL(/\/thank-you$/);
+});
+
+test("clearance form needs a job type", async ({ page }) => {
+  await page.goto("/property-clearance");
+  const form = page.locator("#quote form");
+  await form.getByRole("button", { name: /send on whatsapp/i }).click();
+  await expect(form.getByText("Tap the kind of job.")).toBeVisible();
+});
+
+test("a CTA link pre-selects the job type in the quote form", async ({ page }) => {
+  await page.goto("/?job=window-removal#quote");
+  const form = page.locator("#quote form");
+  await expect(form.getByRole("radio", { name: "Window removal" })).toBeChecked();
+  await expect(form.getByLabel(/Job size/)).toHaveAttribute("placeholder", "e.g. 12 windows");
+
+  await page.goto("/services/redevelopment-clearance");
+  await expect(page.locator("#quote form").getByRole("radio", { name: "Redevelopment (society)" })).toBeChecked();
+  await expect(page.getByRole("link", { name: "Request a building visit" })).toHaveAttribute("href", /\?job=redevelopment#quote$/);
 });

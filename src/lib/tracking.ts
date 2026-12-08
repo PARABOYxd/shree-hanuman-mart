@@ -7,7 +7,7 @@
  * contain what the visitor typed into the form, which the privacy policy states.
  */
 import { readUtm } from "@/lib/utm";
-import { PROPERTY_TYPES, SCRAP_CHOICES, labelFor } from "@/schemas/lead.schema";
+import { JOB_TYPES, SCRAP_CHOICES, WHEN_CHOICES, labelFor } from "@/schemas/lead.schema";
 
 const RAW_URL = process.env.NEXT_PUBLIC_LEADS_WEBHOOK_URL?.trim() ?? "";
 /** Only a Google Apps Script web-app URL is accepted. */
@@ -122,12 +122,16 @@ export function leadRow(kind: string, reference: string, data: Record<string, un
     phone: text(data.phone),
     items: Array.isArray(data.scrapTypes)
       ? data.scrapTypes.map((v) => labelFor(SCRAP_CHOICES, String(v))).join(", ")
-      : data.propertyType
-        ? labelFor(PROPERTY_TYPES, String(data.propertyType))
+      : data.jobType
+        ? labelFor(JOB_TYPES, String(data.jobType))
         : "",
     area: text(data.area),
     quantity: text(data.quantity),
     details: text(data.details ?? data.message),
     ...visitContext(),
+    // Added Dec 2026; the Apps Script appends these after the existing columns.
+    jobType: kind === "bulk" ? labelFor(JOB_TYPES, "bulk-scrap") : data.jobType ? labelFor(JOB_TYPES, String(data.jobType)) : "",
+    jobSize: text(data.jobSize ?? (kind === "bulk" ? data.quantity : "")),
+    when: data.when ? labelFor(WHEN_CHOICES, String(data.when)) : "",
   };
 }

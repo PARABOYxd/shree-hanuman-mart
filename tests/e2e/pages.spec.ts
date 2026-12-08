@@ -18,7 +18,7 @@ test("homepage shows the dated rates strip and three service cards", async ({ pa
   await expect(strip.getByRole("heading")).toContainText("Scrap rates today");
   await expect(strip.getByRole("link", { name: "All rates" })).toHaveAttribute("href", "/scrap-rates");
   const cards = page.locator("section[aria-labelledby='services-title'] h3");
-  await expect(cards).toHaveText(["Scrap buying", "Clearance", "Dismantling"]);
+  await expect(cards).toHaveText(["Clearance", "Dismantling & window removal", "Bulk scrap buying"]);
 });
 
 test("navigation works", async ({ page, isMobile }) => {
@@ -229,12 +229,29 @@ test("dismantling hub lists every dismantling service and the settlement options
 });
 
 test("a dismantling service page shows scope, settlement and what we do not do", async ({ page }) => {
-  await page.goto("/services/old-window-removal");
+  await page.goto("/services/office-dismantling");
   await expect(page.getByRole("heading", { name: "What we take apart and remove" })).toBeVisible();
-  await expect(page.getByRole("heading", { name: "Aluminium windows" })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Three ways to settle the job" })).toBeVisible();
   await expect(page.getByRole("heading", { name: "What we do not do" })).toBeVisible();
-  await expect(page.getByLabel("At a glance")).toContainText("Used windows for sale");
+});
+
+test("the window removal page states only the owner's answers", async ({ page }) => {
+  await page.goto("/services/old-window-removal");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Old window removal and buying in Mumbai");
+  await expect(page.getByRole("heading", { name: "Aluminium sliding windows" })).toBeVisible();
+  await expect(page.getByLabel("At a glance")).toContainText("Glass taken too");
+  // We pay for the metal on window jobs, so the labour-charge settlement block is not shown.
+  await expect(page.getByRole("heading", { name: "Three ways to settle the job" })).toHaveCount(0);
+  await expect(page.locator("main")).not.toContainText(/wooden window|louvre/i);
+  await expect(page.locator("#quote form").getByRole("radio", { name: "Window removal" })).toBeChecked();
+});
+
+test("the redevelopment page speaks to societies and builders", async ({ page }) => {
+  await page.goto("/services/redevelopment-clearance");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Society redevelopment clearance in Mumbai");
+  await expect(page.getByRole("heading", { name: "For society secretaries and builders" })).toBeVisible();
+  await expect(page.locator("main").getByRole("link", { name: /Old Window Removal/ }).first()).toBeVisible();
+  await expect(page.locator('main a[href="/blog/redevelopment-flat-clearance-checklist-mumbai"]').first()).toBeVisible();
 });
 
 test("pages outside the core area state the minimum load; core pages do not", async ({ request }) => {

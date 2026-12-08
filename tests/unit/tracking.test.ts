@@ -36,6 +36,9 @@ describe("lead row", () => {
       area: "Dadar",
       quantity: "2 tempo",
       context: "Homepage",
+      jobType: "Bulk scrap (material only)",
+      jobSize: "2 tempo",
+      when: "",
       source: "google",
       landing: "/service-areas/mumbai/dadar",
     });
@@ -44,9 +47,25 @@ describe("lead row", () => {
 
   it("uses the UTM source over the referrer (e.g. QR codes)", () => {
     window.sessionStorage.setItem("vm:utm", JSON.stringify({ utm_source: "print", utm_medium: "qr" }));
-    const row = leadRow("property", "SHM-1", { name: "Asha", propertyType: "godown", area: "Mahim" });
-    expect(row.items).toBe("Godown / Warehouse");
+    const row = leadRow("property", "SHM-1", { name: "Asha", jobType: "godown", jobSize: "3,000 sq ft", when: "asap", area: "Mahim" });
+    expect(row.items).toBe("Godown / warehouse clearance");
+    expect(row).toMatchObject({ jobType: "Godown / warehouse clearance", jobSize: "3,000 sq ft", when: "As soon as possible" });
     expect(row.source).toBe("print");
     expect(row.medium).toBe("qr");
+  });
+});
+
+describe("lead sheet columns", () => {
+  it("keeps the original columns and adds the new ones only at the end", async () => {
+    const { readFileSync } = await import("node:fs");
+    const gs = readFileSync("docs/lead-analytics/apps-script.gs", "utf8");
+    const headers = gs.match(/var LEAD_HEADERS = \[([\s\S]*?)\];/)![1].match(/"[^"]+"/g)!.map((h) => h.slice(1, -1));
+    expect(headers.slice(0, 19)).toEqual([
+      "Time", "Reference", "Form", "Name", "Phone", "Items", "Area", "Quantity", "Details",
+      "Page", "Context", "Source", "Medium", "Campaign", "Landing page", "Device",
+      "Status", "Final amount ₹", "Notes",
+    ]);
+    expect(headers.slice(19)).toEqual(["Job type", "Job size", "When"]);
+    expect(gs).toMatch(/"New", "", "",\s*clean_\(data\.jobType, 60\), clean_\(data\.jobSize, 80\), clean_\(data\.when, 40\)/);
   });
 });

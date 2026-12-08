@@ -91,8 +91,10 @@ export function useLeadForm<T>({ kind, schema, buildMessage, context, successEve
     sendToSheet(leadRow(kind, reference, payload as Record<string, unknown>, context));
     const last: LastEnquiry = { reference, kind, url, at: Date.now() };
     safeStorage("sessionStorage").setItem(LAST_ENQUIRY_KEY, JSON.stringify(last));
-    track("enquiry_form_success", { form_type: kind, page: window.location.pathname });
-    if (successEvent) track(successEvent, { page: window.location.pathname });
+    const data = payload as { jobType?: string };
+    const jobType = kind === "bulk" ? "bulk-scrap" : data.jobType;
+    track("enquiry_form_success", { form_type: kind, page: window.location.pathname, job_type: jobType });
+    if (successEvent) track(successEvent, { page: window.location.pathname, job_type: jobType });
     router.push("/thank-you");
   };
 

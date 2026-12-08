@@ -7,10 +7,10 @@ import { ButtonLink } from "@/components/shared/Button";
 import { WhatsAppButton } from "@/components/shared/ContactButtons";
 
 const points = [
-  ...(siteConfig.foundedYear ? [`Our own shop in Mahim (West), running since ${siteConfig.foundedYear}`] : []),
-  "Metal, paper, plastic, machinery and mixed loads",
-  "Quotation first, collection only once you accept",
-  "Free pickup from home or workplace, across Mumbai",
+  ...(siteConfig.foundedYear ? [`Since ${siteConfig.foundedYear}, own shop in Mahim (West)`] : []),
+  "Own team for clearance and dismantling",
+  "Whole flats, offices, godowns and buildings",
+  "Weighed in front of you, paid on the spot",
 ];
 
 export function HeroSection() {
@@ -28,7 +28,7 @@ export function HeroSection() {
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             <ButtonLink href="#quote" variant="primary" size="lg" placement="hero">
-              Get a bulk scrap quote
+              Get a quote for your job
             </ButtonLink>
             <WhatsAppButton variant="light" placement="hero" size="lg" label="WhatsApp us" />
           </div>

@@ -74,7 +74,7 @@ export default function HomePage() {
       <FeatureSplit features={clearanceFeatures} title="Clearance services" />
       <ProcessSection tone="light" intro="A straightforward process from first message to collection." />
       <TrustSection />
-      <EnquirySection form="bulk" context="Homepage" />
+      <EnquirySection form="property" context="Homepage" title="Get a quote for your job" />
       <FAQSection faqs={homepageFaqs} intro="Short answers to what most people ask before selling scrap or booking a clearance." />
       <ServiceAreaSection />
       <CTASection />

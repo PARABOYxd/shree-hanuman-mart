@@ -8,25 +8,25 @@ import { SectionHeading } from "@/components/shared/SectionHeading";
 
 const groups = [
   {
-    heading: "Scrap buying",
+    heading: "Clearance",
+    body: "Flats, offices, godowns and whole buildings emptied as one job, with the recyclable material bought.",
+    image: images.godownStock,
+    slugs: ["property-clearance", "office-scrap-clearance", "godown-clearance", "warehouse-clearance", "redevelopment-clearance"],
+    all: { href: "/services#clearance", label: "All clearance services" },
+  },
+  {
+    heading: "Dismantling & window removal",
+    body: "Old windows and grills, and hotel, office, flat and bungalow interiors, taken out by our own labour. No civil work.",
+    image: images.mumbaiHotelRoom,
+    slugs: ["old-window-removal", "hotel-dismantling", "office-dismantling", "home-dismantling", "villa-bungalow-dismantling"],
+    all: { href: "/dismantling", label: "How dismantling works" },
+  },
+  {
+    heading: "Bulk scrap buying",
     body: "Metal, paper, plastic and machinery bought by weight, from one-time lots to regular factory output.",
     image: images.scrapBaleLift,
     slugs: ["bulk-scrap-buying", "industrial-scrap-buying", "old-machinery-buying", "annual-scrap-contract"],
     all: { href: "/services#buying", label: "All scrap buying services" },
-  },
-  {
-    heading: "Clearance",
-    body: "Offices, shops, godowns, factories and flats emptied as one job, with the recyclable material bought.",
-    image: images.godownStock,
-    slugs: ["office-scrap-clearance", "warehouse-clearance", "factory-scrap-clearance", "property-clearance"],
-    all: { href: "/services#clearance", label: "All clearance services" },
-  },
-  {
-    heading: "Dismantling",
-    body: "Hotel, office, flat and bungalow interiors taken apart by our own labour. No civil work.",
-    image: images.mumbaiHotelRoom,
-    slugs: ["hotel-dismantling", "office-dismantling", "home-dismantling", "old-window-removal"],
-    all: { href: "/dismantling", label: "How dismantling works" },
   },
 ];
 
@@ -38,7 +38,7 @@ export function ServiceGroupCards() {
         <SectionHeading
           id="services-title"
           title="What we do"
-          intro="Three kinds of work: buying scrap in bulk, clearing premises of everything that needs to go, and dismantling interiors with our own labour. Most enquiries involve more than one."
+          intro="Three kinds of work: clearing premises of everything that needs to go, dismantling interiors and old windows with our own labour, and buying scrap in bulk. Most jobs involve more than one."
         />
         <ul className="mt-12 grid gap-6 lg:grid-cols-3">
           {groups.map((g) => {

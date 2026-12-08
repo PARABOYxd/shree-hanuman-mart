@@ -1,4 +1,4 @@
-import type { ScrapCategory, PropertyType, BusinessType } from "@/schemas/lead.schema";
+import type { ScrapCategory, JobType, BusinessType } from "@/schemas/lead.schema";
 
 export type ImageRef = {
   src: string;
@@ -44,12 +44,16 @@ export type Service = {
   prepare?: string[];
   /** What the job does not include, stated plainly. */
   excluded?: string[];
+  /** Extra block for whoever organises a large job (e.g. a society secretary), with a CTA to the quote form. */
+  /** Dismantling jobs show the three settlement options unless the owner settles this job one way only. */
+  hideSettlement?: boolean;
+  committee?: { title: string; points: string[]; ctaLabel: string };
   form: FormKind;
   /** Pre-selected option in the enquiry form. */
   formDefaults?: {
     businessType?: BusinessType;
     scrapCategory?: ScrapCategory;
-    propertyType?: PropertyType;
+    jobType?: JobType;
   };
   /**
    * Publishing switch. When false the page 404s and disappears from

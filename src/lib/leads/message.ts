@@ -1,6 +1,7 @@
 import { siteConfig, whatsappBaseUrl } from "@/config/site";
 import {
-  PROPERTY_TYPES,
+  JOB_TYPES,
+  WHEN_CHOICES,
   SCRAP_CHOICES,
   labelFor,
   type BulkScrapLead,
@@ -77,11 +78,13 @@ export function bulkScrapMessage(d: BulkScrapLead, meta: LeadMeta): string {
 
 export function propertyClearanceMessage(d: PropertyClearanceLead, meta: LeadMeta): string {
   return compose(
-    "I need a place cleared.",
+    `I need a quote for: ${labelFor(JOB_TYPES, d.jobType)}.`,
     [
       ["Name", d.name],
       ["Mobile", d.phone],
-      ["Place", labelFor(PROPERTY_TYPES, d.propertyType)],
+      ["Job type", labelFor(JOB_TYPES, d.jobType)],
+      ["Job size", d.jobSize],
+      ["When", d.when ? labelFor(WHEN_CHOICES, d.when) : undefined],
       ["Area", d.area],
       ["Details", d.details],
     ],

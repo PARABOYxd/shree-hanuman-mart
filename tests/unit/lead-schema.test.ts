@@ -47,11 +47,17 @@ describe("bulkScrapSchema (simple sell-scrap form)", () => {
 });
 
 describe("propertyClearanceSchema", () => {
-  it("needs the place type, name and area", () => {
-    expect(validate(propertyClearanceSchema, { name: "Asha", phone: "9876543210", propertyType: "flat", area: "Bandra" }).success).toBe(true);
+  it("needs the job type, name and area; size and timing are optional", () => {
+    expect(validate(propertyClearanceSchema, { name: "Asha", phone: "9876543210", jobType: "flat", area: "Bandra" }).success).toBe(true);
     const r = validate(propertyClearanceSchema, { name: "Asha", phone: "9876543210", area: "Bandra" });
     expect(r.success).toBe(false);
-    if (!r.success) expect(r.errors.propertyType).toBe("Tap the place you want cleared.");
+    if (!r.success) expect(r.errors.jobType).toBe("Tap the kind of job.");
+    const bad = validate(propertyClearanceSchema, { name: "Asha", phone: "9876543210", jobType: "gold", area: "Bandra" });
+    expect(bad.success).toBe(false);
+    const full = validate(propertyClearanceSchema, { name: "Asha", phone: "9876543210", jobType: "redevelopment", jobSize: "40 flats", when: "month", area: "Dadar" });
+    expect(full.success && full.data).toMatchObject({ jobType: "redevelopment", jobSize: "40 flats", when: "month" });
+    const oddWhen = validate(propertyClearanceSchema, { name: "Asha", phone: "9876543210", jobType: "flat", when: "yesterday", area: "Dadar" });
+    expect(oddWhen.success && oddWhen.data.when).toBeUndefined();
   });
 });
 

@@ -18,6 +18,7 @@ import { ScopeSection } from "./ScopeSection";
 import { SettlementSection } from "./SettlementSection";
 import { GoodToKnow } from "./GoodToKnow";
 import { RelatedGuides } from "./RelatedGuides";
+import { CommitteeCallout } from "./CommitteeCallout";
 
 /**
  * Full service page. Used by /services/[slug] and, with local overrides, by
@@ -81,7 +82,10 @@ export function ServiceDetail({
           groups={service.scope}
         />
       )}
-      {!city && service.group === "dismantling" && <SettlementSection />}
+      {!city && service.committee && (
+        <CommitteeCallout {...service.committee} jobType={service.formDefaults?.jobType} topic={context.toLowerCase()} />
+      )}
+      {!city && service.group === "dismantling" && !service.hideSettlement && <SettlementSection />}
       <ProcessSection steps={service.steps} title={`How ${service.name.toLowerCase()} works`} tone="light" />
       {!city && <GoodToKnow prepare={service.prepare} excluded={service.excluded} />}
       <EnquirySection form={service.form} context={context} defaults={service.formDefaults} />
