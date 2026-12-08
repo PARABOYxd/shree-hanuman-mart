@@ -1,7 +1,6 @@
 import { expect, test } from "@playwright/test";
 import { services } from "../../src/data/services";
 import { materials } from "../../src/data/materials";
-import { mumbaiCoreTopics } from "../../src/data/areas/mumbai-core-topics";
 
 const WA = "https://wa.me/919821816308";
 
@@ -54,16 +53,33 @@ test("all material pages load", async ({ request }) => {
   }
 });
 
-test("all area × service pages load and are linked from their area page", async ({ request, page }) => {
-  for (const t of mumbaiCoreTopics) {
-    const res = await request.get(`/service-areas/mumbai/${t.localitySlug}/${t.topicSlug}`);
-    expect(res.status(), `${t.localitySlug}/${t.topicSlug}`).toBe(200);
+test("retired area × service and scrap-buyers pages 301 to the right page", async ({ request }) => {
+  const cases: [string, string][] = [
+    ["/service-areas/mumbai/dadar/cardboard-scrap", "/service-areas/mumbai/dadar"],
+    ["/service-areas/mumbai/mahim/shop-clearance", "/service-areas/mumbai/mahim"],
+    ["/scrap-buyers/mumbai/paper-scrap", "/materials/paper-scrap"],
+    ["/scrap-buyers/mumbai/office-furniture", "/materials/office-furniture"],
+    ["/scrap-buyers/mumbai", "/service-areas/mumbai"],
+    ["/scrap-buyers", "/service-areas/mumbai"],
+    ["/service-areas/mumbai/khar/demolition-scrap", "/service-areas/mumbai/khar"],
+    ["/service-areas/mumbai/copper-scrap", "/materials/copper-scrap"],
+  ];
+  for (const [from, to] of cases) {
+    const res = await request.get(from, { maxRedirects: 0 });
+    expect(res.status(), from).toBe(308);
+    expect(res.headers()["location"], from).toBe(to);
+    expect((await request.get(to)).status(), to).toBe(200);
   }
-  await page.goto("/service-areas/mumbai/dadar");
-  await page.getByRole("link", { name: "Shop clearance in Dadar" }).first().click();
-  await expect(page).toHaveURL(/\/service-areas\/mumbai\/dadar\/shop-clearance$/);
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Shop clearance in Dadar");
-  await expect(page.locator("#quote form")).toBeVisible();
+});
+
+test("sitemap lists no retired URLs and kept pages still load directly", async ({ request }) => {
+  const xml = await (await request.get("/sitemap.xml")).text();
+  expect(xml).not.toContain("/scrap-buyers");
+  expect(xml).not.toMatch(/\/service-areas\/[^/<]+\/[^/<]+\/[^/<]+<\/loc>/);
+  for (const path of ["/service-areas/mumbai/mahim", "/service-areas/mumbai/godown-clearance"]) {
+    const res = await request.get(path, { maxRedirects: 0 });
+    expect(res.status(), path).toBe(200);
+  }
 });
 
 test("WhatsApp CTAs open the configured number", async ({ page }) => {
@@ -77,7 +93,7 @@ test("WhatsApp CTAs open the configured number", async ({ page }) => {
 });
 
 test("invalid routes return 404", async ({ page }) => {
-  for (const path of ["/does-not-exist", "/services/not-a-service", "/materials/gold", "/service-areas/pune", "/service-areas/mumbai/andheri", "/service-areas/mumbai/dadar/gold-scrap", "/service-areas/mumbai/worli/shop-clearance", "/scrap-buyers/mumbai/gold-scrap"]) {
+  for (const path of ["/does-not-exist", "/services/not-a-service", "/materials/gold", "/service-areas/pune", "/service-areas/mumbai/andheri"]) {
     const res = await page.goto(path);
     expect(res?.status(), path).toBe(404);
   }
@@ -101,13 +117,10 @@ test("Mumbai and its localities are published and linked", async ({ page }) => {
   await expect(page.getByRole("link", { name: "Scrap buyers in Khar" })).toBeVisible();
 });
 
-test("Mumbai service and material pages are published", async ({ request }) => {
-  for (const path of ["/service-areas/mumbai/office-scrap-clearance", "/service-areas/mumbai/andheri-east", "/scrap-buyers/mumbai", "/scrap-buyers/mumbai/paper-scrap"]) {
+test("Mumbai service pages are published", async ({ request }) => {
+  for (const path of ["/service-areas/mumbai/office-scrap-clearance", "/service-areas/mumbai/godown-clearance", "/service-areas/mumbai/andheri-east"]) {
     expect((await request.get(path)).status(), path).toBe(200);
   }
-  const res = await request.get("/service-areas/mumbai/copper-scrap", { maxRedirects: 0 });
-  expect(res.status()).toBe(308);
-  expect(res.headers()["location"]).toBe("/scrap-buyers/mumbai/copper-scrap");
 });
 
 test("Hindi and Marathi pages are served with the right language and hreflang", async ({ page }) => {

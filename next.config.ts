@@ -41,6 +41,36 @@ const securityHeaders = [
   { key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains; preload" },
 ];
 
+/**
+ * Area × service/material pages (batch 1, built 2026-12-01), removed on 2026-12-08:
+ * zero impressions in Search Console. Each 301s to its area page.
+ */
+const retiredAreaTopics: Record<string, string[]> = {
+  "lower-parel": ["office-scrap-clearance", "computer-laptop-scrap", "ac-appliance-scrap", "office-furniture", "cardboard-scrap"],
+  "prabhadevi": ["property-clearance", "ac-appliance-scrap", "paper-scrap", "office-scrap-clearance", "wooden-furniture"],
+  "dadar": ["shop-clearance", "cardboard-scrap", "home-scrap-pickup", "society-scrap-drive", "wooden-furniture"],
+  "matunga": ["paper-scrap", "home-scrap-pickup", "property-clearance", "society-scrap-drive", "old-utensils"],
+  "mahim": ["iron-scrap", "copper-scrap", "old-machinery", "plastic-scrap", "shop-clearance"],
+  "bandra": ["office-scrap-clearance", "property-clearance", "ac-appliance-scrap", "shop-clearance", "wooden-furniture"],
+  "khar": ["demolition-scrap", "property-clearance", "aluminium-scrap", "home-scrap-pickup", "shop-clearance"],
+};
+
+/** Materials that used to have /service-areas/{city}/{material} and /scrap-buyers/{city}/{material} pages. */
+const retiredCityMaterials = [
+  "copper-scrap",
+  "iron-scrap",
+  "paper-scrap",
+  "office-furniture",
+  "steel-scrap",
+  "brass-scrap",
+  "aluminium-scrap",
+  "stainless-steel-scrap",
+  "cardboard-scrap",
+  "plastic-scrap",
+  "cable-wire-scrap",
+  "ac-appliance-scrap",
+];
+
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   experimental: {
@@ -72,6 +102,25 @@ const nextConfig: NextConfig = {
       { source: "/home", destination: "/", permanent: true },
       { source: "/contact-us", destination: "/contact", permanent: true },
       { source: "/materials-we-buy", destination: "/materials", permanent: true },
+      // Dec 2026: thin duplicate pages removed after Search Console showed zero impressions.
+      ...Object.entries(retiredAreaTopics).map(([area, topics]) => ({
+        source: `/service-areas/mumbai/${area}/:topic(${topics.join("|")})`,
+        destination: `/service-areas/mumbai/${area}`,
+        permanent: true,
+      })),
+      {
+        source: `/scrap-buyers/mumbai/:material(${retiredCityMaterials.join("|")})`,
+        destination: "/materials/:material",
+        permanent: true,
+      },
+      { source: "/scrap-buyers/mumbai", destination: "/service-areas/mumbai", permanent: true },
+      { source: "/scrap-buyers", destination: "/service-areas/mumbai", permanent: true },
+      // These used to 308 to /scrap-buyers/mumbai/{material}; send them straight to the material page.
+      {
+        source: `/service-areas/mumbai/:material(${retiredCityMaterials.join("|")})`,
+        destination: "/materials/:material",
+        permanent: true,
+      },
     ];
   },
 };
