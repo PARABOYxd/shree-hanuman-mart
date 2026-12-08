@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import { images } from "@/data/images";
 import { buildMetadata } from "@/lib/seo/metadata";
 import { servicesByGroup } from "@/lib/catalog";
@@ -33,8 +35,9 @@ export default function ServicesPage() {
     {
       id: "dismantling",
       heading: "Dismantling",
-      body: "For interiors that have to be taken apart, not just emptied: hotels, offices, flats and bungalows. Our own labour opens up the fittings and removes everything; we do not do civil work.",
+      body: "For interiors that have to be taken apart, not just emptied: hotels, offices, flats, bungalows and old windows. Our own labour opens up the fittings and removes everything; we do not do civil work.",
       items: servicesByGroup("dismantling"),
+      hub: { href: "/dismantling", label: "How dismantling works and how it is settled" },
     },
   ];
   return (
@@ -54,6 +57,11 @@ export default function ServicesPage() {
                 {g.heading}
               </h2>
               <p className="mt-4 text-lg leading-relaxed text-muted">{g.body}</p>
+              {"hub" in g && g.hub && (
+                <Link href={g.hub.href} className="mt-4 inline-flex items-center gap-1.5 font-semibold text-accent-strong hover:underline">
+                  {g.hub.label} <ArrowRight className="size-4" aria-hidden="true" />
+                </Link>
+              )}
             </div>
             <ul className="border-b border-rule">
               {g.items.map((s) => (

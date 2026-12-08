@@ -8,6 +8,9 @@ import { getPublishedMaterials, getPublishedServices } from "@/lib/catalog";
 import { getCity, getPublishedCities, getPublishedLocalities } from "@/lib/pseo";
 import { siteConfig } from "@/config/site";
 
+/** The owner-confirmed minimum load outside the core area is the one allowed amount. */
+const minLoad = `loads worth ${siteConfig.minLoadOutsideCore} or more`;
+
 const words = (s: string) => s.trim().split(/\s+/).length;
 
 describe("AI crawler access", () => {
@@ -39,7 +42,7 @@ describe("llms.txt", () => {
   });
 
   it("never states prices", () => {
-    expect(txt).not.toMatch(/₹|\bRs\.?\s?\d|per kg/i);
+    expect(txt.replaceAll(minLoad, "")).not.toMatch(/₹|\bRs\.?\s?\d|per kg/i);
   });
 });
 
@@ -73,7 +76,7 @@ describe("answer-first copy", () => {
     const qs = homepageFaqs.map((f) => f.question);
     expect(qs).toContain("What is the scrap rate today in Mumbai?");
     expect(qs).toContain("Can I sell scrap online in Mumbai?");
-    for (const f of generalFaqs.flatMap((g) => g.items)) expect(f.answer).not.toMatch(/₹|\bRs\.?\s?\d|per kg/i);
+    for (const f of generalFaqs.flatMap((g) => g.items)) expect(f.answer.replaceAll(minLoad, "")).not.toMatch(/₹|\bRs\.?\s?\d|per kg/i);
   });
 });
 

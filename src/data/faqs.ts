@@ -18,7 +18,7 @@ export const generalFaqs: { group: string; items: Faq[] }[] = [
       {
         question: "Is there a minimum quantity?",
         answer:
-          "We focus on bulk lots and clearances. If you are unsure whether your quantity is enough, send the details — we will tell you honestly.",
+          "In our core area, Lower Parel to Khar Road around our Mahim shop, we pick up smaller lots too. Further away, across the rest of Mumbai, Thane, Navi Mumbai and Bhiwandi, we collect loads worth ₹5,000 or more, because below that the vehicle and labour cost more than the scrap is worth. Not sure what your lot is worth? Send photos and we will tell you honestly.",
       },
       {
         question: "Do I need to sort the scrap before selling?",

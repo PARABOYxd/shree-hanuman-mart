@@ -36,6 +36,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     entry("/", 1),
     entry("/bulk-scrap", 0.9),
     entry("/property-clearance", 0.9),
+    entry("/dismantling", 0.9),
     entry("/services", 0.8),
     entry("/materials", 0.8),
     entry("/about", 0.5),

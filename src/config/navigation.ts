@@ -27,7 +27,10 @@ export function servicesMenu(): { heading: string; links: NavLink[] }[] {
     },
     {
       heading: "Dismantling",
-      links: servicesByGroup("dismantling").map((s) => ({ label: s.name, href: `/services/${s.slug}` })),
+      links: [
+        ...servicesByGroup("dismantling").map((s) => ({ label: s.name, href: `/services/${s.slug}` })),
+        { label: "All dismantling services", href: "/dismantling" },
+      ],
     },
   ];
 }

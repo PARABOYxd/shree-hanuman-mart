@@ -194,3 +194,30 @@ test("security headers are sent", async ({ request }) => {
   expect(h["x-content-type-options"]).toBe("nosniff");
   expect(h["x-powered-by"]).toBeUndefined();
 });
+
+test("dismantling hub lists every dismantling service and the settlement options", async ({ page }) => {
+  const res = await page.goto("/dismantling");
+  expect(res?.status()).toBe(200);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Dismantling services in Mumbai");
+  for (const s of services.filter((x) => x.published && x.group === "dismantling")) {
+    await expect(page.locator(`main a[href="/services/${s.slug}"]`).first()).toBeVisible();
+  }
+  await expect(page.getByRole("heading", { name: "Three ways to settle the job" })).toBeVisible();
+  await expect(page.locator("#quote form")).toBeVisible();
+});
+
+test("a dismantling service page shows scope, settlement and what we do not do", async ({ page }) => {
+  await page.goto("/services/old-window-removal");
+  await expect(page.getByRole("heading", { name: "What we take apart and remove" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Aluminium windows" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Three ways to settle the job" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "What we do not do" })).toBeVisible();
+  await expect(page.getByLabel("At a glance")).toContainText("Used windows for sale");
+});
+
+test("pages outside the core area state the minimum load; core pages do not", async ({ request }) => {
+  const far = await (await request.get("/service-areas/mumbai/borivali")).text();
+  expect(far).toContain("outside our core area");
+  const core = await (await request.get("/service-areas/mumbai/mahim")).text();
+  expect(core).not.toContain("outside our core area");
+});

@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { Check } from "lucide-react";
 import type { ImageRef } from "@/types/catalog";
 import type { Crumb } from "@/lib/seo/schema";
 import { Container } from "@/components/shared/Container";
@@ -16,6 +17,7 @@ export function PageHero({
   quoteLabel = "Get a quotation",
   topic,
   showCtas = true,
+  highlights,
 }: {
   title: string;
   intro: string[] | string;
@@ -26,6 +28,8 @@ export function PageHero({
   /** Prefilled WhatsApp topic. */
   topic?: string;
   showCtas?: boolean;
+  /** Short facts shown as chips under the intro. */
+  highlights?: string[];
 }) {
   const paragraphs = Array.isArray(intro) ? intro : [intro];
   return (
@@ -39,6 +43,19 @@ export function PageHero({
               <p key={p.slice(0, 40)}>{p}</p>
             ))}
           </div>
+          {highlights?.length ? (
+            <ul className="mt-6 flex flex-wrap gap-2" aria-label="At a glance">
+              {highlights.map((h) => (
+                <li
+                  key={h}
+                  className="inline-flex items-center gap-1.5 rounded-full border border-accent/30 bg-paper px-3.5 py-1.5 text-sm font-semibold text-forest"
+                >
+                  <Check className="size-3.5 text-accent" aria-hidden="true" />
+                  {h}
+                </li>
+              ))}
+            </ul>
+          ) : null}
           {showCtas && (
             <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
               <ButtonLink href={quoteHref} variant="primary" size="lg" placement="page-hero">

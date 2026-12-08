@@ -25,6 +25,7 @@ describe("catalogue integrity", () => {
         "office-dismantling",
         "home-dismantling",
         "villa-bungalow-dismantling",
+        "old-window-removal",
         "old-machinery-buying",
         "construction-scrap-clearance",
         "commercial-scrap-collection",
@@ -66,7 +67,8 @@ describe("catalogue integrity", () => {
   });
 
   it("never publishes prices or rupee amounts", () => {
-    const text = JSON.stringify([services, materials, posts]);
+    // The owner-confirmed minimum load outside the core area is the one allowed amount.
+    const text = JSON.stringify([services, materials, posts]).replaceAll(`loads worth ${siteConfig.minLoadOutsideCore} or more`, "");
     expect(text).not.toMatch(/₹|\bRs\.?\s?\d|\bINR\b|per kg/i);
   });
 
@@ -93,5 +95,16 @@ describe("catalogue integrity", () => {
     const ewaste = getMaterial("e-waste");
     expect(ewaste?.regulatoryNote).toMatch(/E-Waste \(Management\) Rules, 2022/);
     expect(ewaste?.regulatoryNote).not.toMatch(/authori[sz]ed|registered with/i);
+  });
+
+  it("gives every dismantling service the full page sections", () => {
+    for (const s of services.filter((x) => x.published && x.group === "dismantling")) {
+      expect(s.scope?.length, s.slug).toBeGreaterThanOrEqual(4);
+      expect(s.prepare?.length, s.slug).toBeGreaterThanOrEqual(3);
+      expect(s.excluded?.length, s.slug).toBeGreaterThanOrEqual(2);
+      expect(s.highlights?.length, s.slug).toBeLessThanOrEqual(3);
+      // Owner rule: no civil work is promised anywhere.
+      expect(s.excluded!.join(" ").toLowerCase(), s.slug).toMatch(/civil|demolition/);
+    }
   });
 });

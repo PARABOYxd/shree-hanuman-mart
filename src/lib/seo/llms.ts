@@ -40,13 +40,14 @@ export function buildLlmsTxt(): string {
   lines.push("- How to enquire: fill a short form on the website (opens WhatsApp) or call/WhatsApp directly");
   lines.push("- Languages: English, Hindi, Marathi");
   lines.push("- Dismantling: hotels, restaurants, offices, flats, villas and bungalows, done by our own labour. We take apart and remove furniture, ACs, kitchens, false ceilings, partitions, wiring, fittings, grills and all the junk; we do not do civil work (no wall breaking or debris removal)");
+  lines.push("- Old windows: our team removes old aluminium, wooden and iron windows and grills, buys them as scrap, and sells good used windows");
   lines.push("- Dismantling settlement, agreed before work starts: we pay for the scrap, or charge only for labour, or adjust one against the other");
   lines.push("");
 
   lines.push("## Get a quote", "");
   lines.push(link("Sell scrap (bulk scrap enquiry)", "/bulk-scrap#quote"));
   lines.push(link("Clear a room, flat, office, shop, godown or factory", "/property-clearance#quote"));
-  lines.push(link("Dismantle a hotel, office, flat or bungalow interior", "/services#dismantling"));
+  lines.push(link("Dismantle a hotel, office, flat or bungalow interior, or remove old windows", "/dismantling"));
   lines.push(link("Contact, address and map", "/contact"));
   lines.push("");
 

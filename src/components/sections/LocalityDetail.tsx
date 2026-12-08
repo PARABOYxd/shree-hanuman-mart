@@ -91,6 +91,12 @@ export function LocalityDetail({ city, locality }: { city: City; locality: Local
             <p className="mt-6 text-sm text-muted">
               Nearby but not listed? Send your PIN code and we will confirm.
             </p>
+            {!locality.featured && (
+              <p className="mt-2 text-sm text-muted">
+                {locality.name} is outside our core area (Lower Parel to Khar Road), so we collect loads worth{" "}
+                {siteConfig.minLoadOutsideCore} or more here.
+              </p>
+            )}
           </div>
         </Container>
       </section>

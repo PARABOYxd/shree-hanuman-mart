@@ -70,6 +70,8 @@ export type SiteConfig = {
    * asks visitors to share their PIN code instead of listing areas.
    */
   coverageSummary: string | null;
+  /** Minimum load for pickups outside the core area (owner-confirmed). */
+  minLoadOutsideCore: string;
   compliance: {
     /**
      * Registration/authorisation under the E-Waste (Management) Rules, 2022,
@@ -156,7 +158,8 @@ export const siteConfig: SiteConfig = {
     "Pickup date fixed with you when you book — usually within a day or two",
   ],
   coverageSummary:
-    "We collect across Mumbai — South Mumbai, the Western, Central and Harbour line suburbs — and in Thane, Navi Mumbai and Bhiwandi, with Lower Parel to Khar Road as our core area. Somewhere else nearby? Send your PIN code and we will confirm.",
+    "We collect across Mumbai — South Mumbai, the Western, Central and Harbour line suburbs — and in Thane, Navi Mumbai and Bhiwandi, with Lower Parel to Khar Road as our core area. Outside the core area we collect loads worth ₹5,000 or more. Somewhere else nearby? Send your PIN code and we will confirm.",
+  minLoadOutsideCore: "₹5,000",
   compliance: {
     eWasteRegistration: null, // TODO(owner): e-waste registration details, only if held.
   },

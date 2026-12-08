@@ -36,6 +36,14 @@ export type Service = {
   faqs: Faq[];
   relatedServices: string[];
   relatedMaterials: string[];
+  /** Up to three short facts shown as chips in the hero (e.g. "Own labour"). */
+  highlights?: string[];
+  /** "What we remove, area by area": one card per part of the property. */
+  scope?: { area: string; items: string[] }[];
+  /** What the client should arrange before the team arrives. */
+  prepare?: string[];
+  /** What the job does not include, stated plainly. */
+  excluded?: string[];
   form: FormKind;
   /** Pre-selected option in the enquiry form. */
   formDefaults?: {
