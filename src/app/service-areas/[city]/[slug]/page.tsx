@@ -1,14 +1,12 @@
 import type { Metadata } from "next";
-import { notFound, permanentRedirect } from "next/navigation";
+import { notFound } from "next/navigation";
 import { getService } from "@/lib/catalog";
 import { buildMetadata } from "@/lib/seo/metadata";
 import {
   getCity,
   getLocality,
-  getLocationMaterial,
   getLocationService,
   getPublishedLocalities,
-  getPublishedLocationMaterials,
   getPublishedLocationServices,
   pseoPaths,
 } from "@/lib/pseo";
@@ -20,7 +18,7 @@ import { LocalityDetail } from "@/components/sections/LocalityDetail";
  * the locality publishing gate):
  *   /service-areas/{city}/{locality}  neighbourhood page, e.g. /service-areas/mumbai/bandra
  *   /service-areas/{city}/{service}   verified city × service page
- *   /service-areas/{city}/{material}  308 → canonical /scrap-buyers/{city}/{material}
+ * Old /service-areas/{city}/{material} URLs 301 to /materials/{material} (next.config.ts).
  */
 export const dynamicParams = false;
 
@@ -28,7 +26,6 @@ export function generateStaticParams() {
   return [
     ...getPublishedLocalities().map((e) => ({ city: e.citySlug, slug: e.slug })),
     ...getPublishedLocationServices().map((e) => ({ city: e.citySlug, slug: e.serviceSlug })),
-    ...getPublishedLocationMaterials().map((e) => ({ city: e.citySlug, slug: e.materialSlug })),
   ];
 }
 
@@ -60,8 +57,6 @@ export default async function CityAreaOrServicePage({ params }: PageProps<"/serv
 
   const locality = getLocality(citySlug, slug);
   if (locality) return <LocalityDetail city={city} locality={locality} />;
-
-  if (getLocationMaterial(citySlug, slug)) permanentRedirect(pseoPaths.cityMaterial(citySlug, slug));
 
   const entry = getLocationService(citySlug, slug);
   const service = getService(slug);

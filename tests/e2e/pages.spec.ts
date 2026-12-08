@@ -1,7 +1,6 @@
 import { expect, test } from "@playwright/test";
 import { services } from "../../src/data/services";
 import { materials } from "../../src/data/materials";
-import { mumbaiCoreTopics } from "../../src/data/areas/mumbai-core-topics";
 
 const WA = "https://wa.me/919821816308";
 
@@ -19,7 +18,7 @@ test("homepage shows the dated rates strip and three service cards", async ({ pa
   await expect(strip.getByRole("heading")).toContainText("Scrap rates today");
   await expect(strip.getByRole("link", { name: "All rates" })).toHaveAttribute("href", "/scrap-rates");
   const cards = page.locator("section[aria-labelledby='services-title'] h3");
-  await expect(cards).toHaveText(["Scrap buying", "Clearance", "Dismantling"]);
+  await expect(cards).toHaveText(["Clearance", "Dismantling & window removal", "Bulk scrap buying"]);
 });
 
 test("navigation works", async ({ page, isMobile }) => {
@@ -54,16 +53,33 @@ test("all material pages load", async ({ request }) => {
   }
 });
 
-test("all area × service pages load and are linked from their area page", async ({ request, page }) => {
-  for (const t of mumbaiCoreTopics) {
-    const res = await request.get(`/service-areas/mumbai/${t.localitySlug}/${t.topicSlug}`);
-    expect(res.status(), `${t.localitySlug}/${t.topicSlug}`).toBe(200);
+test("retired area × service and scrap-buyers pages 301 to the right page", async ({ request }) => {
+  const cases: [string, string][] = [
+    ["/service-areas/mumbai/dadar/cardboard-scrap", "/service-areas/mumbai/dadar"],
+    ["/service-areas/mumbai/mahim/shop-clearance", "/service-areas/mumbai/mahim"],
+    ["/scrap-buyers/mumbai/paper-scrap", "/materials/paper-scrap"],
+    ["/scrap-buyers/mumbai/office-furniture", "/materials/office-furniture"],
+    ["/scrap-buyers/mumbai", "/service-areas/mumbai"],
+    ["/scrap-buyers", "/service-areas/mumbai"],
+    ["/service-areas/mumbai/khar/demolition-scrap", "/service-areas/mumbai/khar"],
+    ["/service-areas/mumbai/copper-scrap", "/materials/copper-scrap"],
+  ];
+  for (const [from, to] of cases) {
+    const res = await request.get(from, { maxRedirects: 0 });
+    expect(res.status(), from).toBe(308);
+    expect(res.headers()["location"], from).toBe(to);
+    expect((await request.get(to)).status(), to).toBe(200);
   }
-  await page.goto("/service-areas/mumbai/dadar");
-  await page.getByRole("link", { name: "Shop clearance in Dadar" }).first().click();
-  await expect(page).toHaveURL(/\/service-areas\/mumbai\/dadar\/shop-clearance$/);
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Shop clearance in Dadar");
-  await expect(page.locator("#quote form")).toBeVisible();
+});
+
+test("sitemap lists no retired URLs and kept pages still load directly", async ({ request }) => {
+  const xml = await (await request.get("/sitemap.xml")).text();
+  expect(xml).not.toContain("/scrap-buyers");
+  expect(xml).not.toMatch(/\/service-areas\/[^/<]+\/[^/<]+\/[^/<]+<\/loc>/);
+  for (const path of ["/service-areas/mumbai/mahim", "/service-areas/mumbai/godown-clearance"]) {
+    const res = await request.get(path, { maxRedirects: 0 });
+    expect(res.status(), path).toBe(200);
+  }
 });
 
 test("WhatsApp CTAs open the configured number", async ({ page }) => {
@@ -77,7 +93,7 @@ test("WhatsApp CTAs open the configured number", async ({ page }) => {
 });
 
 test("invalid routes return 404", async ({ page }) => {
-  for (const path of ["/does-not-exist", "/services/not-a-service", "/materials/gold", "/service-areas/pune", "/service-areas/mumbai/andheri", "/service-areas/mumbai/dadar/gold-scrap", "/service-areas/mumbai/worli/shop-clearance", "/scrap-buyers/mumbai/gold-scrap"]) {
+  for (const path of ["/does-not-exist", "/services/not-a-service", "/materials/gold", "/service-areas/pune", "/service-areas/mumbai/andheri"]) {
     const res = await page.goto(path);
     expect(res?.status(), path).toBe(404);
   }
@@ -101,13 +117,10 @@ test("Mumbai and its localities are published and linked", async ({ page }) => {
   await expect(page.getByRole("link", { name: "Scrap buyers in Khar" })).toBeVisible();
 });
 
-test("Mumbai service and material pages are published", async ({ request }) => {
-  for (const path of ["/service-areas/mumbai/office-scrap-clearance", "/service-areas/mumbai/andheri-east", "/scrap-buyers/mumbai", "/scrap-buyers/mumbai/paper-scrap"]) {
+test("Mumbai service pages are published", async ({ request }) => {
+  for (const path of ["/service-areas/mumbai/office-scrap-clearance", "/service-areas/mumbai/godown-clearance", "/service-areas/mumbai/andheri-east"]) {
     expect((await request.get(path)).status(), path).toBe(200);
   }
-  const res = await request.get("/service-areas/mumbai/copper-scrap", { maxRedirects: 0 });
-  expect(res.status()).toBe(308);
-  expect(res.headers()["location"]).toBe("/scrap-buyers/mumbai/copper-scrap");
 });
 
 test("Hindi and Marathi pages are served with the right language and hreflang", async ({ page }) => {
@@ -216,12 +229,33 @@ test("dismantling hub lists every dismantling service and the settlement options
 });
 
 test("a dismantling service page shows scope, settlement and what we do not do", async ({ page }) => {
-  await page.goto("/services/old-window-removal");
+  await page.goto("/services/office-dismantling");
   await expect(page.getByRole("heading", { name: "What we take apart and remove" })).toBeVisible();
-  await expect(page.getByRole("heading", { name: "Aluminium windows" })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Three ways to settle the job" })).toBeVisible();
   await expect(page.getByRole("heading", { name: "What we do not do" })).toBeVisible();
-  await expect(page.getByLabel("At a glance")).toContainText("Used windows for sale");
+});
+
+test("the window removal page states only the owner's answers", async ({ page }) => {
+  await page.goto("/services/old-window-removal");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Old window removal and buying in Mumbai");
+  await expect(page.getByRole("heading", { name: "Aluminium sliding windows" })).toBeVisible();
+  await expect(page.getByLabel("At a glance")).toContainText("No minimum, Lower Parel to Khar");
+  await expect(page.locator("main")).toContainText("sold as used windows");
+  await expect(page.locator("main")).toContainText("Outside the core area, we take jobs with loads worth ₹5,000 or more.");
+  await expect(page.locator("main")).not.toContainText("no fixed minimum");
+  await expect(page.locator("main img").first()).not.toHaveAttribute("alt", /wooden/i);
+  // We pay for the metal on window jobs, so the labour-charge settlement block is not shown.
+  await expect(page.getByRole("heading", { name: "Three ways to settle the job" })).toHaveCount(0);
+  await expect(page.locator("main")).not.toContainText(/wooden window|louvre/i);
+  await expect(page.locator("#quote form").getByRole("radio", { name: "Window removal" })).toBeChecked();
+});
+
+test("the redevelopment page speaks to societies and builders", async ({ page }) => {
+  await page.goto("/services/redevelopment-clearance");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Society redevelopment clearance in Mumbai");
+  await expect(page.getByRole("heading", { name: "For society secretaries and builders" })).toBeVisible();
+  await expect(page.locator("main").getByRole("link", { name: /Old Window Removal/ }).first()).toBeVisible();
+  await expect(page.locator('main a[href="/blog/redevelopment-flat-clearance-checklist-mumbai"]').first()).toBeVisible();
 });
 
 test("pages outside the core area state the minimum load; core pages do not", async ({ request }) => {

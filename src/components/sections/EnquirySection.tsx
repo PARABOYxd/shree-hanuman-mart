@@ -1,6 +1,6 @@
 import { siteConfig } from "@/config/site";
 import type { FormKind } from "@/types/catalog";
-import type { BusinessType, PropertyType, ScrapCategory } from "@/schemas/lead.schema";
+import type { BusinessType, JobType, ScrapCategory } from "@/schemas/lead.schema";
 import { Container } from "@/components/shared/Container";
 import { BulkScrapForm } from "@/components/forms/BulkScrapForm";
 import { PropertyClearanceForm } from "@/components/forms/PropertyClearanceForm";
@@ -21,7 +21,7 @@ export function EnquirySection({
   title?: string;
   intro?: string;
   context?: string;
-  defaults?: { businessType?: BusinessType; scrapCategory?: ScrapCategory; propertyType?: PropertyType };
+  defaults?: { businessType?: BusinessType; scrapCategory?: ScrapCategory; jobType?: JobType };
 }) {
   const heading = title ?? (form === "bulk" ? "Request a bulk scrap quotation" : "Request a clearance quotation");
   return (

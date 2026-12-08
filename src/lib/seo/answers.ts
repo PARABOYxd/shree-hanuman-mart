@@ -1,7 +1,6 @@
 import { siteConfig } from "@/config/site";
 import type { Material, Service } from "@/types/catalog";
 import type { City, Locality } from "@/types/location";
-import type { ResolvedTopic } from "@/lib/pseo";
 
 /**
  * Answer-first copy for QuickAnswer blocks. Each answer is self-contained
@@ -73,27 +72,6 @@ export function materialAnswer(material: Material, city?: City) {
       `${siteConfig.name} buys ${material.name.toLowerCase()} in bulk across ${where} — for example ${examples}.`,
       "The rate depends on grade, condition, quantity and the day's market price, so every lot is quoted individually.",
       shopLine(),
-      contactLine(),
-    ]
-      .filter(Boolean)
-      .join(" "),
-  };
-}
-
-/** "Who buys X in Dadar?" / "Who does shop clearance in Dadar?" */
-export function localityTopicAnswer(city: City, l: Locality, topic: ResolvedTopic) {
-  const name = topic.item.name.toLowerCase();
-  const home = siteConfig.address?.streetAddress.toLowerCase().includes(l.name.toLowerCase());
-  const question = topic.kind === "service" ? `Who does ${name} in ${l.name}?` : `Who buys ${name} in ${l.name}?`;
-  const lead =
-    topic.kind === "service"
-      ? `${siteConfig.name} handles ${name} across ${l.name}, ${city.name}: ${lowerFirst(topic.item.summary)}`
-      : `${siteConfig.name} buys ${name} across ${l.name}, ${city.name}: ${lowerFirst(topic.item.summary)}`;
-  return {
-    question,
-    answer: [
-      lead,
-      home ? `Our shop is right here in ${l.name}, on Mogal Lane${siteConfig.foundedYear ? `, since ${siteConfig.foundedYear}` : ""}.` : shopLine(),
       contactLine(),
     ]
       .filter(Boolean)

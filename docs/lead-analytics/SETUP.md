@@ -81,3 +81,13 @@ Instagram bio / WhatsApp status pe link daalo to aise daalo taaki alag dikhe:
 - Clicks mein koi personal data nahi jaata. Lead mein wahi jaata hai jo customer ne form mein likha (wahi WhatsApp pe bhi jaata hai).
 - GA4 aur Clarity sirf cookie "Accept" ke baad chalte hain. Privacy policy page ye sab khud dikha deta hai jab IDs set hon.
 - Sheet kisi se share mat karo; Apps Script URL public nahi karna (koi bhi usme fake row bhej sakta hai — dikhe to delete kar do).
+
+## Update (Dec 2026): Job type, Job size, When
+
+Clearance form ab 3 nayi cheezein bhejta hai: Job type, Job size, When. Ye Leads tab mein **Notes ke baad** (column T, U, V) aati hain, purane columns nahi hilte.
+
+1. Naya `apps-script.gs` poora copy karke Apps Script mein paste karo (purana hata ke).
+2. **`setup`** ek baar Run karo — ye header T/U/V mein daal dega.
+3. **Deploy → Manage deployments → Edit → Version: New version → Deploy.** URL same rahega.
+
+Jab tak ye nahi karte, leads purane jaise hi aate rahenge — bas naye 3 column khaali rahenge.

@@ -233,7 +233,6 @@ export const services: Service[] = [
     relatedServices: ["industrial-scrap-buying", "old-machinery-buying", "warehouse-clearance"],
     relatedMaterials: ["old-machinery", "iron-scrap", "electrical-scrap"],
     form: "property",
-    formDefaults: { propertyType: "factory" },
     published: true,
   },
   {
@@ -290,7 +289,7 @@ export const services: Service[] = [
     relatedServices: ["godown-clearance", "bulk-scrap-buying", "commercial-scrap-collection"],
     relatedMaterials: ["cardboard-scrap", "plastic-scrap", "steel-scrap"],
     form: "property",
-    formDefaults: { propertyType: "godown" },
+    formDefaults: { jobType: "godown" },
     published: true,
   },
   {
@@ -340,7 +339,7 @@ export const services: Service[] = [
     relatedServices: ["warehouse-clearance", "shop-clearance", "property-clearance"],
     relatedMaterials: ["cardboard-scrap", "iron-scrap", "plastic-scrap"],
     form: "property",
-    formDefaults: { propertyType: "godown" },
+    formDefaults: { jobType: "godown" },
     published: true,
   },
   {
@@ -413,7 +412,7 @@ export const services: Service[] = [
       "Mark everything that is moving to the new office",
     ],
     form: "property",
-    formDefaults: { propertyType: "office" },
+    formDefaults: { jobType: "office" },
     published: true,
   },
   {
@@ -463,7 +462,6 @@ export const services: Service[] = [
     relatedServices: ["office-scrap-clearance", "godown-clearance", "property-clearance"],
     relatedMaterials: ["aluminium-scrap", "iron-scrap", "electrical-scrap"],
     form: "property",
-    formDefaults: { propertyType: "shop" },
     published: true,
   },
   {
@@ -513,7 +511,7 @@ export const services: Service[] = [
     relatedServices: ["property-clearance", "godown-clearance", "bulk-scrap-buying"],
     relatedMaterials: ["paper-scrap", "iron-scrap", "e-waste"],
     form: "property",
-    formDefaults: { propertyType: "room" },
+    formDefaults: { jobType: "flat" },
     published: true,
   },
   {
@@ -585,26 +583,28 @@ export const services: Service[] = [
       "Arrange keys and someone to confirm at the start and end",
     ],
     form: "property",
-    formDefaults: { propertyType: "flat" },
+    formDefaults: { jobType: "flat" },
     published: true,
   },
   {
     slug: "redevelopment-clearance",
     name: "Redevelopment Clearance",
     group: "clearance",
-    summary: "Emptying flats, shops and common areas when a building or society goes for redevelopment.",
-    metaTitle: "Building Redevelopment Clearance in Mumbai — Flats and Society",
+    summary: "Clearing a whole building before redevelopment: every flat, the shops and the common areas, windows and grills included.",
+    metaTitle: "Society Redevelopment Clearance in Mumbai — Whole Building",
     metaDescription:
-      "Building going for redevelopment? We clear flats, shops, terraces and society storerooms before handover and buy the scrap. Send photos on WhatsApp for a quotation.",
-    h1: "Clearance before building redevelopment",
+      "Society going for redevelopment? We clear every flat, shop and common area, take out windows and grills, and buy the scrap. Planned around each family's move-out.",
+    h1: "Society redevelopment clearance in Mumbai",
     intro: [
       "When a Mumbai building goes for redevelopment, every family has to move out to a rented or transit flat by a fixed date. Most of what was collected over decades — old cupboards, beds, fridges, coolers, newspapers, utensils, loft cartons — does not fit in the new place, and the building has to be empty before the developer takes possession.",
-      "We clear flats one by one or several on the same day, buy whatever has recyclable value, and take the leftover household material out of the building. The society can also hand over common-area items such as old grills, pump-room fittings, meter-room panels and terrace junk while members are still moving out.",
+      "We clear flats one by one as each family moves out, or several on the same day, buy whatever has recyclable value, and take the leftover household material out of the building. Old aluminium windows and MS grills can be removed across the building, glass included. The society can also hand over common-area items such as old grills, pump-room fittings, meter-room panels and terrace junk while members are still moving out.",
+      "Our own labour does the work, on every floor. We clear what belongs to the members and the society; we do not do civil work or demolition.",
     ],
     image: images.packedRoom,
     audience: [
       "Families moving out of a flat that is going for redevelopment",
-      "Society committees planning the move-out of all members",
+      "Society secretaries and committees planning the move-out of all members",
+      "Builders and developers who need the building handed over empty",
       "Shop owners in the ground floor of a redevelopment building",
       "Landlords whose tenanted flat has to be handed over empty",
     ],
@@ -612,17 +612,28 @@ export const services: Service[] = [
       "Household furniture: steel cupboards, beds, sofas, tables, lofts",
       "Fridges, washing machines, coolers, ACs and geysers",
       "Newspapers, books, cartons and old files",
-      "Iron and aluminium items: grills, gates, sliding windows, water tanks",
+      "Old aluminium sliding windows and MS grills, removed across the building",
+      "Iron and aluminium items: gates, water tanks and other fittings",
       "Kitchen utensils and copper, brass or aluminium vessels",
       "Society common-area scrap: pump and meter-room fittings, terrace scrap",
     ],
     steps: [
-      { title: "Share the move-out date", body: "Tell us the building name, the area and the date by which flats must be empty." },
+      { title: "Share the move-out dates", body: "Tell us the building name, the area, the number of flats and shops, and the date by which the building must be empty." },
       { title: "Photos of each flat", body: "Members can send photos on WhatsApp. For several flats, the society can send one combined list." },
       { title: "Quotation per flat", body: "Each flat gets its own quotation, so every family knows what their material is worth." },
       { title: "Clearance before handover", body: "Flats are cleared on the agreed days, and material is weighed in front of the owner." },
     ],
     faqs: [
+      {
+        question: "Can you clear the whole building, flat by flat?",
+        answer:
+          "Yes. Families rarely move out on the same day, so we clear each flat on its own move-out date, or several together when the society plans it. Shops and common areas can be done in the same job.",
+      },
+      {
+        question: "Do you remove the old windows and grills across the building?",
+        answer:
+          "Yes. We remove old aluminium sliding windows and MS grills on all floors, take the glass away and pay for the metal by weight. See our old window removal page for details.",
+      },
       {
         question: "Do you also take the building's demolition scrap?",
         answer:
@@ -639,10 +650,37 @@ export const services: Service[] = [
           "Steel cupboards, metal beds and appliances have value by weight. Particle-board or broken wooden furniture has little or no scrap value, but it still has to go — mention it when you enquire and we will include it in the quotation.",
       },
     ],
-    relatedServices: ["property-clearance", "society-scrap-drive", "construction-scrap-clearance"],
+    relatedServices: ["old-window-removal", "property-clearance", "society-scrap-drive", "construction-scrap-clearance"],
+    highlights: ["Every flat, shop and common area", "Windows and grills too", "Own labour"],
+    scope: [
+      { area: "Flats", items: ["Furniture, lofts and cupboards", "Fridges, washing machines and ACs", "Raddi, utensils and leftover household items"] },
+      { area: "Shops", items: ["Counters, racks and shelving", "Leftover stock and cartons", "Signboards and fittings"] },
+      { area: "Common areas", items: ["Terrace and staircase junk", "Pump-room and meter-room fittings", "Old society storeroom items"] },
+      { area: "Windows and grills", items: ["Aluminium sliding windows", "MS window and balcony grills", "Glass taken away"] },
+    ],
+    prepare: [
+      "Share the list of flats and shops, with each family's move-out date if known",
+      "Tell us the lift, staircase and gate timings the society allows",
+      "Ask members to set aside what they are taking to the new flat",
+    ],
+    excluded: [
+      "Demolition of the structure",
+      "Breaking walls, floors or tiles",
+      "Debris (malba) removal after civil work",
+    ],
+    committee: {
+      title: "For society secretaries and builders",
+      points: [
+        "Send one combined list for the whole building: flats, shops and common areas.",
+        "We plan the visits around each family's move-out date and the society's lift and gate timings.",
+        "Every flat gets its own quotation, so each member knows what their material is worth.",
+        "Windows and grills across the building can be removed in the same job.",
+      ],
+      ctaLabel: "Request a building visit",
+    },
     relatedMaterials: ["wooden-furniture", "ac-appliance-scrap", "old-utensils"],
     form: "property",
-    formDefaults: { propertyType: "building" },
+    formDefaults: { jobType: "redevelopment" },
     published: true,
   },
   {
@@ -725,7 +763,7 @@ export const services: Service[] = [
       "Fitting a new interior after the strip-out",
     ],
     form: "property",
-    formDefaults: { propertyType: "building" },
+    formDefaults: { jobType: "dismantling" },
     published: true,
   },
   {
@@ -808,7 +846,7 @@ export const services: Service[] = [
       "Painting, repairs or the new fit-out",
     ],
     form: "property",
-    formDefaults: { propertyType: "office" },
+    formDefaults: { jobType: "dismantling" },
     published: true,
   },
   {
@@ -886,7 +924,7 @@ export const services: Service[] = [
       "New carpentry, fitting or painting",
     ],
     form: "property",
-    formDefaults: { propertyType: "flat" },
+    formDefaults: { jobType: "dismantling" },
     published: true,
   },
   {
@@ -964,99 +1002,108 @@ export const services: Service[] = [
       "Debris (malba) removal after civil work",
     ],
     form: "property",
-    formDefaults: { propertyType: "building" },
+    formDefaults: { jobType: "dismantling" },
     published: true,
   },
   {
     slug: "old-window-removal",
     name: "Old Window Removal & Used Windows",
     group: "dismantling",
-    summary: "Taking out old aluminium, wooden and iron windows and grills, buying them as scrap, and selling good used windows.",
-    metaTitle: "Old Window Removal in Mumbai — Used Windows Bought & Sold",
+    summary: "Taking out old aluminium sliding windows and MS grills, buying the metal, and selling good used windows.",
+    metaTitle: "Old Window Removal & Aluminium Window Scrap in Mumbai",
     metaDescription:
-      "Replacing old windows in Mumbai? Our team removes aluminium, wooden and iron windows and grills, pays for the scrap, and sells good used windows. Photos on WhatsApp.",
-    h1: "Old window removal and used windows",
+      "Old aluminium sliding windows and MS grills removed on any floor in Mumbai. We take the glass too and pay for the metal, weighed in front of you. Photos on WhatsApp.",
+    h1: "Old window removal and buying in Mumbai",
+    // Facts on this page come from the owner's answers of 8 Dec 2026.
     intro: [
-      "When a flat, office or building gets new windows, the old ones still have to come out: aluminium sliding frames, wooden shutters, iron windows and the grills fixed outside them. Most fabricators only fit the new ones and leave the old frames, glass and grills lying on the floor or in the society compound.",
-      "Our own labour removes them, carries everything down and buys the metal by weight: aluminium sections, iron grills and MS frames, plus the wooden frames and glass. Windows that come out in good condition are kept aside and sold as used windows. Ask on WhatsApp what is available, with the size you need.",
+      "When a flat, office or whole building gets new windows, the old ones have to come out first: aluminium sliding windows and the MS grills fixed around them. This often happens during renovation, or across a building before redevelopment.",
+      "Our team removes them on any floor, including high floors, and takes everything away, glass included. Where the opening has to be ready for a new window, we take out the full frame, the way window-replacement teams do. We pay you for the metal, weighed in front of you and paid on the spot. Windows that come out in good condition are kept aside and sold as used windows.",
     ],
-    image: images.oldWoodenWindows,
+    // Placeholder until the owner's own window-removal photos arrive (public/images/real/).
+    image: images.metalParts,
     audience: [
-      "Flat owners replacing old windows with new aluminium or UPVC ones",
-      "Housing societies changing windows or grills across a building",
+      "Flat owners replacing old windows during renovation",
+      "Housing societies changing windows or grills across a building, or clearing before redevelopment",
+      "Builders and contractors who need old windows and grills taken out",
       "Offices and shops being renovated or handed back",
-      "Window fabricators who need the old frames removed and taken away",
-      "Anyone looking for used aluminium, wooden or iron windows at a lower cost",
+      "Anyone looking for used aluminium windows at a lower cost",
     ],
     accepts: [
-      "Aluminium sliding windows, frames and tracks",
-      "Wooden windows, louvred shutters and frames",
-      "Iron and MS windows, window grills and safety grills",
-      "Old window glass, removed along with the frames",
-      "Box grills, balcony grills and collapsible gates",
-      "Old doors and door frames from the same job",
+      "Aluminium sliding windows: shutters, frames and tracks",
+      "MS grills: window grills, box grills and safety grills",
+      "Balcony grills",
+      "The window glass, taken away with the frames",
     ],
     steps: [
-      { title: "Send photos", body: "Photos of the windows and grills, the number of windows, the floor and whether there is a lift." },
-      { title: "Get a price", body: "We tell you what we pay for the metal and wood, or what the removal costs, on the same chat." },
-      { title: "Removal", body: "Our team takes out the windows and grills, keeps the good ones intact and carries everything down." },
-      { title: "Weighed and settled", body: "The scrap is weighed in front of you and settled as agreed before the work started." },
+      { title: "Send photos", body: "Photos of the windows and grills, how many there are, the floor and whether there is a lift." },
+      { title: "Get a price", body: "We tell you what we pay for the metal. The amount depends on the material and the quantity." },
+      { title: "Removal", body: "Our team takes out the windows and grills, with the full frame where the opening must be ready for a new window, and carries everything down." },
+      { title: "Weighed and paid", body: "The metal is weighed in front of you and paid on the spot." },
     ],
     faqs: [
       {
-        question: "Do you buy old aluminium windows?",
+        question: "Which windows do you remove?",
         answer:
-          "Yes. Old aluminium windows are bought by weight once the glass and rubber are separated, and aluminium has good scrap value. Iron grills and MS window frames are bought too. Send photos and the number of windows for a price.",
+          "Aluminium sliding windows and MS grills: window grills, box grills, safety grills and balcony grills. Send photos and the number of windows on WhatsApp.",
+      },
+      {
+        question: "Do you pay for old aluminium windows and grills?",
+        answer:
+          "Yes. We pay you for the metal. The amount depends on the material and the quantity. Everything is weighed in front of you and paid on the spot.",
+      },
+      {
+        question: "Do you take out the full frame?",
+        answer:
+          "Yes, when you need it. If the opening has to be ready for a new window, we remove the full frame, the way window-replacement teams do. Tell us what you need when you send photos.",
+      },
+      {
+        question: "Do you do plaster or patch work after removal?",
+        answer:
+          "No. We remove the windows and grills and take them away. Any plaster or patch work after that needs a mason. We do not do civil work.",
+      },
+      {
+        question: "What happens to the glass?",
+        answer: "We take the glass away too, along with the frames. You do not have to dispose of it.",
+      },
+      {
+        question: "Do you work on high floors?",
+        answer: "Yes. We work on all floors, including high floors. Tell us the floor and whether there is a lift.",
+      },
+      {
+        question: "Is there a minimum job size?",
+        answer:
+          "Inside our core area, Lower Parel to Khar Road, there is no minimum. Outside the core area, we take jobs with loads worth ₹5,000 or more. We usually remove everything in one visit, and one team usually finishes a full flat's windows in a day.",
       },
       {
         question: "Do you sell used windows?",
         answer:
-          "Yes. Windows that come out of a job in good condition are kept aside and sold as used windows. Stock changes with every job, so send the size and type you need on WhatsApp and we will tell you what is available.",
-      },
-      {
-        question: "Will you fit the new windows or repair the wall?",
-        answer:
-          "No. We remove the old windows and grills and take them away. Fitting new windows is the fabricator's job, and if a frame is cemented into the wall, any patching after it comes out needs a mason. We do not do civil work.",
-      },
-      {
-        question: "Can you remove windows from an upper floor?",
-        answer:
-          "Yes. Tell us the floor, whether there is a lift and if the grills are fixed from outside. For outside grills on upper floors we plan the removal with the right people and equipment before quoting.",
-      },
-      {
-        question: "Can you remove the windows of a whole building?",
-        answer:
-          "Yes. When a society changes windows or grills across the building, send the number of flats and a few photos. We plan the work wing by wing with the society and the fabricator, so no flat is left open for long.",
-      },
-      {
-        question: "Do you take old wooden windows and louvres?",
-        answer:
-          "Yes. Old wooden windows, louvred shutters and frames are taken along with the metal ones. Teak and other solid wood in good condition can be reused, so mention it when you send photos.",
+          "Yes. Windows that come out of a job in good condition are kept aside and sold as used windows. Stock changes with every job, so send the size you need on WhatsApp and we will tell you what is available.",
       },
     ],
-    relatedServices: ["home-dismantling", "redevelopment-clearance", "office-dismantling"],
-    relatedMaterials: ["aluminium-scrap", "iron-scrap", "wooden-furniture"],
-    highlights: ["Own labour", "Scrap bought by weight", "Used windows for sale"],
+    relatedServices: ["redevelopment-clearance", "home-dismantling", "property-clearance"],
+    relatedMaterials: ["aluminium-scrap", "iron-scrap", "steel-scrap"],
+    highlights: ["Any floor, glass taken too", "Metal paid on the spot", "No minimum, Lower Parel to Khar"],
     scope: [
-      { area: "Aluminium windows", items: ["Sliding shutters and tracks", "Frames and mosquito mesh", "Old aluminium sections"] },
-      { area: "Wooden windows", items: ["Shutters and louvres", "Window frames", "Old wooden doors from the same job"] },
-      { area: "Iron windows and grills", items: ["MS windows and frames", "Box grills and flat grills", "Safety grills"] },
-      { area: "Balcony", items: ["Balcony grills", "Sliding balcony doors", "Collapsible gates"] },
-      { area: "Glass", items: ["Removed with the frames", "Packed and taken away safely"] },
+      { area: "Aluminium sliding windows", items: ["Sliding shutters", "Frames and tracks", "Full frame out, when the opening must be ready for a new window"] },
+      { area: "MS grills", items: ["Window grills", "Box grills", "Safety grills"] },
+      { area: "Balcony", items: ["Balcony grills"] },
+      { area: "Glass", items: ["Removed with the frames", "Taken away, nothing left for you to dispose of"] },
     ],
     prepare: [
       "Fix the date with your fabricator, so the openings are not left empty for long",
       "Get the society's permission for work on the outside",
       "Move furniture away from the windows",
-      "Tell us which windows you want taken out intact for reuse",
+      "Tell us which windows you want taken out intact",
     ],
     excluded: [
       "Fitting the new windows",
       "Plaster, patching or painting after removal",
       "Civil work of any kind",
     ],
+    // Owner, 8 Dec 2026: for windows we pay for the metal, so the "labour charge" options do not apply.
+    hideSettlement: true,
     form: "property",
-    formDefaults: { propertyType: "flat" },
+    formDefaults: { jobType: "window-removal" },
     published: true,
   },
   {

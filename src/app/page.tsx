@@ -19,7 +19,7 @@ import { ServiceAreaSection } from "@/components/sections/ServiceAreaSection";
 import { CTASection } from "@/components/sections/CTASection";
 
 export const metadata: Metadata = buildMetadata({
-  title: `Scrap Dealer in Mumbai — Bulk Scrap & Clearance | ${siteConfig.name}`,
+  title: `Bulk Scrap Dealer & Clearance in Mumbai | ${siteConfig.name}`,
   absoluteTitle: true,
   description:
     "Mumbai scrap dealer since 1998, Mahim (W). Sell metal, raddi, plastic and machinery in bulk, or clear offices, shops, godowns and flats. Free pickup on order.",
@@ -74,7 +74,7 @@ export default function HomePage() {
       <FeatureSplit features={clearanceFeatures} title="Clearance services" />
       <ProcessSection tone="light" intro="A straightforward process from first message to collection." />
       <TrustSection />
-      <EnquirySection form="bulk" context="Homepage" />
+      <EnquirySection form="property" context="Homepage" title="Get a quote for your job" />
       <FAQSection faqs={homepageFaqs} intro="Short answers to what most people ask before selling scrap or booking a clearance." />
       <ServiceAreaSection />
       <CTASection />

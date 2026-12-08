@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getMaterial, getService } from "@/lib/catalog";
+import { getPublishedMaterials, getService } from "@/lib/catalog";
 import { buildMetadata } from "@/lib/seo/metadata";
 import { serviceSchema } from "@/lib/seo/schema";
-import { featuredLocalities, getCity, getPublishedCities, localitiesByZone, materialsInCity, pseoPaths, servicesInCity } from "@/lib/pseo";
+import { featuredLocalities, getCity, getPublishedCities, localitiesByZone, pseoPaths, servicesInCity } from "@/lib/pseo";
 import { ServicesSection } from "@/components/sections/ServicesSection";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { PageHero } from "@/components/sections/PageHero";
@@ -38,7 +38,6 @@ export default async function CityPage({ params }: PageProps<"/service-areas/[ci
   if (!city) notFound();
   const path = pseoPaths.city(city.slug);
   const services = servicesInCity(city.slug);
-  const materials = materialsInCity(city.slug);
   const featured = featuredLocalities(city.slug);
   // Zones list the remaining areas; core areas are shown in their own block above.
   const zones = localitiesByZone(city.slug)
@@ -126,37 +125,33 @@ export default async function CityPage({ params }: PageProps<"/service-areas/[ci
         </Container>
       </section>
 
-      {(services.length > 0 || materials.length > 0) && (
+      {services.length > 0 && (
         <section className="border-y border-rule bg-white py-14 sm:py-18">
           <Container className="grid gap-12 md:grid-cols-2">
-            {services.length > 0 && (
-              <div>
-                <h2 className="text-2xl font-bold text-ink">Services in {city.name}</h2>
-                <ul className="mt-5 border-b border-rule">
-                  {services.map((e) => (
-                    <li key={e.serviceSlug} className="border-t border-rule">
-                      <Link href={pseoPaths.cityService(city.slug, e.serviceSlug)} className="block py-3.5 font-semibold text-ink hover:text-accent-strong">
-                        {getService(e.serviceSlug)?.name} in {city.name}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            )}
-            {materials.length > 0 && (
-              <div>
-                <h2 className="text-2xl font-bold text-ink">Materials we buy in {city.name}</h2>
-                <ul className="mt-5 border-b border-rule">
-                  {materials.map((e) => (
-                    <li key={e.materialSlug} className="border-t border-rule">
-                      <Link href={pseoPaths.cityMaterial(city.slug, e.materialSlug)} className="block py-3.5 font-semibold text-ink hover:text-accent-strong">
-                        {getMaterial(e.materialSlug)?.name} buyers in {city.name}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            )}
+            <div>
+              <h2 className="text-2xl font-bold text-ink">Services in {city.name}</h2>
+              <ul className="mt-5 border-b border-rule">
+                {services.map((e) => (
+                  <li key={e.serviceSlug} className="border-t border-rule">
+                    <Link href={pseoPaths.cityService(city.slug, e.serviceSlug)} className="block py-3.5 font-semibold text-ink hover:text-accent-strong">
+                      {getService(e.serviceSlug)?.name} in {city.name}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div>
+              <h2 className="text-2xl font-bold text-ink">Materials we buy in {city.name}</h2>
+              <ul className="mt-5 border-b border-rule">
+                {getPublishedMaterials().map((m) => (
+                  <li key={m.slug} className="border-t border-rule">
+                    <Link href={`/materials/${m.slug}`} className="block py-3.5 font-semibold text-ink hover:text-accent-strong">
+                      {m.name}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </Container>
         </section>
       )}

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { MapPin } from "lucide-react";
 import { absoluteUrl, getSiteUrl, siteConfig } from "@/config/site";
-import { getLocalityTopic, getLocationMaterial, getLocationService, nearbyLocalities, pseoPaths, topicsInLocality } from "@/lib/pseo";
+import { getLocationService, nearbyLocalities, pseoPaths } from "@/lib/pseo";
 import { getPublishedMaterials } from "@/lib/catalog";
 import { getPublishedRates } from "@/lib/rates";
 import type { City, Locality } from "@/types/location";
@@ -21,12 +21,6 @@ export function LocalityDetail({ city, locality }: { city: City; locality: Local
   const place = `${locality.name}, ${city.name}`;
   const nearby = nearbyLocalities(locality);
   const [lead, ...rest] = locality.localContent;
-  const topics = topicsInLocality(city.slug, locality.slug);
-  /** Most specific page for a service or material in this area: area page → Mumbai page → catalog page. */
-  const hrefFor = (slug: string, cityHref: string | null, fallback: string) =>
-    getLocalityTopic(city.slug, locality.slug, slug)
-      ? pseoPaths.localityTopic(city.slug, locality.slug, slug)
-      : (cityHref ?? fallback);
 
   return (
     <>
@@ -101,28 +95,6 @@ export function LocalityDetail({ city, locality }: { city: City; locality: Local
         </Container>
       </section>
 
-      {topics.length > 0 && (
-        <section className="border-t border-rule py-12 sm:py-14" aria-labelledby="popular-title">
-          <Container>
-            <h2 id="popular-title" className="text-[1.75rem] font-bold leading-tight text-ink sm:text-4xl">
-              Most asked for in {locality.name}
-            </h2>
-            <ul className="mt-6 grid gap-x-8 sm:grid-cols-2 lg:grid-cols-3">
-              {topics.map((t) => (
-                <li key={t.topicSlug} className="border-t border-rule">
-                  <Link
-                    href={pseoPaths.localityTopic(city.slug, locality.slug, t.topicSlug)}
-                    className="block py-3.5 font-semibold text-ink hover:text-accent-strong"
-                  >
-                    {t.h1}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </Container>
-        </section>
-      )}
-
       <section className="border-y border-rule bg-white py-14 sm:py-18" aria-labelledby="buy-title">
         <Container>
           <h2 id="buy-title" className="text-[1.75rem] font-bold leading-tight text-ink sm:text-4xl">
@@ -144,11 +116,7 @@ export function LocalityDetail({ city, locality }: { city: City; locality: Local
             {getPublishedMaterials().map((m) => (
               <li key={m.slug} className="border-t border-rule">
                 <Link
-                  href={hrefFor(
-                    m.slug,
-                    getLocationMaterial(city.slug, m.slug) ? pseoPaths.cityMaterial(city.slug, m.slug) : null,
-                    `/materials/${m.slug}`,
-                  )}
+                  href={`/materials/${m.slug}`}
                   prefetch={false}
                   className="block py-3 font-semibold text-ink hover:text-accent-strong"
                 >
@@ -174,9 +142,7 @@ export function LocalityDetail({ city, locality }: { city: City; locality: Local
       <ServicesSection
         title={`Services in ${locality.name}`}
         intro={`Everything ${siteConfig.name} offers is available in ${locality.name}. Choose a service for details, or send your requirement directly.`}
-        hrefFor={(s) =>
-          hrefFor(s.slug, getLocationService(city.slug, s.slug) ? pseoPaths.cityService(city.slug, s.slug) : null, `/services/${s.slug}`)
-        }
+        hrefFor={(s) => (getLocationService(city.slug, s.slug) ? pseoPaths.cityService(city.slug, s.slug) : `/services/${s.slug}`)}
       />
 
       <EnquirySection

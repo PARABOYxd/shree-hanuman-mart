@@ -292,14 +292,6 @@ export const images = {
     credit: "Wikimedia Commons (CC0)",
     source: "https://commons.wikimedia.org/wiki/File:Old_wooden_building_demolition_in_Ebisu_2.jpg",
   },
-  oldWoodenWindows: {
-    src: "/images/old-wooden-windows.webp",
-    alt: "Old wooden windows and louvred shutters with peeling green, yellow and blue paint, stacked together",
-    width: 1200,
-    height: 900,
-    credit: "kolkatarchobiwala (Pexels)",
-    source: "https://www.pexels.com/photo/wall-built-with-wooden-shutters-12985212/",
-  },
 } satisfies Record<string, RegisteredImage>;
 
 export type ImageKey = keyof typeof images;

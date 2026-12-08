@@ -1,7 +1,6 @@
-import type { City, Locality, LocalityTopic, LocationMaterial, LocationService } from "@/types/location";
-import { mumbai, mumbaiMaterials, mumbaiServices } from "./areas/mumbai-city";
+import type { City, Locality, LocationService } from "@/types/location";
+import { mumbai, mumbaiServices } from "./areas/mumbai-city";
 import { mumbaiCoreLocalities } from "./areas/mumbai-core";
-import { mumbaiCoreTopics } from "./areas/mumbai-core-topics";
 import { mumbaiExpansionLocalities } from "./areas/mumbai-expansion";
 import { mumbaiLocalities } from "./areas/mumbai-localities";
 import { bhiwandi, mmrLocalities, naviMumbai, thane } from "./areas/mmr-cities";
@@ -19,7 +18,6 @@ import { bhiwandi, mmrLocalities, naviMumbai, thane } from "./areas/mmr-cities";
  *                    + ≥ 2 named places + ≥ 1 FAQ + SEO title/description
  *                    + slug must not clash with a service or material
  *   LocationService  city passes + service published + coverageConfirmed + ≥ 80 words
- *   LocationMaterial same rules against the material
  *
  * To add an area: add an entry to src/data/areas/mumbai-localities.ts (copy an
  * existing one). To add a new city: create src/data/areas/<city>-*.ts files and
@@ -34,11 +32,3 @@ export const cities: City[] = [mumbai, thane, naviMumbai, bhiwandi];
 export const localities: Locality[] = [...mumbaiCoreLocalities, ...mumbaiLocalities, ...mumbaiExpansionLocalities, ...mmrLocalities];
 
 export const locationServices: LocationService[] = [...mumbaiServices];
-
-export const locationMaterials: LocationMaterial[] = [...mumbaiMaterials];
-
-/**
- * Neighbourhood × service/material pages, added in batches of 7 areas.
- * Batch 1 (Dec 2026): the core, Lower Parel to Khar Road.
- */
-export const localityTopics: LocalityTopic[] = [...mumbaiCoreTopics];

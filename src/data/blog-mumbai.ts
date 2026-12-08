@@ -290,7 +290,7 @@ export const mumbaiPosts: BlogPost[] = [
     excerpt: "Decades of belongings, a developer's deadline and a temporary flat with half the space. Start here.",
     publishedAt: "2026-11-30",
     image: images.clearedWarehouse,
-    relatedServices: ["property-clearance", "room-clearance", "construction-scrap-clearance"],
+    relatedServices: ["redevelopment-clearance", "property-clearance", "old-window-removal"],
     relatedMaterials: ["iron-scrap", "office-furniture", "paper-scrap"],
     published: true,
     body: [

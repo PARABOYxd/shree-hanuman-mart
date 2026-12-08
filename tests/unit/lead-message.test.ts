@@ -52,14 +52,26 @@ describe("bulkScrapMessage", () => {
 });
 
 describe("propertyClearanceMessage", () => {
-  it("uses human labels for the place", () => {
+  it("uses human labels for the job type, size and timing", () => {
     const msg = propertyClearanceMessage(
-      { name: "Asha", phone: "9876543210", propertyType: "godown", area: "Bhiwandi", details: "Old cartons and racks" },
+      { name: "Asha", phone: "9876543210", jobType: "godown", jobSize: "3,000 sq ft", when: "week", area: "Bhiwandi", details: "Old cartons and racks" },
       { reference: "SHM-1", sourcePage: "/property-clearance" },
     );
-    expect(msg).toContain("I need a place cleared.");
-    expect(msg).toContain("*Place:* Godown / Warehouse");
+    expect(msg).toContain("I need a quote for: Godown / warehouse clearance.");
+    expect(msg).toContain("*Job type:* Godown / warehouse clearance");
+    expect(msg).toContain("*Job size:* 3,000 sq ft");
+    expect(msg).toContain("*When:* Within a week");
     expect(msg).toContain("*Details:* Old cartons and racks");
+  });
+
+  it("leaves out optional lines that were not filled", () => {
+    const msg = propertyClearanceMessage(
+      { name: "Asha", phone: "9876543210", jobType: "window-removal", area: "Dadar" },
+      { reference: "SHM-1", sourcePage: "/" },
+    );
+    expect(msg).toContain("*Job type:* Window removal");
+    expect(msg).not.toContain("*Job size:*");
+    expect(msg).not.toContain("*When:*");
   });
 });
 

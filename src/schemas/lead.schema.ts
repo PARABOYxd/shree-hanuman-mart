@@ -59,15 +59,36 @@ export const SCRAP_CHOICES = [
   { value: "other", label: "Mixed / Other" },
 ] as const;
 
-/** Place to be cleared. One choice. */
-export const PROPERTY_TYPES = [
-  { value: "room", label: "Room" },
-  { value: "flat", label: "Flat / House" },
-  { value: "office", label: "Office" },
-  { value: "shop", label: "Shop" },
-  { value: "godown", label: "Godown / Warehouse" },
-  { value: "factory", label: "Factory" },
-  { value: "building", label: "Whole building" },
+/** Kind of job on the clearance / dismantling form. One choice, required. */
+export const JOB_TYPES = [
+  { value: "window-removal", label: "Window removal" },
+  { value: "flat", label: "Flat / house vacating" },
+  { value: "office", label: "Office clearance" },
+  { value: "godown", label: "Godown / warehouse clearance" },
+  { value: "redevelopment", label: "Redevelopment (society)" },
+  { value: "dismantling", label: "Dismantling" },
+  { value: "bulk-scrap", label: "Bulk scrap (material only)" },
+  { value: "other", label: "Other" },
+] as const;
+
+/** Job-size hint that matches the chosen job type. */
+export const JOB_SIZE_HINTS: Record<string, string> = {
+  "window-removal": "e.g. 12 windows",
+  flat: "e.g. 2BHK",
+  office: "e.g. 3,000 sq ft",
+  godown: "e.g. 3,000 sq ft",
+  redevelopment: "e.g. 40 flats",
+  dismantling: "e.g. 2BHK or 3,000 sq ft",
+  "bulk-scrap": "e.g. 2 tonnes, 1 tempo",
+};
+export const DEFAULT_JOB_SIZE_HINT = "e.g. 2BHK, 12 windows, 3,000 sq ft";
+
+/** When the job should happen. Optional. */
+export const WHEN_CHOICES = [
+  { value: "asap", label: "As soon as possible" },
+  { value: "week", label: "Within a week" },
+  { value: "month", label: "Within a month" },
+  { value: "date", label: "Fixed date (write it below)" },
 ] as const;
 
 type Values<T extends readonly { value: string }[]> = T[number]["value"];
@@ -75,7 +96,8 @@ type Values<T extends readonly { value: string }[]> = T[number]["value"];
 export type BusinessType = Values<typeof BUSINESS_TYPES>;
 export type ScrapCategory = Values<typeof SCRAP_CATEGORIES>;
 export type ScrapChoice = Values<typeof SCRAP_CHOICES>;
-export type PropertyType = Values<typeof PROPERTY_TYPES>;
+export type JobType = Values<typeof JOB_TYPES>;
+export type WhenChoice = Values<typeof WHEN_CHOICES>;
 
 /** Pre-select the right chip on a material or service page. */
 export function scrapChoiceFor(category?: ScrapCategory): ScrapChoice | undefined {
@@ -183,7 +205,9 @@ export type BulkScrapLead = {
 export type PropertyClearanceLead = {
   name: string;
   phone: string;
-  propertyType: PropertyType;
+  jobType: JobType;
+  jobSize?: string;
+  when?: WhenChoice;
   area: string;
   details?: string;
 };
@@ -206,15 +230,18 @@ export const bulkScrapSchema: Schema<BulkScrapLead> = {
 };
 
 export const propertyClearanceSchema: Schema<PropertyClearanceLead> = {
-  fields: ["propertyType", "name", "phone", "area", "details"],
+  fields: ["jobType", "name", "phone", "area", "jobSize", "when", "details"],
   check(input, errors) {
     const name = required(input, "name", errors, nameRule);
     const phone = mobile(input, errors);
-    const propertyType = input.propertyType;
-    if (!oneOf(PROPERTY_TYPES, propertyType)) errors.propertyType = "Tap the place you want cleared.";
+    const jobType = input.jobType;
+    if (!oneOf(JOB_TYPES, jobType)) errors.jobType = "Tap the kind of job.";
     const area = required(input, "area", errors, areaRule);
+    const jobSize = optional(input, "jobSize", errors, 60);
+    const rawWhen = input.when;
+    const when = oneOf(WHEN_CHOICES, rawWhen) ? rawWhen : undefined;
     const details = optional(input, "details", errors, 500);
-    return { name, phone, propertyType: propertyType as PropertyType, area, details };
+    return { name, phone, jobType: jobType as JobType, jobSize, when, area, details };
   },
 };
 

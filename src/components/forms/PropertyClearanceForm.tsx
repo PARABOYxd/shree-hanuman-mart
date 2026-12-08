@@ -1,14 +1,23 @@
 "use client";
 
-import { useId } from "react";
+import { useEffect, useId, useState } from "react";
 import { propertyClearanceMessage } from "@/lib/leads/message";
-import { PROPERTY_TYPES, propertyClearanceSchema, type PropertyType } from "@/schemas/lead.schema";
+import {
+  DEFAULT_JOB_SIZE_HINT,
+  JOB_SIZE_HINTS,
+  JOB_TYPES,
+  WHEN_CHOICES,
+  propertyClearanceSchema,
+  type JobType,
+} from "@/schemas/lead.schema";
 import { ChoiceChips, TextField, TextareaField } from "./FormField";
 import { FormShell } from "./FormShell";
 import { useLeadForm } from "./useLeadForm";
 
-/** Clear a place: name, which place, where — details optional. */
-export function PropertyClearanceForm({ context, defaults }: { context?: string; defaults?: { propertyType?: PropertyType } }) {
+const isJobType = (v: string | null): v is JobType => JOB_TYPES.some((j) => j.value === v);
+
+/** Clearance, dismantling and other bulk jobs: job type, name, where — the rest is optional. */
+export function PropertyClearanceForm({ context, defaults }: { context?: string; defaults?: { jobType?: JobType } }) {
   const idPrefix = `prop${useId().replace(/[^a-zA-Z0-9]/g, "")}`;
   const form = useLeadForm({
     kind: "property",
@@ -19,28 +28,47 @@ export function PropertyClearanceForm({ context, defaults }: { context?: string;
   });
   const e = form.errors;
   const f = { idPrefix };
+  const [job, setJob] = useState<string | undefined>(defaults?.jobType);
+
+  // A CTA can pre-select the job type with ?job=<type>, e.g. /services/redevelopment-clearance?job=redevelopment#quote
+  useEffect(() => {
+    const fromUrl = new URLSearchParams(window.location.search).get("job");
+    if (!isJobType(fromUrl)) return;
+    const input = document.getElementById(`${idPrefix}-jobType-${JOB_TYPES.findIndex((j) => j.value === fromUrl)}`);
+    // A real click fires the same change event as a tap, so the job-size hint follows.
+    if (input instanceof HTMLInputElement && !input.checked) input.click();
+  }, [idPrefix]);
 
   return (
     <FormShell
       {...form}
       idPrefix={idPrefix}
-      ariaLabel="Clear a place"
+      ariaLabel="Get a quote for a job"
       submitLabel="Send on WhatsApp"
       photoNote="Have photos of the place? Send them in the same WhatsApp chat — it helps us plan and quote."
     >
-      <ChoiceChips
-        {...f}
-        name="propertyType"
-        label="What do you want cleared?"
-        options={PROPERTY_TYPES}
-        required
-        defaultValue={defaults?.propertyType}
-        className="sm:col-span-2"
-        error={e.propertyType}
-      />
+      <div className="sm:col-span-2" onChange={(ev) => setJob((ev.target as HTMLInputElement).value)}>
+        <ChoiceChips
+          {...f}
+          name="jobType"
+          label="What is the job?"
+          options={JOB_TYPES}
+          required
+          defaultValue={defaults?.jobType}
+          error={e.jobType}
+        />
+      </div>
       <TextField {...f} name="name" label="Your name" required autoComplete="name" error={e.name} />
       <TextField {...f} name="phone" label="Mobile number" required type="tel" inputMode="tel" autoComplete="tel" maxLength={16} placeholder="10-digit number" error={e.phone} />
       <TextField {...f} name="area" label="Your area" required autoComplete="address-level2" placeholder="e.g. Bandra West" error={e.area} />
+      <TextField
+        {...f}
+        name="jobSize"
+        label="Job size (approx)"
+        placeholder={(job && JOB_SIZE_HINTS[job]) || DEFAULT_JOB_SIZE_HINT}
+        error={e.jobSize}
+      />
+      <ChoiceChips {...f} name="when" label="When?" options={WHEN_CHOICES} className="sm:col-span-2" error={e.when} />
       <TextareaField
         {...f}
         name="details"
