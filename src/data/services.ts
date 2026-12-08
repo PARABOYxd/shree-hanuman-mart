@@ -1019,7 +1019,8 @@ export const services: Service[] = [
       "When a flat, office or whole building gets new windows, the old ones have to come out first: aluminium sliding windows and the MS grills fixed around them. This often happens during renovation, or across a building before redevelopment.",
       "Our team removes them on any floor, including high floors, and takes everything away, glass included. Where the opening has to be ready for a new window, we take out the full frame, the way window-replacement teams do. We pay you for the metal, weighed in front of you and paid on the spot. Windows that come out in good condition are kept aside and sold as used windows.",
     ],
-    image: images.oldWoodenWindows,
+    // Placeholder until the owner's own window-removal photos arrive (public/images/real/).
+    image: images.metalParts,
     audience: [
       "Flat owners replacing old windows during renovation",
       "Housing societies changing windows or grills across a building, or clearing before redevelopment",
@@ -1069,9 +1070,9 @@ export const services: Service[] = [
         answer: "Yes. We work on all floors, including high floors. Tell us the floor and whether there is a lift.",
       },
       {
-        question: "Is there a minimum number of windows?",
+        question: "Is there a minimum job size?",
         answer:
-          "There is no fixed minimum; it depends on the windows. We usually remove everything in one visit, and one team usually finishes a full flat's windows in a day.",
+          "Inside our core area, Lower Parel to Khar Road, there is no minimum. Outside the core area, we take jobs with loads worth ₹5,000 or more. We usually remove everything in one visit, and one team usually finishes a full flat's windows in a day.",
       },
       {
         question: "Do you sell used windows?",
@@ -1081,7 +1082,7 @@ export const services: Service[] = [
     ],
     relatedServices: ["redevelopment-clearance", "home-dismantling", "property-clearance"],
     relatedMaterials: ["aluminium-scrap", "iron-scrap", "steel-scrap"],
-    highlights: ["Any floor", "Glass taken too", "Metal paid on the spot"],
+    highlights: ["Any floor, glass taken too", "Metal paid on the spot", "No minimum, Lower Parel to Khar"],
     scope: [
       { area: "Aluminium sliding windows", items: ["Sliding shutters", "Frames and tracks", "Full frame out, when the opening must be ready for a new window"] },
       { area: "MS grills", items: ["Window grills", "Box grills", "Safety grills"] },

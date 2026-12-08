@@ -239,7 +239,11 @@ test("the window removal page states only the owner's answers", async ({ page })
   await page.goto("/services/old-window-removal");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Old window removal and buying in Mumbai");
   await expect(page.getByRole("heading", { name: "Aluminium sliding windows" })).toBeVisible();
-  await expect(page.getByLabel("At a glance")).toContainText("Glass taken too");
+  await expect(page.getByLabel("At a glance")).toContainText("No minimum, Lower Parel to Khar");
+  await expect(page.locator("main")).toContainText("sold as used windows");
+  await expect(page.locator("main")).toContainText("Outside the core area, we take jobs with loads worth ₹5,000 or more.");
+  await expect(page.locator("main")).not.toContainText("no fixed minimum");
+  await expect(page.locator("main img").first()).not.toHaveAttribute("alt", /wooden/i);
   // We pay for the metal on window jobs, so the labour-charge settlement block is not shown.
   await expect(page.getByRole("heading", { name: "Three ways to settle the job" })).toHaveCount(0);
   await expect(page.locator("main")).not.toContainText(/wooden window|louvre/i);

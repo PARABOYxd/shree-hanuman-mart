@@ -19,7 +19,7 @@ import { ServiceAreaSection } from "@/components/sections/ServiceAreaSection";
 import { CTASection } from "@/components/sections/CTASection";
 
 export const metadata: Metadata = buildMetadata({
-  title: `Scrap Dealer in Mumbai — Bulk Scrap & Clearance | ${siteConfig.name}`,
+  title: `Bulk Scrap Dealer & Clearance in Mumbai | ${siteConfig.name}`,
   absoluteTitle: true,
   description:
     "Mumbai scrap dealer since 1998, Mahim (W). Sell metal, raddi, plastic and machinery in bulk, or clear offices, shops, godowns and flats. Free pickup on order.",
