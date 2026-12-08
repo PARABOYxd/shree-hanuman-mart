@@ -96,6 +96,9 @@ export function organizationSchema(): JsonLd {
       postalCode: siteConfig.address.postalCode,
       addressCountry: siteConfig.address.country,
     };
+    if (siteConfig.geo) {
+      base.geo = { "@type": "GeoCoordinates", latitude: siteConfig.geo.latitude, longitude: siteConfig.geo.longitude };
+    }
     base.image = absoluteUrl("/logo.png");
     base.hasMap = mapsUrl();
     if (siteConfig.businessHours) {

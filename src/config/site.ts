@@ -53,6 +53,8 @@ export type SiteConfig = {
     altPhones: { phone: string; display: string }[];
   };
   address: PostalAddress | null;
+  /** Shop pin from Google Maps (owner-provided). Emitted as schema GeoCoordinates. */
+  geo: { latitude: number; longitude: number } | null;
   primaryCity: string | null;
   businessHours: BusinessHours | null;
   gstin: string | null;
@@ -115,6 +117,8 @@ export const siteConfig: SiteConfig = {
     postalCode: "400016",
     country: "IN",
   },
+  // Google Maps pin of the shop, provided by the owner on 2026-12-08.
+  geo: { latitude: 19.0310721, longitude: 72.8458303 },
   primaryCity: "Mumbai",
   // Confirmed by the owner on 30 Nov 2026 (same as the Google Business Profile).
   businessHours: [
