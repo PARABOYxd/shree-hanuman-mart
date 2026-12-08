@@ -196,7 +196,7 @@ export const mmrLocalities: Locality[] = [
           "Yes. The committee picks a date and a place such as the parking area, residents bring their material down, and each flat's material is weighed separately.",
       },
     ],
-    seoTitle: "Scrap Buyer on Ghodbunder Road, Thane — Manpada, Hiranandani Estate",
+    seoTitle: "Scrap Buyer on Ghodbunder Road, Thane — Manpada, Hiranandani",
     seoDescription:
       "Scrap buyer on Ghodbunder Road, Thane: Majiwada, Kolshet, Manpada, Hiranandani Estate, Kasarvadavali. Flat clearance, ACs, raddi, society scrap drives.",
   },

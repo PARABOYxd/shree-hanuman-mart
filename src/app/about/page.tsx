@@ -60,7 +60,7 @@ export default function AboutPage() {
             height={images.factoryInterior.height}
             sizes="(min-width: 1024px) 560px, 100vw"
             loading="eager"
-            className="aspect-[4/3] w-full rounded-sm object-cover"
+            className="aspect-[4/3] w-full rounded-sm bg-paper-deep object-cover"
           />
         </Container>
       </section>

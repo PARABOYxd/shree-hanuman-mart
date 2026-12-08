@@ -12,7 +12,7 @@ import { RelatedLinks } from "@/components/sections/RelatedLinks";
 import { CTASection } from "@/components/sections/CTASection";
 
 export const metadata: Metadata = buildMetadata({
-  title: "Bulk Scrap Enquiry — Quotation for Factories, Warehouses and Contractors",
+  title: "Bulk Scrap Quotation — Factories, Warehouses, Contractors",
   description:
     "Request a bulk scrap quotation for industrial, commercial and construction scrap. Share the material, quantity and pickup location and send it on WhatsApp.",
   path: "/bulk-scrap",

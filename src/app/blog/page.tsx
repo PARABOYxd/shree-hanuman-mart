@@ -37,7 +37,7 @@ export default function BlogIndexPage() {
                       width={p.image.width}
                       height={p.image.height}
                       sizes="(min-width: 768px) 600px, 100vw"
-                      className="aspect-[16/9] w-full rounded-sm object-cover"
+                      className="aspect-[16/9] w-full rounded-sm bg-paper-deep object-cover"
                     />
                     <p className="mt-5 text-sm text-muted">
                       <time dateTime={p.publishedAt}>{formatPostDate(p.publishedAt)}</time>

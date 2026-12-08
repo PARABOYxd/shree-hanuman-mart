@@ -107,7 +107,7 @@ export default function DismantlingPage() {
                     width={s.image.width}
                     height={s.image.height}
                     sizes="(min-width: 1024px) 380px, (min-width: 640px) 50vw, 100vw"
-                    className="aspect-[3/2] w-full object-cover"
+                    className="aspect-[3/2] w-full bg-paper-deep object-cover"
                   />
                   <span className="flex flex-1 flex-col p-6">
                     <span className="font-display text-xl font-bold text-ink group-hover:text-accent-strong">{s.name}</span>

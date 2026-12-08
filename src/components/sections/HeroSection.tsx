@@ -20,11 +20,11 @@ export function HeroSection() {
       <Container className="grid items-center gap-10 py-14 sm:py-18 lg:grid-cols-[1.05fr_1fr] lg:gap-14 lg:py-22">
         <div>
           <h1 id="hero-title" className="text-[2.35rem] font-extrabold leading-[1.05] sm:text-5xl lg:text-[3.6rem]">
-            Bulk scrap selling &amp; complete clearance made simple
+            Bulk scrap dealer &amp; clearance services in Mumbai
           </h1>
           <p className="mt-6 max-w-xl text-lg leading-relaxed text-paper/80 sm:text-xl">
-            From industrial scrap and warehouse clearance to office and property cleanouts, connect with Shree Hanuman Mart for
-            your scrap selling requirements anywhere in Mumbai.
+            From industrial scrap and godown clearance to office, hotel and flat dismantling, Shree Hanuman Mart has been buying
+            scrap from its Mahim shop since 1998. Send photos for a quote.
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             <ButtonLink href="#quote" variant="primary" size="lg" placement="hero">
@@ -49,7 +49,7 @@ export function HeroSection() {
             height={img.height}
             loading="eager"
             sizes="(min-width: 1280px) 600px, (min-width: 1024px) 48vw, 100vw"
-            className="aspect-[4/3] w-full rounded-sm object-cover"
+            className="aspect-[4/3] w-full rounded-sm bg-forest-soft object-cover"
           />
           <div className="absolute -bottom-3 -left-3 hidden h-24 w-24 border-b-4 border-l-4 border-signal lg:block" aria-hidden="true" />
         </div>

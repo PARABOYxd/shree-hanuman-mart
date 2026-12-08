@@ -22,7 +22,7 @@ export function Header() {
       <Container className="flex h-[4.5rem] items-center justify-between gap-3 sm:gap-5">
         <Logo className="shrink-0" />
 
-        <nav aria-label="Main" className="hidden lg:block">
+        <nav aria-label="Main" className="hidden xl:block">
           <ul className="flex items-center gap-0.5 xl:gap-1">
             {primaryNav.map((item) =>
               item.href === "/services" ? (

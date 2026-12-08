@@ -9,8 +9,17 @@ test("homepage loads with the primary heading and conversion actions", async ({ 
   const res = await page.goto("/");
   expect(res?.status()).toBe(200);
   await expect(page).toHaveTitle(/Shree Hanuman Mart/);
-  await expect(page.getByRole("heading", { level: 1 })).toContainText("Bulk scrap selling");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("Bulk scrap dealer");
   await expect(page.locator("#quote form")).toBeVisible();
+});
+
+test("homepage shows the dated rates strip and three service cards", async ({ page }) => {
+  await page.goto("/");
+  const strip = page.locator("section[aria-labelledby='rates-strip-title']");
+  await expect(strip.getByRole("heading")).toContainText("Scrap rates today");
+  await expect(strip.getByRole("link", { name: "All rates" })).toHaveAttribute("href", "/scrap-rates");
+  const cards = page.locator("section[aria-labelledby='services-title'] h3");
+  await expect(cards).toHaveText(["Scrap buying", "Clearance", "Dismantling"]);
 });
 
 test("navigation works", async ({ page, isMobile }) => {
@@ -155,7 +164,7 @@ test("legacy URLs redirect permanently", async ({ request }) => {
 
 test("SEO metadata and structured data are present", async ({ page }) => {
   await page.goto("/services/warehouse-clearance");
-  await expect(page).toHaveTitle("Warehouse Clearance — Dead Stock, Racking and Packaging | Shree Hanuman Mart");
+  await expect(page).toHaveTitle("Warehouse Clearance — Dead Stock, Racking and Packaging");
   await expect(page.locator('meta[name="description"]')).toHaveAttribute("content", /warehouse/i);
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", /\/services\/warehouse-clearance$/);
   await expect(page.locator('meta[property="og:title"]')).toHaveAttribute("content", /Warehouse Clearance/);

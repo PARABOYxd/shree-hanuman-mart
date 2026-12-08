@@ -105,7 +105,7 @@ export default async function BlogPostPage({ params }: PageProps<"/blog/[slug]">
             height={post.image.height}
             preload
             sizes="(min-width: 896px) 832px, 100vw"
-            className="aspect-[16/9] w-full rounded-sm object-cover"
+            className="aspect-[16/9] w-full rounded-sm bg-paper-deep object-cover"
           />
           {(post.takeaways?.length || toc.length > 2) && (
             <div className="mx-auto mt-10 grid max-w-[68ch] gap-6">

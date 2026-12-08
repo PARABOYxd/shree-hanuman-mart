@@ -69,7 +69,7 @@ export const services: Service[] = [
     name: "Bulk Scrap Buying",
     group: "buying",
     summary: "Sell accumulated scrap by the tonne or truckload — metal, paper, plastic and mixed loads.",
-    metaTitle: "Bulk Scrap Buyers — Sell Scrap by the Tonne or Truckload",
+    metaTitle: "Bulk Scrap Buyers in Mumbai — By the Tonne or Truckload",
     metaDescription:
       "Sell accumulated metal, paper, plastic and mixed scrap in bulk. Share the material, quantity and pickup location and get a quotation from Shree Hanuman Mart.",
     h1: "Bulk scrap buying for businesses and large lots",
@@ -126,7 +126,7 @@ export const services: Service[] = [
     name: "Industrial Scrap Buying",
     group: "buying",
     summary: "Process scrap, offcuts, turnings and rejects bought from manufacturing and industrial units.",
-    metaTitle: "Industrial Scrap Buyers for Manufacturing Units",
+    metaTitle: "Industrial Scrap Buyers in Mumbai for Manufacturing Units",
     metaDescription:
       "Sell industrial scrap — offcuts, turnings, punching, rejected parts and process waste. Shree Hanuman Mart quotes for one-time lots and regular pickups.",
     h1: "Industrial scrap buying for manufacturing units",
@@ -894,7 +894,7 @@ export const services: Service[] = [
     name: "Villa & Bungalow Dismantling",
     group: "dismantling",
     summary: "Stripping old bungalows and villas — gates, grills, fittings, wiring and furniture — before rebuilding or sale.",
-    metaTitle: "Bungalow & Villa Dismantling — Gates, Grills, Fittings, Furniture",
+    metaTitle: "Bungalow & Villa Dismantling in Mumbai — Gates, Grills, Fittings",
     metaDescription:
       "Old bungalow or villa to rebuild or sell? We dismantle gates, grills, fittings, wiring, ACs and furniture on every floor and in the compound, and buy the scrap.",
     h1: "Villa and bungalow dismantling",

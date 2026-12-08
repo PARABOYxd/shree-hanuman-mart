@@ -31,7 +31,7 @@ export function MobileNavigation({
   const close = () => setOpen(false);
 
   return (
-    <div className="lg:hidden">
+    <div className="xl:hidden">
       <button
         type="button"
         className="inline-flex size-11 items-center justify-center rounded-sm border border-ink/20 text-ink"

@@ -1,6 +1,10 @@
 import type { Metadata } from "next";
 import { siteConfig } from "@/config/site";
 
+/** Must match the title template in the root layout. */
+export const BRAND_SUFFIX = ` | ${siteConfig.name}`;
+const MAX_TITLE = 65;
+
 type PageMetaInput = {
   /** Page title without the brand suffix (the root layout template adds it). */
   title: string;
@@ -30,7 +34,8 @@ export function buildMetadata(input: PageMetaInput): Metadata {
   const ogImages = image ? [{ url: image.src, width: image.width, height: image.height, alt: image.alt }] : undefined;
 
   return {
-    title: input.absoluteTitle ? { absolute: title } : title,
+    // Google shows about 60 characters. Drop the brand suffix when it would push the title past that.
+    title: input.absoluteTitle || title.length + BRAND_SUFFIX.length > MAX_TITLE ? { absolute: title } : title,
     description,
     alternates: { canonical: path, ...(input.languages ? { languages: input.languages } : {}) },
     robots: noindex ? { index: false, follow: true } : undefined,

@@ -26,7 +26,7 @@ export function FeatureSplit({ features, title }: { features: Feature[]; title?:
               width={f.image.width}
               height={f.image.height}
               sizes="(min-width: 1024px) 560px, 100vw"
-              className={cx("aspect-[3/2] w-full rounded-sm object-cover", i % 2 === 1 && "lg:order-2")}
+              className={cx("aspect-[3/2] w-full rounded-sm bg-paper-deep object-cover", i % 2 === 1 && "lg:order-2")}
             />
             <div>
               <h2 className="text-[1.65rem] font-bold leading-tight text-ink sm:text-[2.1rem]">{f.title}</h2>

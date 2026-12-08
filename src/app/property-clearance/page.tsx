@@ -11,7 +11,7 @@ import { CTASection } from "@/components/sections/CTASection";
 import { TwoLists } from "@/components/sections/TwoLists";
 
 export const metadata: Metadata = buildMetadata({
-  title: "Property Clearance Enquiry — Rooms, Offices, Warehouses, Factories",
+  title: "Property Clearance in Mumbai — Flats, Offices, Godowns",
   description:
     "Request a clearance quotation for a room, flat, house, office, shop, godown, warehouse, factory or commercial building. Send details and photos on WhatsApp.",
   path: "/property-clearance",

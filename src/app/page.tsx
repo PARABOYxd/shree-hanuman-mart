@@ -7,7 +7,8 @@ import { languagesForEnPath } from "@/lib/lang";
 import { HeroSection } from "@/components/sections/HeroSection";
 import { QuickAnswer } from "@/components/sections/QuickAnswer";
 import { businessSummary } from "@/lib/seo/llms";
-import { ServicesSection } from "@/components/sections/ServicesSection";
+import { ServiceGroupCards } from "@/components/sections/ServiceGroupCards";
+import { RatesStrip } from "@/components/sections/RatesStrip";
 import { MaterialsSection } from "@/components/sections/MaterialsSection";
 import { FeatureSplit, type Feature } from "@/components/sections/FeatureSplit";
 import { ProcessSection } from "@/components/sections/ProcessSection";
@@ -18,7 +19,7 @@ import { ServiceAreaSection } from "@/components/sections/ServiceAreaSection";
 import { CTASection } from "@/components/sections/CTASection";
 
 export const metadata: Metadata = buildMetadata({
-  title: `${siteConfig.name} — Bulk Scrap Dealer & Clearance Services in Mumbai`,
+  title: `Scrap Dealer in Mumbai — Bulk Scrap & Clearance | ${siteConfig.name}`,
   absoluteTitle: true,
   description:
     "Mumbai scrap dealer since 1998, Mahim (W). Sell metal, raddi, plastic and machinery in bulk, or clear offices, shops, godowns and flats. Free pickup on order.",
@@ -66,8 +67,9 @@ export default function HomePage() {
   return (
     <>
       <HeroSection />
+      <RatesStrip />
       <QuickAnswer question={`Who is ${siteConfig.name}?`} answer={businessSummary()} />
-      <ServicesSection />
+      <ServiceGroupCards />
       <MaterialsSection limit={8} className="border-t border-rule" />
       <FeatureSplit features={clearanceFeatures} title="Clearance services" />
       <ProcessSection tone="light" intro="A straightforward process from first message to collection." />

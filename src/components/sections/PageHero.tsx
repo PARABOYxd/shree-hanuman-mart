@@ -75,7 +75,7 @@ export function PageHero({
             preload
             fetchPriority="high"
             sizes="(min-width: 1280px) 560px, (min-width: 1024px) 44vw, 100vw"
-            className="aspect-[4/3] w-full rounded-sm object-cover"
+            className="aspect-[4/3] w-full rounded-sm bg-paper-deep object-cover"
           />
         )}
       </Container>

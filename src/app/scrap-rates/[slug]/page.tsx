@@ -26,8 +26,14 @@ export async function generateMetadata({ params }: PageProps<"/scrap-rates/[slug
   if (!material || !rates) return { title: "Page not found", robots: { index: false } };
   const aliases = material.localAliases?.slice(0, 2).join(" / ");
   const label = aliases ? `${material.name} (${aliases})` : material.name;
+  // Keep the title near 60 characters: drop local names one by one if it runs long.
+  const titleFor = (n: number) => {
+    const a = material.localAliases?.slice(0, n).join(" / ");
+    return `${a ? `${material.name} (${a})` : material.name} Rate Today in Mumbai`;
+  };
+  const title = [2, 1, 0].map(titleFor).find((t) => t.length <= 60) ?? titleFor(0);
   return buildMetadata({
-    title: `${label} Rate Today in Mumbai`,
+    title,
     description: `Indicative ${label.toLowerCase()} scrap rate range in Mumbai, updated ${formatPostDate(rates.updatedAt)}. Clean bulk vs mixed grade estimates — WhatsApp photos for exact quote.`,
     path: `/scrap-rates/${slug}`,
   });
