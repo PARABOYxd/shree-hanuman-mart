@@ -1,4 +1,4 @@
-import { absoluteUrl, getSiteUrl, mapsUrl, siteConfig } from "@/config/site";
+import { absoluteUrl, directoryLinks, getSiteUrl, mapsUrl, siteConfig } from "@/config/site";
 import type { BlogPost } from "@/types/blog";
 import type { Faq } from "@/types/catalog";
 import { getPublishedMaterials, getPublishedServices } from "@/lib/catalog";
@@ -16,7 +16,10 @@ type JsonLd = Record<string, unknown>;
 const orgId = () => `${getSiteUrl()}/#organization`;
 
 export function organizationSchema(): JsonLd {
-  const sameAs = Object.values(siteConfig.socialLinks).filter(Boolean);
+  const sameAs = [
+    ...Object.values(siteConfig.socialLinks).filter(Boolean),
+    ...directoryLinks.map((d) => d.url),
+  ];
   const base: JsonLd = {
     "@context": "https://schema.org",
     // RecyclingCenter is a schema.org LocalBusiness subtype; used once a real address exists.

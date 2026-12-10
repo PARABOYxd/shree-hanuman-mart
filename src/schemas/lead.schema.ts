@@ -194,35 +194,35 @@ const areaRule = { missing: "Please write your area (e.g. Dadar West).", min: 2,
 /* -------------------------------------------------------------------------- */
 
 export type BulkScrapLead = {
-  name: string;
+  name?: string;
   phone: string;
   scrapTypes: ScrapChoice[];
-  area: string;
+  area?: string;
   quantity?: string;
   details?: string;
 };
 
 export type PropertyClearanceLead = {
-  name: string;
+  name?: string;
   phone: string;
   jobType: JobType;
   jobSize?: string;
   when?: WhenChoice;
-  area: string;
+  area?: string;
   details?: string;
 };
 
 export type GeneralEnquiryLead = { name: string; phone: string; message: string };
 
 export const bulkScrapSchema: Schema<BulkScrapLead> = {
-  fields: ["scrapTypes", "name", "phone", "area", "quantity", "details"],
+  fields: ["scrapTypes", "phone", "name", "area", "quantity", "details"],
   check(input, errors) {
-    const name = required(input, "name", errors, nameRule);
+    const name = optional(input, "name", errors, 60);
     const phone = mobile(input, errors);
     const raw = Array.isArray(input.scrapTypes) ? input.scrapTypes : [];
     const scrapTypes = raw.filter((v): v is ScrapChoice => oneOf(SCRAP_CHOICES, v));
     if (scrapTypes.length === 0 || scrapTypes.length !== raw.length) errors.scrapTypes = "Tap at least one thing you want to sell.";
-    const area = required(input, "area", errors, areaRule);
+    const area = optional(input, "area", errors, 120);
     const quantity = optional(input, "quantity", errors, 60);
     const details = optional(input, "details", errors, 500);
     return { name, phone, scrapTypes, area, quantity, details };
@@ -230,13 +230,13 @@ export const bulkScrapSchema: Schema<BulkScrapLead> = {
 };
 
 export const propertyClearanceSchema: Schema<PropertyClearanceLead> = {
-  fields: ["jobType", "name", "phone", "area", "jobSize", "when", "details"],
+  fields: ["jobType", "phone", "name", "area", "jobSize", "when", "details"],
   check(input, errors) {
-    const name = required(input, "name", errors, nameRule);
+    const name = optional(input, "name", errors, 60);
     const phone = mobile(input, errors);
     const jobType = input.jobType;
     if (!oneOf(JOB_TYPES, jobType)) errors.jobType = "Tap the kind of job.";
-    const area = required(input, "area", errors, areaRule);
+    const area = optional(input, "area", errors, 120);
     const jobSize = optional(input, "jobSize", errors, 60);
     const rawWhen = input.when;
     const when = oneOf(WHEN_CHOICES, rawWhen) ? rawWhen : undefined;

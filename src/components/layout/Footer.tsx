@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { footerNav } from "@/config/navigation";
-import { hoursLines, mapsUrl, siteConfig, socialEntries } from "@/config/site";
+import { directoryLinks, hoursLines, mapsUrl, siteConfig, socialEntries } from "@/config/site";
 import { whatsappIntro, whatsappUrl } from "@/lib/leads/message";
 import { Container } from "@/components/shared/Container";
 import { Logo } from "@/components/shared/Logo";
@@ -97,6 +97,19 @@ export function Footer() {
                 </div>
               )}
             </dl>
+            {directoryLinks.length > 0 && (
+              <p className="mt-4 text-sm text-paper/70">
+                Find us on:{" "}
+                {directoryLinks.map((d, i) => (
+                  <span key={d.label}>
+                    {i > 0 && " · "}
+                    <a href={d.url} target="_blank" rel="noopener" className="hover:text-paper hover:underline">
+                      {d.label}
+                    </a>
+                  </span>
+                ))}
+              </p>
+            )}
           </div>
 
           <nav aria-label="Footer" className="grid grid-cols-2 gap-x-8 gap-y-10 sm:grid-cols-3 xl:grid-cols-5">

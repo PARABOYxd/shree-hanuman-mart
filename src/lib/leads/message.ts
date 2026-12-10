@@ -99,12 +99,13 @@ export function generalEnquiryMessage(d: GeneralEnquiryLead, meta: LeadMeta): st
 
 /** Click-to-chat URL with a prefilled message (wa.me works on mobile and desktop). */
 export function whatsappUrl(text?: string): string {
-  return text ? `${whatsappBaseUrl}?text=${encodeURIComponent(text)}` : whatsappBaseUrl;
+  const body = text || whatsappIntro();
+  return `${whatsappBaseUrl}?text=${encodeURIComponent(body)}`;
 }
 
 /** A short, page-specific opener for plain WhatsApp buttons. */
 export function whatsappIntro(topic?: string): string {
   return topic
-    ? `Hello ${siteConfig.name}, I have an enquiry about ${topic}.`
-    : `Hello ${siteConfig.name}, I would like to sell scrap / get a quotation.`;
+    ? `Hi, I have scrap / a space to clear in ___ (${topic})`
+    : `Hi, I have scrap / a space to clear in ___`;
 }

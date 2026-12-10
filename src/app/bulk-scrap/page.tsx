@@ -17,6 +17,7 @@ export const metadata: Metadata = buildMetadata({
     "Request a bulk scrap quotation for industrial, commercial and construction scrap. Share the material, quantity and pickup location and send it on WhatsApp.",
   path: "/bulk-scrap",
   image: images.scrapBaleLift,
+  noindex: true,
 });
 
 const faqs = [

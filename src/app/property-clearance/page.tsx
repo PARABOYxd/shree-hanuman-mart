@@ -16,6 +16,7 @@ export const metadata: Metadata = buildMetadata({
     "Request a clearance quotation for a room, flat, house, office, shop, godown, warehouse, factory or commercial building. Send details and photos on WhatsApp.",
   path: "/property-clearance",
   image: images.clearedWarehouse,
+  noindex: true,
 });
 
 const steps = [

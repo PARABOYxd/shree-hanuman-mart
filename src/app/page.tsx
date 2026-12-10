@@ -18,6 +18,8 @@ import { FAQSection } from "@/components/sections/FAQSection";
 import { ServiceAreaSection } from "@/components/sections/ServiceAreaSection";
 import { CTASection } from "@/components/sections/CTASection";
 
+export const revalidate = 3600;
+
 export const metadata: Metadata = buildMetadata({
   title: `Bulk Scrap Dealer & Clearance in Mumbai | ${siteConfig.name}`,
   absoluteTitle: true,

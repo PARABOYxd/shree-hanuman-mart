@@ -33,9 +33,11 @@ export function SiteClient() {
       const placement = a.getAttribute("data-placement") ?? "inline";
       const page = window.location.pathname;
       if (href.startsWith("tel:")) {
+        track("click_call", { placement, page });
         track("phone_click", { placement, page });
         logClick("call", placement);
       } else if (href.startsWith("https://wa.me/")) {
+        track("click_whatsapp", { placement, page });
         track("whatsapp_click", { placement, page });
         logClick("whatsapp", placement);
       } else if (href.endsWith("#quote")) {

@@ -58,27 +58,33 @@ export function PropertyClearanceForm({ context, defaults }: { context?: string;
           error={e.jobType}
         />
       </div>
-      <TextField {...f} name="name" label="Your name" required autoComplete="name" error={e.name} />
-      <TextField {...f} name="phone" label="Mobile number" required type="tel" inputMode="tel" autoComplete="tel" maxLength={16} placeholder="10-digit number" error={e.phone} />
-      <TextField {...f} name="area" label="Your area" required autoComplete="address-level2" placeholder="e.g. Bandra West" error={e.area} />
-      <TextField
-        {...f}
-        name="jobSize"
-        label="Job size (approx)"
-        placeholder={(job && JOB_SIZE_HINTS[job]) || DEFAULT_JOB_SIZE_HINT}
-        error={e.jobSize}
-      />
-      <ChoiceChips {...f} name="when" label="When?" options={WHEN_CHOICES} className="sm:col-span-2" error={e.when} />
-      <TextareaField
-        {...f}
-        name="details"
-        label="Anything else?"
-        rows={3}
-        maxLength={500}
-        placeholder="What needs to go, floor, lift, by which date…"
-        className="sm:col-span-2"
-        error={e.details}
-      />
+      <TextField {...f} name="phone" label="Mobile number" required type="tel" inputMode="tel" autoComplete="tel" maxLength={16} placeholder="10-digit number" className="sm:col-span-2" error={e.phone} />
+      <details className="sm:col-span-2 rounded-sm border border-rule bg-paper/60 p-4">
+        <summary className="cursor-pointer text-sm font-semibold text-ink">Add more details (optional)</summary>
+        <div className="mt-4 grid gap-5 sm:grid-cols-2">
+          <TextField {...f} name="name" label="Your name" autoComplete="name" error={e.name} />
+          <TextField {...f} name="area" label="Your area" autoComplete="address-level2" placeholder="e.g. Bandra West" error={e.area} />
+          <TextField
+            {...f}
+            name="jobSize"
+            label="Job size (approx)"
+            placeholder={(job && JOB_SIZE_HINTS[job]) || DEFAULT_JOB_SIZE_HINT}
+            className="sm:col-span-2"
+            error={e.jobSize}
+          />
+          <ChoiceChips {...f} name="when" label="When?" options={WHEN_CHOICES} className="sm:col-span-2" error={e.when} />
+          <TextareaField
+            {...f}
+            name="details"
+            label="Anything else?"
+            rows={3}
+            maxLength={500}
+            placeholder="What needs to go, floor, lift, by which date…"
+            className="sm:col-span-2"
+            error={e.details}
+          />
+        </div>
+      </details>
     </FormShell>
   );
 }

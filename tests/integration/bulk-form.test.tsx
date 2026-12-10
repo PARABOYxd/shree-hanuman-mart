@@ -46,8 +46,8 @@ describe("BulkScrapForm (simple)", () => {
 
     expect(screen.getByRole("alert")).toHaveTextContent(/fields need attention/i);
     expect(screen.getByText("Tap at least one thing you want to sell.")).toBeInTheDocument();
-    expect(screen.getByText("Please write your name.")).toBeInTheDocument();
-    expect(screen.getByLabelText(/your name/i)).toHaveAttribute("aria-invalid", "true");
+    expect(screen.getByText("Please write your mobile number.")).toBeInTheDocument();
+    expect(screen.getByLabelText(/mobile number/i)).toHaveAttribute("aria-invalid", "true");
     expect(open).not.toHaveBeenCalled();
     expect(push).not.toHaveBeenCalled();
   });

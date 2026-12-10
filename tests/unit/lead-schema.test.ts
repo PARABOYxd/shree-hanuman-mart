@@ -21,10 +21,10 @@ describe("bulkScrapSchema (simple sell-scrap form)", () => {
     const r = validate(bulkScrapSchema, { name: "", phone: "", scrapTypes: [], area: "" });
     expect(r.success).toBe(false);
     if (!r.success) {
-      expect(r.errors.name).toBe("Please write your name.");
+      expect(r.errors.name).toBeUndefined();
       expect(r.errors.phone).toBe("Please write your mobile number.");
       expect(r.errors.scrapTypes).toBe("Tap at least one thing you want to sell.");
-      expect(r.errors.area).toMatch(/write your area/);
+      expect(r.errors.area).toBeUndefined();
     }
   });
 

@@ -26,6 +26,7 @@ export const metadata: Metadata = buildMetadata({
     "Dismantling contractor in Mumbai for hotels, offices, flats, bungalows and old windows. Our own labour, no civil work, and the scrap bought or set against the labour.",
   path,
   image: images.mumbaiHotelRoom,
+  noindex: true,
 });
 
 const steps = [

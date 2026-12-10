@@ -6,6 +6,9 @@
  * text) in event parameters. Only categorical values are allowed.
  */
 export type AnalyticsEvent =
+  | "generate_lead"
+  | "click_call"
+  | "click_whatsapp"
   | "phone_click"
   | "whatsapp_click"
   | "enquiry_form_start"

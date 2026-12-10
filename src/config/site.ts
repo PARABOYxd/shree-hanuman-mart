@@ -230,3 +230,11 @@ export function socialEntries(): { key: keyof typeof SOCIAL_LABELS; label: strin
     .filter((e): e is [keyof typeof SOCIAL_LABELS, string] => Boolean(e[1]))
     .map(([key, url]) => ({ key, label: SOCIAL_LABELS[key], url }));
 }
+
+/** Business directory listings emitted in RecyclingCenter sameAs and the footer. */
+export const directoryLinks: { label: string; url: string }[] = [
+  { label: "IndiaMART", url: "https://www.indiamart.com/shree-hanuman-metal-paper-mart/" },
+  // { label: "Justdial", url: "JUSTDIAL_LINK" },
+  // { label: "Sulekha", url: "SULEKHA_LINK" },
+  // { label: "TradeIndia", url: "TRADEINDIA_LINK" },
+];

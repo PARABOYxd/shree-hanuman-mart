@@ -22,6 +22,9 @@ export function HeroSection() {
           <h1 id="hero-title" className="text-[2.35rem] font-extrabold leading-[1.05] sm:text-5xl lg:text-[3.6rem]">
             Bulk scrap dealer &amp; clearance services in Mumbai
           </h1>
+          <p className="mt-3 text-sm font-medium tracking-wide text-paper/75">
+            Since 1998 · Free pickup · Mahim (W), Mumbai
+          </p>
           <p className="mt-6 max-w-xl text-lg leading-relaxed text-paper/80 sm:text-xl">
             From industrial scrap and godown clearance to office, hotel and flat dismantling, Shree Hanuman Mart has been buying
             scrap from its Mahim shop since 1998. Send photos for a quote.
@@ -47,6 +50,7 @@ export function HeroSection() {
             alt={img.alt}
             width={img.width}
             height={img.height}
+            priority
             loading="eager"
             sizes="(min-width: 1280px) 600px, (min-width: 1024px) 48vw, 100vw"
             className="aspect-[4/3] w-full rounded-sm bg-forest-soft object-cover"

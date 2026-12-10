@@ -21,7 +21,7 @@ export function RatesStrip() {
       <Container className="py-6">
         <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
           <h2 id="rates-strip-title" className="text-sm font-semibold uppercase tracking-[0.14em] text-forest">
-            Scrap rates today · {formatPostDate(rates.updatedAt)}
+            Rates updated · {formatPostDate(rates.updatedAt)}
           </h2>
           <Link href="/scrap-rates" className="inline-flex items-center gap-1.5 text-sm font-semibold text-accent-strong hover:underline">
             All rates <ArrowRight className="size-4" aria-hidden="true" />
