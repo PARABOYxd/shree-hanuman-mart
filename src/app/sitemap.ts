@@ -34,6 +34,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     entry("/materials", 0.8),
     entry("/about", 0.5),
     entry("/contact", 0.6),
+    entry("/bulk-scrap", 0.8),
     entry("/faq", 0.5),
     entry("/blog", 0.5),
     entry("/privacy-policy", 0.2, undefined),
@@ -49,13 +50,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   return [
     ...core,
-    ...getPublishedServices().map((s) => entry(`/services/${s.slug}`, 0.8)),
+    // Pages that canonicalise elsewhere stay out of the sitemap.
+    ...getPublishedServices()
+      .filter((s) => !s.canonicalPath)
+      .map((s) => entry(`/services/${s.slug}`, 0.8)),
     ...getPublishedMaterials().map((m) => entry(`/materials/${m.slug}`, 0.7)),
     ...langPages.map((p) => entry(langPath(p), p.slug ? 0.7 : 0.8)),
     ...getPublishedPosts().map((p) => entry(`/blog/${p.slug}`, 0.5, p.updatedAt ?? p.publishedAt)),
     ...cities.map((c) => entry(pseoPaths.city(c.slug), 0.9)),
     // Core areas (featured) are the top local priority.
     ...getPublishedLocalities().map((l) => entry(pseoPaths.locality(l.citySlug, l.slug), l.featured ? 0.9 : 0.6)),
-    ...getPublishedLocationServices().map((e) => entry(pseoPaths.cityService(e.citySlug, e.serviceSlug), 0.6)),
+    ...getPublishedLocationServices()
+      .filter((e) => !e.canonicalPath)
+      .map((e) => entry(pseoPaths.cityService(e.citySlug, e.serviceSlug), 0.6)),
   ];
 }

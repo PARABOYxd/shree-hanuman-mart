@@ -22,6 +22,8 @@ export type FormKind = "bulk" | "property";
 export type Service = {
   slug: string;
   name: string;
+  /** Canonical URL when another page covers the same intent; the page is then left out of the sitemap. */
+  canonicalPath?: string;
   group: "buying" | "clearance" | "dismantling";
   /** One-line summary used in cards, listings and menus. */
   summary: string;

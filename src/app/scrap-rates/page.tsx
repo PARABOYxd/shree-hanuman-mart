@@ -16,9 +16,21 @@ import { Container } from "@/components/shared/Container";
 export function generateMetadata(): Metadata {
   const rates = getPublishedRates();
   if (!rates) return { title: "Page not found", robots: { index: false } };
+  const quoted = [
+    ["copper", "copper-scrap"],
+    ["iron", "iron-scrap"],
+    ["raddi", "paper-scrap"],
+  ]
+    .map(([label, slug]) => {
+      const r = rates.items.find((i) => i.materialSlug === slug);
+      return r && `${label} ${formatInr(r.min)}–${formatInr(r.max)}/${r.unit}`;
+    })
+    .filter(Boolean)
+    .join(", ");
   return buildMetadata({
-    title: "Scrap Rate Today in Mumbai — Copper, Brass, Loha, Raddi",
-    description: `Indicative Mumbai scrap rates (${formatPostDate(rates.updatedAt)}): loha/lokhand, copper (tamba), brass (pital), aluminium, raddi & plastic. Quote on WhatsApp.`,
+    title: "Scrap Rates Today in Mumbai – Copper, Iron, Raddi Price per Kg | Shree Hanuman Mart",
+    absoluteTitle: true,
+    description: `Mumbai scrap rates (${formatPostDate(rates.updatedAt)}): ${quoted}. Free pickup — send photos on WhatsApp for an exact quote.`,
     path: "/scrap-rates",
   });
 }

@@ -63,4 +63,6 @@ export type LocationService = {
   seoTitle: string;
   seoDescription: string;
   faqs?: Faq[];
+  /** Canonical URL when another page covers the same intent; the page is then left out of the sitemap. */
+  canonicalPath?: string;
 };

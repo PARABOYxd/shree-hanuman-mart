@@ -70,6 +70,7 @@ export const mumbaiServices: LocationService[] = [
   }),
   svc({
     serviceSlug: "industrial-scrap-buying",
+    canonicalPath: "/services/industrial-scrap-buying",
     seoTitle: "Industrial Scrap Buyers in Mumbai — MIDC, LBS Marg, Charkop",
     seoDescription:
       "Industrial scrap buyers for Mumbai units — Andheri MIDC, Marol, Saki Naka, LBS Marg, Charkop, Mahul. Offcuts, turnings, rejects, machinery. Regular pickups.",
@@ -83,6 +84,7 @@ export const mumbaiServices: LocationService[] = [
   }),
   svc({
     serviceSlug: "office-scrap-clearance",
+    canonicalPath: "/services/office-scrap-clearance",
     seoTitle: "Office Scrap Clearance in Mumbai — Furniture, AC, Cabling",
     seoDescription:
       "Office clearance across Mumbai — Nariman Point, Lower Parel, Worli, BKC, Andheri, Powai. Workstations, almirahs, partitions, AC and cabling removed and bought.",
@@ -96,6 +98,7 @@ export const mumbaiServices: LocationService[] = [
   }),
   svc({
     serviceSlug: "shop-clearance",
+    canonicalPath: "/services/shop-clearance",
     seoTitle: "Shop Clearance in Mumbai — Fixtures, Racks and Old Stock",
     seoDescription:
       "Shop and showroom clearance across Mumbai — Dadar, Crawford Market, Linking Road, Ghatkopar and more. Racks, counters, fixtures and old stock cleared and bought.",
@@ -109,6 +112,7 @@ export const mumbaiServices: LocationService[] = [
   }),
   svc({
     serviceSlug: "property-clearance",
+    canonicalPath: "/services/property-clearance",
     seoTitle: "Flat & Building Clearance in Mumbai Before Redevelopment",
     seoDescription:
       "Complete flat, bungalow and building clearance in Mumbai before sale, new tenancy or redevelopment. Furniture, appliances, raddi and metal fixtures bought.",
@@ -135,6 +139,7 @@ export const mumbaiServices: LocationService[] = [
   }),
   svc({
     serviceSlug: "old-machinery-buying",
+    canonicalPath: "/services/old-machinery-buying",
     seoTitle: "Old Machinery Buyers in Mumbai — Sell Disused Machines",
     seoDescription:
       "Sell old or non-working machines in Mumbai — lathes, presses, compressors, generators, printing and packaging machines from units in MIDC, LBS Marg, Charkop.",
@@ -148,6 +153,7 @@ export const mumbaiServices: LocationService[] = [
   }),
   svc({
     serviceSlug: "godown-clearance",
+    canonicalPath: "/services/godown-clearance",
     seoTitle: "Godown Clearance in Mumbai — Old Stock, Cartons, Racks",
     seoDescription:
       "Godown and loft clearance across Mumbai — Masjid Bunder, Dadar, Sewri, Wadala, Kurla, Dahisar. Old stock, cartons, racks and scrap cleared and bought.",

@@ -45,7 +45,7 @@ export async function generateMetadata({ params }: PageProps<"/service-areas/[ci
   return buildMetadata({
     title: entry.seoTitle,
     description: entry.seoDescription,
-    path: pseoPaths.cityService(city, slug),
+    path: entry.canonicalPath ?? pseoPaths.cityService(city, slug),
     image: getService(slug)?.image,
   });
 }

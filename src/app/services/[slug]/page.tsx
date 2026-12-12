@@ -18,7 +18,7 @@ export async function generateMetadata({ params }: PageProps<"/services/[slug]">
   return buildMetadata({
     title: service.metaTitle,
     description: service.metaDescription,
-    path: `/services/${service.slug}`,
+    path: service.canonicalPath ?? `/services/${service.slug}`,
     image: service.image,
     languages: languagesForEnPath(`/services/${service.slug}`),
   });

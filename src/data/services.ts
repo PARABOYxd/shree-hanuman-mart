@@ -67,6 +67,7 @@ export const services: Service[] = [
   {
     slug: "bulk-scrap-buying",
     name: "Bulk Scrap Buying",
+    canonicalPath: "/bulk-scrap",
     group: "buying",
     summary: "Sell accumulated scrap by the tonne or truckload — metal, paper, plastic and mixed loads.",
     metaTitle: "Bulk Scrap Buyers in Mumbai — By the Tonne or Truckload",
