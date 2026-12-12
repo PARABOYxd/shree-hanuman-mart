@@ -54,7 +54,9 @@ describe("sitemap and robots", () => {
     expect(urls).toContain(`${getSiteUrl()}/service-areas/mumbai`);
     expect(urls).toContain(`${getSiteUrl()}/service-areas/mumbai/bandra`);
     expect(urls).toContain(`${getSiteUrl()}/service-areas/mumbai/andheri-east`);
-    expect(urls).toContain(`${getSiteUrl()}/service-areas/mumbai/office-scrap-clearance`);
+    expect(urls).toContain(`${getSiteUrl()}/service-areas/mumbai/construction-scrap-clearance`);
+    expect(urls).not.toContain(`${getSiteUrl()}/service-areas/mumbai/office-scrap-clearance`);
+    expect(urls).not.toContain(`${getSiteUrl()}/services/bulk-scrap-buying`);
     expect(urls.some((u) => u.includes("/scrap-buyers/"))).toBe(false);
     expect(urls.some((u) => /\/service-areas\/[^/]+\/[^/]+\/[^/]+$/.test(u))).toBe(false);
     expect(new Set(urls).size).toBe(urls.length);

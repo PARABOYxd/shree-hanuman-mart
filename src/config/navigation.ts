@@ -69,7 +69,7 @@ export function footerNav(): { heading: string; links: NavLink[] }[] {
         { label: "About", href: "/about" },
         { label: "Bulk scrap enquiry", href: "/bulk-scrap" },
         ...(getPublishedRates() ? [{ label: "Scrap rates today", href: "/scrap-rates" }] : []),
-        { label: "Property clearance", href: "/property-clearance" },
+        { label: "Property clearance", href: "/services/property-clearance" },
         { label: "Service areas", href: "/service-areas" },
         { label: "FAQ", href: "/faq" },
         { label: "Blog", href: "/blog" },

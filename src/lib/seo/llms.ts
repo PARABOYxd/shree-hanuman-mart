@@ -46,7 +46,7 @@ export function buildLlmsTxt(): string {
 
   lines.push("## Get a quote", "");
   lines.push(link("Sell scrap (bulk scrap enquiry)", "/bulk-scrap#quote"));
-  lines.push(link("Clear a room, flat, office, shop, godown or factory", "/property-clearance#quote"));
+  lines.push(link("Clear a room, flat, office, shop, godown or factory", "/services/property-clearance#quote"));
   lines.push(link("Dismantle a hotel, office, flat or bungalow interior, or remove old windows", "/dismantling"));
   lines.push(link("Contact, address and map", "/contact"));
   lines.push("");

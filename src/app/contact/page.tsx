@@ -154,7 +154,7 @@ export default function ContactPage() {
               <ButtonLink href="/bulk-scrap#quote" variant="primary">
                 Bulk scrap quotation
               </ButtonLink>
-              <ButtonLink href="/property-clearance#quote" variant="outline">
+              <ButtonLink href="/services/property-clearance#quote" variant="outline">
                 Clearance quotation
               </ButtonLink>
             </div>
