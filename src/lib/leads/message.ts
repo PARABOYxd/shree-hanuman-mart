@@ -60,10 +60,32 @@ function compose(title: string, lines: Line[], meta: LeadMeta, closing: string):
   return `Hello ${siteConfig.name}, ${title}\n\n${body}\n\n${closing}\n\n${footer}`;
 }
 
+const HIGH_VALUE_SCRAP = new Set(["copper", "machinery", "electronics", "battery"]);
+const BULK_QUANTITY_RE = /\b(ton|tonne|tonnes|mt|tempo|truck|lorry|container|load|lots?|bulk)\b|\b([5-9]\d{2,}|\d{4,})\s*(kg|kgs)?\b/i;
+const HIGH_VALUE_JOBS = new Set(["redevelopment", "office", "godown", "dismantling", "bulk-scrap"]);
+const LARGE_JOB_SIZE_RE = /\b(sq\s?ft|sqft|flats?|floors?|building|warehouse|factory|hotel|ton|tonne|tonnes|tempo)\b/i;
+
+/** Classify bulk enquiries so high-ticket B2B/heavy loads stand out immediately in WhatsApp. */
+export function bulkLeadPriority(d: BulkScrapLead): "HIGH-VALUE BULK" | "STANDARD PICKUP" {
+  const hasHighValueScrap = d.scrapTypes.some((t) => HIGH_VALUE_SCRAP.has(t));
+  const hasHeavyQty = Boolean(d.quantity && BULK_QUANTITY_RE.test(d.quantity));
+  if (hasHighValueScrap || hasHeavyQty || d.scrapTypes.length >= 3) return "HIGH-VALUE BULK";
+  return "STANDARD PICKUP";
+}
+
+/** Classify clearance enquiries so commercial, society and dismantling jobs stand out in WhatsApp. */
+export function clearanceLeadPriority(d: PropertyClearanceLead): "HIGH-VALUE CLEARANCE" | "STANDARD CLEARANCE" {
+  if (HIGH_VALUE_JOBS.has(d.jobType) || Boolean(d.jobSize && LARGE_JOB_SIZE_RE.test(d.jobSize))) {
+    return "HIGH-VALUE CLEARANCE";
+  }
+  return "STANDARD CLEARANCE";
+}
+
 export function bulkScrapMessage(d: BulkScrapLead, meta: LeadMeta): string {
   return compose(
     "I want to sell scrap.",
     [
+      ["Priority", bulkLeadPriority(d)],
       ["Name", d.name],
       ["Mobile", d.phone],
       ["Scrap", d.scrapTypes.map((t) => labelFor(SCRAP_CHOICES, t)).join(", ")],
@@ -80,6 +102,7 @@ export function propertyClearanceMessage(d: PropertyClearanceLead, meta: LeadMet
   return compose(
     `I need a quote for: ${labelFor(JOB_TYPES, d.jobType)}.`,
     [
+      ["Priority", clearanceLeadPriority(d)],
       ["Name", d.name],
       ["Mobile", d.phone],
       ["Job type", labelFor(JOB_TYPES, d.jobType)],

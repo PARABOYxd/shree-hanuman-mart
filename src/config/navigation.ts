@@ -11,6 +11,7 @@ export const primaryNav: NavLink[] = [
   { label: "Materials We Buy", href: "/materials" },
   ...(getPublishedRates() ? [{ label: "Rates", href: "/scrap-rates" }] : []),
   { label: "Bulk Scrap", href: "/bulk-scrap" },
+  { label: "Partners", href: "/partners" },
   { label: "Contact", href: "/contact" },
 ];
 
@@ -68,6 +69,7 @@ export function footerNav(): { heading: string; links: NavLink[] }[] {
       links: [
         { label: "About", href: "/about" },
         { label: "Bulk scrap enquiry", href: "/bulk-scrap" },
+        { label: "Contractors & societies", href: "/partners" },
         ...(getPublishedRates() ? [{ label: "Scrap rates today", href: "/scrap-rates" }] : []),
         { label: "Property clearance", href: "/services/property-clearance" },
         { label: "Service areas", href: "/service-areas" },

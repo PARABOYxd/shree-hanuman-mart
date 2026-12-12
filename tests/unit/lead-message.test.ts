@@ -1,7 +1,9 @@
 import { describe, expect, it } from "vitest";
 import { siteConfig } from "@/config/site";
 import {
+  bulkLeadPriority,
   bulkScrapMessage,
+  clearanceLeadPriority,
   generateReference,
   propertyClearanceMessage,
   whatsappIntro,
@@ -36,6 +38,7 @@ describe("bulkScrapMessage", () => {
 
   it("includes labelled fields, reference, source page and campaign", () => {
     expect(msg).toContain(`Hello ${siteConfig.name}, I want to sell scrap.`);
+    expect(msg).toContain("*Priority:* HIGH-VALUE BULK");
     expect(msg).toContain("*Name:* Ravi Kumar");
     expect(msg).toContain("*Mobile:* 9876543210");
     expect(msg).toContain("*Scrap:* Copper / Brass, Raddi / Paper / Carton");
@@ -58,6 +61,7 @@ describe("propertyClearanceMessage", () => {
       { reference: "SHM-1", sourcePage: "/property-clearance" },
     );
     expect(msg).toContain("I need a quote for: Godown / warehouse clearance.");
+    expect(msg).toContain("*Priority:* HIGH-VALUE CLEARANCE");
     expect(msg).toContain("*Job type:* Godown / warehouse clearance");
     expect(msg).toContain("*Job size:* 3,000 sq ft");
     expect(msg).toContain("*When:* Within a week");
@@ -69,9 +73,20 @@ describe("propertyClearanceMessage", () => {
       { name: "Asha", phone: "9876543210", jobType: "window-removal", area: "Dadar" },
       { reference: "SHM-1", sourcePage: "/" },
     );
+    expect(msg).toContain("*Priority:* STANDARD CLEARANCE");
     expect(msg).toContain("*Job type:* Window removal");
     expect(msg).not.toContain("*Job size:*");
     expect(msg).not.toContain("*When:*");
+  });
+});
+
+describe("lead priority classification", () => {
+  it("flags bulk, high-value scrap and commercial/society clearances", () => {
+    expect(bulkLeadPriority({ phone: "9876543210", scrapTypes: ["raddi"], quantity: "30 kg" })).toBe("STANDARD PICKUP");
+    expect(bulkLeadPriority({ phone: "9876543210", scrapTypes: ["iron"], quantity: "2 tempo" })).toBe("HIGH-VALUE BULK");
+    expect(bulkLeadPriority({ phone: "9876543210", scrapTypes: ["copper"] })).toBe("HIGH-VALUE BULK");
+    expect(clearanceLeadPriority({ phone: "9876543210", jobType: "flat", jobSize: "2BHK" })).toBe("STANDARD CLEARANCE");
+    expect(clearanceLeadPriority({ phone: "9876543210", jobType: "redevelopment" })).toBe("HIGH-VALUE CLEARANCE");
   });
 });
 

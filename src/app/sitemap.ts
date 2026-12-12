@@ -35,6 +35,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     entry("/about", 0.5),
     entry("/contact", 0.6),
     entry("/bulk-scrap", 0.8),
+    entry("/partners", 0.8),
     entry("/faq", 0.5),
     entry("/blog", 0.5),
     entry("/privacy-policy", 0.2, undefined),

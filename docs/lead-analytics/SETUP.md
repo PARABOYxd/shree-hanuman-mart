@@ -91,3 +91,15 @@ Clearance form ab 3 nayi cheezein bhejta hai: Job type, Job size, When. Ye Leads
 3. **Deploy → Manage deployments → Edit → Version: New version → Deploy.** URL same rahega.
 
 Jab tak ye nahi karte, leads purane jaise hi aate rahenge — bas naye 3 column khaali rahenge.
+
+---
+
+## Update 2 (Follow-up Tab + Area/Item Revenue Tracker)
+
+`apps-script.gs` mein ab do naye kaam ke features add kiye gaye hain:
+
+1. **`Follow-up` tab:** Har wo lead jiska `Status` abhi `New`, `Called`, ya `Quoted` hai, apne aap yahan dikhega — saath mein `Pending Age` (`Today` / `DUE (24h+)` / `OVERDUE (48h+)`) aur **1-click `Open WhatsApp`** link (tap karte hi follow-up message typed khulega).
+2. **`Summary` tab upgrade:** Ab `PROFIT BY AREA` aur `PROFIT BY ITEM` mein **Leads + Revenue ₹** dono dikhte hain, plus `Open follow-ups` count.
+3. **Optional Daily Email Follow-up Digest:** Agar `NOTIFY_EMAIL` mein apna Gmail daal dein aur Apps Script mein **Triggers (clock icon) → Add Trigger → `sendDailyFollowupDigest` → Time-driven → Day timer → 9am–10am** set kar dein, toh har subah 24+ ghante pending leads ka email + 1-click WhatsApp link aa jayega.
+
+Purani Sheet update karne ke liye upar wale 3 steps repeat karein (naya `apps-script.gs` paste → `setup` ek baar Run → **Deploy → Manage deployments → Edit → New version → Deploy**).

@@ -53,12 +53,14 @@ export function Header() {
                           </ul>
                         </div>
                       ))}
-                      <Link
-                        href="/services"
-                        className="col-span-3 border-t border-rule pt-4 text-sm font-semibold text-accent-strong hover:underline"
-                      >
-                        View all services
-                      </Link>
+                      <div className="col-span-3 flex items-center justify-between border-t border-rule pt-4 text-sm font-semibold">
+                        <Link href="/services" className="text-accent-strong hover:underline">
+                          View all services
+                        </Link>
+                        <Link href="/partners" className="text-forest hover:text-accent-strong hover:underline">
+                          B2B partners (Contractors &amp; societies)
+                        </Link>
+                      </div>
                     </div>
                   </div>
                 </li>
