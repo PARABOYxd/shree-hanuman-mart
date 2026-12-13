@@ -410,4 +410,76 @@ export const mumbaiPosts: BlogPost[] = [
       { type: "p", text: "Shree Hanuman Mart has bought scrap from its shop in Mahim (West) since 1998 and collects across Mumbai, with free pickup on order. Send photos on WhatsApp to get today's price for your lot." },
     ],
   },
+  {
+    slug: "old-aluminium-window-grill-removal-mumbai",
+    title: "Old aluminium window and MS grill removal in Mumbai: what to know",
+    description:
+      "Replacing sliding windows or clearing a redevelopment flat in Mumbai? How old aluminium window and MS grill removal, glass disposal and scrap payment work.",
+    excerpt:
+      "Upgrading to new uPVC or soundproof windows, or clearing a building for redevelopment? Do not hand old aluminium frames and MS grills away for nothing.",
+    publishedAt: "2026-12-13",
+    image: images.mumbaiLivingRoom,
+    relatedServices: ["old-window-removal", "redevelopment-clearance", "home-dismantling"],
+    relatedMaterials: ["aluminium-scrap", "iron-scrap", "steel-scrap"],
+    published: true,
+    takeaways: [
+      "Old aluminium sliding windows and MS grills have real metal value — they should be weighed and paid for, not thrown away as debris.",
+      "Tell your removal team up front whether you need only the shutters out or the full outer frame removed for a new window.",
+      "Glass is taken away along with the frames so you are not left disposing of broken panes separately.",
+      "Window-removal teams take out frames and grills cleanly; any masonry, plaster or sill patch work is done by a mason.",
+      "Good intact aluminium windows can be taken out carefully rather than cut up, and are sold on as used windows.",
+    ],
+    body: [
+      {
+        type: "p",
+        text: "Short answer: whether you are upgrading a Mumbai flat to new uPVC or acoustic sliding windows, or your housing society is vacating before redevelopment, old aluminium sliding windows and MS safety grills carry real metal scrap value. A dedicated window-removal team takes out the shutters, tracks, full frames, grills and glass cleanly on any floor, weighs the metal in front of you and pays on the spot.",
+      },
+      { type: "h2", text: "Why old windows and grills are worth keeping separate from rubble" },
+      {
+        type: "p",
+        text: "During flat renovations and pre-demolition clearances across Mumbai, old windows often get lumped in with broken tiles and wall debris. When a civil contractor hauls everything away together, you usually pay for debris carting and lose the value of the metal inside.",
+      },
+      {
+        type: "ul",
+        items: [
+          "Aluminium sliding windows: shutters, outer tracks and frames are non-ferrous metal and are valued noticeably higher than ordinary iron.",
+          "MS window, box and balcony grills: mild steel adds significant weight across a two- or three-bedroom flat.",
+          "Intact usable windows: standard-size aluminium windows removed without bending can be kept aside as used windows rather than crushed as scrap.",
+        ],
+      },
+      { type: "h2", text: "Shutter removal vs full-frame removal" },
+      {
+        type: "p",
+        text: "Before work starts, confirm what your new window fabricator needs. If a new system window or uPVC frame is going into the opening, the full outer aluminium frame and tracks have to come out so the masonry opening is ready. In other jobs, only the sliding shutters or specific grills need to be removed.",
+      },
+      {
+        type: "p",
+        text: "Saying this clearly when you send photos helps the team bring the right tools and plan the time properly — especially on upper floors.",
+      },
+      { type: "h2", text: "What happens to the window glass and plaster?" },
+      {
+        type: "ul",
+        items: [
+          "Glass removal included: glass panes are taken down safely and carried away along with the frames, so sharp panes are not left on your landing or society compound.",
+          "No civil or patch work: a scrap and window-removal team removes the metal frames and grills; if the wall sill or plaster around the frame needs repair before the new window goes in, your mason handles that step.",
+          "High floors and narrow lifts: work can be done on any floor, provided you share the floor number, lift size and building working hours in advance.",
+        ],
+      },
+      { type: "h2", text: "Timing window removal during a renovation or society redevelopment" },
+      {
+        type: "ol",
+        items: [
+          "For flat renovations: coordinate the removal date with your new window fabricator so openings are not left exposed to rain or pigeons for long.",
+          "Check society rules first: take permission from your housing society office for exterior or facade work, noisy hours and lift use.",
+          "Clear around the windows: move curtains, sofas, beds and AC units near the sill out of the way before the team arrives.",
+          "For redevelopment buildings: check with your society committee and developer who owns the flat grills, corridor grills and terrace metal before selling fixtures.",
+        ],
+      },
+      { type: "h2", text: "How to get a quote for window and grill removal in Mumbai" },
+      {
+        type: "p",
+        text: "Take clear photos of each window and grill from inside the room, count how many windows and balcony grills need to come out, and note your floor, lift access and area. Send the photos on WhatsApp before the work begins — most single-flat window removals finish in a day, with the metal weighed in front of you on a digital scale and paid on the spot.",
+      },
+    ],
+  },
 ];
