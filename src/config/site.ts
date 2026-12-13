@@ -234,7 +234,7 @@ export function socialEntries(): { key: keyof typeof SOCIAL_LABELS; label: strin
 /** Business directory listings emitted in RecyclingCenter sameAs and the footer. */
 export const directoryLinks: { label: string; url: string }[] = [
   { label: "IndiaMART", url: "https://www.indiamart.com/shree-hanuman-metal-paper-mart/" },
-  // { label: "Justdial", url: "JUSTDIAL_LINK" },
-  // { label: "Sulekha", url: "SULEKHA_LINK" },
+  { label: "Justdial", url: "https://www.justdial.com/Mumbai/Shree-Hanuman-Mart-Near-Mahim-Station-Mahim/022PXX22-XX22-261210220903-Y9Z1_BZDET" },
+  { label: "Sulekha", url: "https://www.sulekha.com/hanuman-metal-paper-mart-mahim-mumbai-contact-address" },
   // { label: "TradeIndia", url: "TRADEINDIA_LINK" },
 ];
