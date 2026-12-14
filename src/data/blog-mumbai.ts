@@ -11,8 +11,9 @@ export const mumbaiPosts: BlogPost[] = [
   {
     slug: "raddi-ka-bhav-kaise-tay-hota-hai",
     title: "Raddi ka bhav kaise tay hota hai? Raddi bechne se pehle ye baatein jaan lo",
+    metaTitle: "Raddi ka bhav kaise tay hota hai? Bechne se pehle jaan lo",
     description:
-      "Raddi ka rate har jagah alag kyun hota hai? Newspaper, kitaab, carton aur office files ki raddi ka bhav kin cheezon par depend karta hai — Mumbai ke liye simple guide.",
+      "Raddi ka rate har jagah alag kyun hota hai? Newspaper, kitaab, carton aur office files ki raddi ka bhav kin cheezon par depend karta hai — Mumbai guide.",
     excerpt: "Newspaper, carton aur office files — sab raddi hai, par sabka bhav alag hota hai. Kyun? Yahan samjho.",
     publishedAt: "2026-11-30",
     image: images.paperBales,
@@ -39,6 +40,7 @@ export const mumbaiPosts: BlogPost[] = [
   {
     slug: "purana-ac-fridge-washing-machine-kahan-bechein",
     title: "Purana AC, fridge, washing machine kahan bechein? Mumbai ke liye guide",
+    metaTitle: "Purana AC, fridge, washing machine kahan bechein? Mumbai",
     description:
       "Purane AC, fridge aur washing machine ka kya karein — bechein, exchange karein ya scrap mein dein? E-waste rules aur valuation ki simple jaankari.",
     excerpt: "Bade appliances sirf bhangar nahi hain — inke liye kuch rules bhi hain. Bechne se pehle yeh padho.",
@@ -64,6 +66,7 @@ export const mumbaiPosts: BlogPost[] = [
   {
     slug: "tamba-aur-pital-mein-fark",
     title: "Tamba aur pital mein fark kaise pehchanein? (Copper vs brass scrap)",
+    metaTitle: "Tamba aur pital mein fark kaise pehchanein? Copper vs brass",
     description:
       "Tamba (copper) aur pital (brass) scrap ko pehchanne ka aasaan tareeka — rang, magnet test aur kahan milta hai. Alag rakhne se bhav behtar milta hai.",
     excerpt: "Dono non-magnetic, dono qeemti — par bhav alag. Ghar baithe pehchanne ka tareeka.",
@@ -285,6 +288,7 @@ export const mumbaiPosts: BlogPost[] = [
   {
     slug: "redevelopment-flat-clearance-checklist-mumbai",
     title: "Building going for redevelopment? How to clear your flat before handover",
+    metaTitle: "Redevelopment flat clearance checklist for Mumbai",
     description:
       "A practical checklist for Mumbai residents vacating for redevelopment: what to keep, what to sell, fixtures, timelines and clearing several flats together.",
     excerpt: "Decades of belongings, a developer's deadline and a temporary flat with half the space. Start here.",
@@ -379,6 +383,7 @@ export const mumbaiPosts: BlogPost[] = [
   {
     slug: "scrap-rate-today-mumbai",
     title: "Scrap rate today in Mumbai: how copper, iron, brass, aluminium and raddi are priced",
+    metaTitle: "Scrap rate today in Mumbai: copper, iron, brass, raddi",
     description:
       "How scrap rates in Mumbai are set each day for copper, brass, aluminium, iron and raddi, what changes your price, and how to get today's rate for your lot.",
     excerpt: "There is no single 'scrap rate today'. Here is how the price for your copper, iron or raddi is actually worked out.",

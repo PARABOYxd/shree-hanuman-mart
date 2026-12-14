@@ -4,7 +4,7 @@ import { buildLlmsTxt, businessSummary } from "@/lib/seo/llms";
 import { cityAnswer, localityAnswer, materialAnswer, serviceAnswer } from "@/lib/seo/answers";
 import { faqSchema, organizationSchema } from "@/lib/seo/schema";
 import { generalFaqs, homepageFaqs } from "@/data/faqs";
-import { getPublishedMaterials, getPublishedServices } from "@/lib/catalog";
+import { getPublishedMaterials, getPublishedServices, serviceHref } from "@/lib/catalog";
 import { getCity, getPublishedCities, getPublishedLocalities } from "@/lib/pseo";
 import { siteConfig } from "@/config/site";
 
@@ -36,7 +36,7 @@ describe("llms.txt", () => {
   });
 
   it("links every service, material and area page", () => {
-    for (const s of getPublishedServices()) expect(txt).toContain(`/services/${s.slug})`);
+    for (const s of getPublishedServices()) expect(txt).toContain(`${serviceHref(s)})`);
     for (const m of getPublishedMaterials()) expect(txt).toContain(`/materials/${m.slug})`);
     for (const l of getPublishedLocalities()) expect(txt).toContain(`/service-areas/${l.citySlug}/${l.slug})`);
   });

@@ -12,6 +12,7 @@ const generalPosts: BlogPost[] = [
   {
     slug: "how-to-sell-industrial-scrap-in-bulk",
     title: "How to sell industrial scrap in bulk without leaving money on the table",
+    metaTitle: "How to sell industrial scrap in bulk at the best price",
     description:
       "A practical guide for factory and plant owners: how to inventory, segregate and present industrial scrap so a bulk buyer can quote accurately.",
     excerpt:

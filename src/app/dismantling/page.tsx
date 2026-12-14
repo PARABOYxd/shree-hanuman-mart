@@ -5,7 +5,7 @@ import { ArrowRight } from "lucide-react";
 import { images } from "@/data/images";
 import { siteConfig } from "@/config/site";
 import { buildMetadata } from "@/lib/seo/metadata";
-import { servicesByGroup } from "@/lib/catalog";
+import { serviceHref, servicesByGroup } from "@/lib/catalog";
 import { Container } from "@/components/shared/Container";
 import { SectionHeading } from "@/components/shared/SectionHeading";
 import { PageHero } from "@/components/sections/PageHero";
@@ -23,10 +23,9 @@ const path = "/dismantling";
 export const metadata: Metadata = buildMetadata({
   title: "Dismantling Services in Mumbai — Hotel, Office, Flat, Bungalow",
   description:
-    "Dismantling contractor in Mumbai for hotels, offices, flats, bungalows and old windows. Our own labour, no civil work, and the scrap bought or set against the labour.",
+    "Dismantling contractor in Mumbai for hotels, offices, flats, bungalows and old windows. Our own labour, no civil work, scrap bought or set against labour.",
   path,
   image: images.mumbaiHotelRoom,
-  noindex: true,
 });
 
 const steps = [
@@ -99,7 +98,7 @@ export default function DismantlingPage() {
             {items.map((s) => (
               <li key={s.slug}>
                 <Link
-                  href={`/services/${s.slug}`}
+                  href={serviceHref(s)}
                   className="group flex h-full flex-col overflow-hidden rounded-sm border border-rule bg-paper transition-colors hover:border-accent"
                 >
                   <Image

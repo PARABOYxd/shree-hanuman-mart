@@ -1326,7 +1326,7 @@ export const services: Service[] = [
     summary: "A yearly agreement for businesses: agreed materials, pickup frequency and valuation basis for all the scrap you generate.",
     metaTitle: "Annual Scrap Contract for Factories, Offices and Retail",
     metaDescription:
-      "Put all your scrap under one annual contract — agreed materials, pickup schedule, valuation basis and paperwork. For factories, offices, retail chains and warehouses.",
+      "Put all your scrap under one annual contract — agreed materials, pickup schedule, valuation and paperwork. For factories, offices, retail chains and warehouses.",
     h1: "Annual scrap contracts for businesses",
     intro: [
       "Businesses that generate scrap all year round — factories, warehouses, retail chains, hospitals, hotels and large offices — often sell it informally, to whoever turns up. That makes it hard to track how much is sold, at what value, and whether it was handled properly.",

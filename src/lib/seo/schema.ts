@@ -1,7 +1,7 @@
 import { absoluteUrl, directoryLinks, getSiteUrl, mapsUrl, siteConfig } from "@/config/site";
 import type { BlogPost } from "@/types/blog";
 import type { Faq } from "@/types/catalog";
-import { getPublishedMaterials, getPublishedServices } from "@/lib/catalog";
+import { getPublishedMaterials, getPublishedServices, serviceHref } from "@/lib/catalog";
 import { featuredLocalities, getPublishedCities, localitiesInCity } from "@/lib/pseo";
 import type { Material, Service } from "@/types/catalog";
 import type { City } from "@/types/location";
@@ -74,7 +74,7 @@ export function organizationSchema(): JsonLd {
       name: "Scrap buying, clearance and dismantling services",
       itemListElement: getPublishedServices().map((s) => ({
         "@type": "Offer",
-        itemOffered: { "@type": "Service", name: s.name, url: absoluteUrl(`/services/${s.slug}`) },
+        itemOffered: { "@type": "Service", name: s.name, url: absoluteUrl(serviceHref(s)) },
       })),
     },
   };

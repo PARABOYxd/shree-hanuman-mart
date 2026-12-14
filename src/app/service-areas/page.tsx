@@ -8,8 +8,31 @@ import { PageHero } from "@/components/sections/PageHero";
 import { CTASection } from "@/components/sections/CTASection";
 import { Container } from "@/components/shared/Container";
 import { WhatsAppButton } from "@/components/shared/ContactButtons";
+import { FAQSection } from "@/components/sections/FAQSection";
+import type { Faq } from "@/types/catalog";
 
 const cities = getPublishedCities();
+
+const faqs: Faq[] = [
+  {
+    question: "Which area do you cover most often?",
+    answer:
+      "Lower Parel to Khar Road is our core area, close to the shop in Mahim (West): Prabhadevi, Dadar, Matunga, Mahim, Bandra and Khar.",
+  },
+  {
+    question: "Is there a minimum load outside the core area?",
+    answer: `Yes. Across the rest of Mumbai, and in Thane, Navi Mumbai and Bhiwandi, we collect loads worth ${siteConfig.minLoadOutsideCore} or more. Not sure your lot qualifies? Send photos and we will tell you.`,
+  },
+  {
+    question: "How soon can you reach my site?",
+    answer:
+      "The pickup date is fixed with you when you book, usually within a day or two. Pickup is free on order, and material is weighed on a digital scale in front of you and paid on the spot, in cash or by UPI.",
+  },
+  {
+    question: "My area is not listed. Can you still collect?",
+    answer: "Often, yes. Send your PIN code and a few photos on WhatsApp and we will confirm before you share anything else.",
+  },
+];
 
 export const metadata: Metadata = buildMetadata({
   title: "Service Areas — Where We Collect Scrap",
@@ -60,6 +83,7 @@ export default function ServiceAreasPage() {
           )}
         </Container>
       </section>
+      <FAQSection faqs={faqs} title="Coverage: common questions" />
       <CTASection />
     </>
   );

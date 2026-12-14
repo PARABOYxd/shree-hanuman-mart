@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { getPublishedMaterials, getService } from "@/lib/catalog";
 import { buildMetadata } from "@/lib/seo/metadata";
 import { serviceSchema } from "@/lib/seo/schema";
-import { featuredLocalities, getCity, getPublishedCities, localitiesByZone, pseoPaths, servicesInCity } from "@/lib/pseo";
+import { featuredLocalities, getCity, getPublishedCities, localitiesByZone, locationServiceHref, pseoPaths, servicesInCity } from "@/lib/pseo";
 import { ServicesSection } from "@/components/sections/ServicesSection";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { PageHero } from "@/components/sections/PageHero";
@@ -133,7 +133,7 @@ export default async function CityPage({ params }: PageProps<"/service-areas/[ci
               <ul className="mt-5 border-b border-rule">
                 {services.map((e) => (
                   <li key={e.serviceSlug} className="border-t border-rule">
-                    <Link href={pseoPaths.cityService(city.slug, e.serviceSlug)} className="block py-3.5 font-semibold text-ink hover:text-accent-strong">
+                    <Link href={locationServiceHref(e)} className="block py-3.5 font-semibold text-ink hover:text-accent-strong">
                       {getService(e.serviceSlug)?.name} in {city.name}
                     </Link>
                   </li>

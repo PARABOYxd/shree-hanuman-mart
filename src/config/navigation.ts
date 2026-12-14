@@ -1,4 +1,4 @@
-import { getPublishedMaterials, servicesByGroup } from "@/lib/catalog";
+import { getPublishedMaterials, serviceHref, servicesByGroup } from "@/lib/catalog";
 import { featuredLocalities, getPublishedCities, pseoPaths } from "@/lib/pseo";
 import { getPublishedRates } from "@/lib/rates";
 
@@ -20,16 +20,16 @@ export function servicesMenu(): { heading: string; links: NavLink[] }[] {
   return [
     {
       heading: "Scrap buying",
-      links: servicesByGroup("buying").map((s) => ({ label: s.name, href: `/services/${s.slug}` })),
+      links: servicesByGroup("buying").map((s) => ({ label: s.name, href: serviceHref(s) })),
     },
     {
       heading: "Clearance",
-      links: servicesByGroup("clearance").map((s) => ({ label: s.name, href: `/services/${s.slug}` })),
+      links: servicesByGroup("clearance").map((s) => ({ label: s.name, href: serviceHref(s) })),
     },
     {
       heading: "Dismantling",
       links: [
-        ...servicesByGroup("dismantling").map((s) => ({ label: s.name, href: `/services/${s.slug}` })),
+        ...servicesByGroup("dismantling").map((s) => ({ label: s.name, href: serviceHref(s) })),
         { label: "All dismantling services", href: "/dismantling" },
       ],
     },

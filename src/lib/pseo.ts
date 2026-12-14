@@ -167,3 +167,6 @@ export const pseoPaths = {
   locality: (city: string, locality: string) => `/service-areas/${city}/${locality}`,
   cityService: (city: string, service: string) => `/service-areas/${city}/${service}`,
 };
+
+/** Link target for a city × service page: its canonical page when it has one. */
+export const locationServiceHref = (e: LocationService) => e.canonicalPath ?? pseoPaths.cityService(e.citySlug, e.serviceSlug);

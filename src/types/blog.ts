@@ -10,6 +10,8 @@ export type BlogBlock =
 export type BlogPost = {
   slug: string;
   title: string;
+  /** Shorter <title> when `title` (also the H1) runs past 60 characters. */
+  metaTitle?: string;
   description: string;
   excerpt: string;
   publishedAt: string;

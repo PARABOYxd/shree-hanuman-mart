@@ -1,5 +1,5 @@
 import { absoluteUrl, addressLine, hoursLines, siteConfig, yearsInBusiness } from "@/config/site";
-import { getPublishedMaterials, getPublishedServices } from "@/lib/catalog";
+import { getPublishedMaterials, getPublishedServices, serviceHref } from "@/lib/catalog";
 import { getPublishedPosts } from "@/lib/blog";
 import { langPages } from "@/data/lang-pages";
 import { langPath } from "@/lib/lang";
@@ -52,7 +52,7 @@ export function buildLlmsTxt(): string {
   lines.push("");
 
   lines.push("## Services", "");
-  for (const s of getPublishedServices()) lines.push(link(s.name, `/services/${s.slug}`, s.summary));
+  for (const s of getPublishedServices()) lines.push(link(s.name, serviceHref(s), s.summary));
   lines.push("");
 
   lines.push("## Materials bought", "");

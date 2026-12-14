@@ -2,6 +2,9 @@ import { services } from "@/data/services";
 import { materials } from "@/data/materials";
 import type { Material, Service } from "@/types/catalog";
 
+/** Link target for a service: its canonical page when it has one. */
+export const serviceHref = (s: Service) => s.canonicalPath ?? `/services/${s.slug}`;
+
 export function getPublishedServices(): Service[] {
   return services.filter((s) => s.published);
 }

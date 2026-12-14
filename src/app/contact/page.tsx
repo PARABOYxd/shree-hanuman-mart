@@ -8,6 +8,8 @@ import { GeneralEnquiryForm } from "@/components/forms/GeneralEnquiryForm";
 import { Container } from "@/components/shared/Container";
 import { ButtonLink } from "@/components/shared/Button";
 import { WhatsAppIcon } from "@/components/shared/WhatsAppIcon";
+import { FAQSection } from "@/components/sections/FAQSection";
+import type { Faq } from "@/types/catalog";
 
 export const metadata: Metadata = buildMetadata({
   title: "Contact Shree Hanuman Mart — Call or WhatsApp",
@@ -15,6 +17,27 @@ export const metadata: Metadata = buildMetadata({
     "Call or WhatsApp Shree Hanuman Mart to sell bulk scrap or book a clearance. Send your enquiry with the material, quantity and pickup location.",
   path: "/contact",
 });
+
+const faqs: Faq[] = [
+  {
+    question: "What should I send for a quick quotation?",
+    answer:
+      "Photos of the material, a rough quantity (kilos, number of items or area in sq ft), the pickup location with PIN code, and the floor and lift access. With that we can usually quote over WhatsApp without a site visit.",
+  },
+  {
+    question: "Can I visit the shop in Mahim?",
+    answer: `Yes. The shop is on Mogal Lane, opposite United Industrial Estate, Mahim (West). It is open ${hoursLines().join(", ")}.`,
+  },
+  {
+    question: "How soon can you collect?",
+    answer:
+      "Pickup from your home or workplace is free on order. The date is fixed with you when you book, usually within a day or two. Tell us about loading hours, lift use or vehicle limits and we plan around them.",
+  },
+  {
+    question: "How am I paid?",
+    answer: "Material is weighed on a digital scale in front of you and paid on the spot, in cash or by UPI.",
+  },
+];
 
 export default function ContactPage() {
   const { contact, address, businessHours } = siteConfig;
@@ -179,6 +202,7 @@ export default function ContactPage() {
           />
         </section>
       )}
+      <FAQSection faqs={faqs} title="Before you get in touch" />
     </>
   );
 }

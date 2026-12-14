@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { getPublishedServices } from "@/lib/catalog";
+import { getPublishedServices, serviceHref } from "@/lib/catalog";
 import { Container } from "@/components/shared/Container";
 import { ButtonLink } from "@/components/shared/Button";
 import { WhatsAppButton } from "@/components/shared/ContactButtons";
@@ -34,7 +34,7 @@ export default function NotFound() {
         <ul className="mt-4 grid gap-x-8 gap-y-2 sm:grid-cols-2">
           {services.map((s) => (
             <li key={s.slug}>
-              <Link href={`/services/${s.slug}`} className="text-accent-strong hover:underline">
+              <Link href={serviceHref(s)} className="text-accent-strong hover:underline">
                 {s.name}
               </Link>
             </li>

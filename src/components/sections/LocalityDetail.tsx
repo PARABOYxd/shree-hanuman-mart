@@ -1,8 +1,8 @@
 import Link from "next/link";
 import { MapPin } from "lucide-react";
 import { absoluteUrl, getSiteUrl, siteConfig } from "@/config/site";
-import { getLocationService, nearbyLocalities, pseoPaths } from "@/lib/pseo";
-import { getPublishedMaterials } from "@/lib/catalog";
+import { getLocationService, locationServiceHref, nearbyLocalities, pseoPaths } from "@/lib/pseo";
+import { getPublishedMaterials, serviceHref } from "@/lib/catalog";
 import { getPublishedRates } from "@/lib/rates";
 import type { City, Locality } from "@/types/location";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -142,7 +142,10 @@ export function LocalityDetail({ city, locality }: { city: City; locality: Local
       <ServicesSection
         title={`Services in ${locality.name}`}
         intro={`Everything ${siteConfig.name} offers is available in ${locality.name}. Choose a service for details, or send your requirement directly.`}
-        hrefFor={(s) => (getLocationService(city.slug, s.slug) ? pseoPaths.cityService(city.slug, s.slug) : `/services/${s.slug}`)}
+        hrefFor={(s) => {
+          const entry = getLocationService(city.slug, s.slug);
+          return entry ? locationServiceHref(entry) : serviceHref(s);
+        }}
       />
 
       <EnquirySection

@@ -13,6 +13,8 @@ import { Container } from "@/components/shared/Container";
  * Indicative scrap rates in Mumbai. Exists only while the owner keeps
  * src/data/rates.ts filled and recent; otherwise this route 404s.
  */
+export const revalidate = 3600;
+
 export function generateMetadata(): Metadata {
   const rates = getPublishedRates();
   if (!rates) return { title: "Page not found", robots: { index: false } };
@@ -28,7 +30,7 @@ export function generateMetadata(): Metadata {
     .filter(Boolean)
     .join(", ");
   return buildMetadata({
-    title: "Scrap Rates Today in Mumbai – Copper, Iron, Raddi Price per Kg | Shree Hanuman Mart",
+    title: "Scrap Rates Today in Mumbai – Copper, Iron, Raddi per Kg",
     absoluteTitle: true,
     description: `Mumbai scrap rates (${formatPostDate(rates.updatedAt)}): ${quoted}. Free pickup — send photos on WhatsApp for an exact quote.`,
     path: "/scrap-rates",

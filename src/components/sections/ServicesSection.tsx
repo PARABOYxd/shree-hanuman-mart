@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { servicesByGroup } from "@/lib/catalog";
+import { serviceHref, servicesByGroup } from "@/lib/catalog";
 import type { Service } from "@/types/catalog";
 import { Container } from "@/components/shared/Container";
 import { SectionHeading } from "@/components/shared/SectionHeading";
@@ -9,7 +9,7 @@ export function ServiceRow({ service, href }: { service: Service; href?: string 
   return (
     <li>
       <Link
-        href={href ?? `/services/${service.slug}`}
+        href={href ?? serviceHref(service)}
         className="group flex items-start justify-between gap-6 border-t border-rule py-5 transition-colors hover:bg-paper-deep/50"
       >
         <span>

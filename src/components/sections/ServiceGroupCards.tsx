@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { images } from "@/data/images";
-import { getService } from "@/lib/catalog";
+import { getService, serviceHref } from "@/lib/catalog";
 import { Container } from "@/components/shared/Container";
 import { SectionHeading } from "@/components/shared/SectionHeading";
 
@@ -60,7 +60,7 @@ export function ServiceGroupCards() {
                     {items.map((s) => (
                       <li key={s.slug} className="border-b border-rule">
                         <Link
-                          href={`/services/${s.slug}`}
+                          href={serviceHref(s)}
                           className="group flex items-center justify-between gap-3 py-2.5 font-semibold text-ink hover:text-accent-strong"
                         >
                           {s.name}
