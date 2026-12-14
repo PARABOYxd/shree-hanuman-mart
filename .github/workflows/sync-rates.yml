@@ -2,8 +2,11 @@ name: Sync Daily Scrap Rates
 
 on:
   schedule:
-    # Runs every morning at 09:00 IST (03:30 UTC)
-    - cron: "30 3 * * *"
+    # Every 3 hours (at :17, off the busy top of the hour). GitHub has been starting
+    # scheduled runs 9–16 hours late, so a single daily run sometimes lands twice on
+    # one IST day and skips the next. The script stamps today's IST date and the
+    # commit step skips unchanged files, so only the first run of each day commits.
+    - cron: "17 */3 * * *"
   workflow_dispatch:
 
 permissions:
