@@ -84,8 +84,8 @@ describe("catalogue integrity", () => {
     expect(siteConfig.address?.streetAddress).toContain("Mogal Lane");
     expect(siteConfig.foundedYear).toBe(1998);
     expect(siteConfig.contact.whatsapp).toBe("919821816308");
+    expect(siteConfig.contact.email).toBe("shreehanumanmart@gmail.com");
     // Still unknown — must not be invented.
-    expect(siteConfig.contact.email).toBeNull();
     expect(siteConfig.businessHours).toEqual([
       expect.objectContaining({ label: "Mon–Sat", opens: "09:00", closes: "20:00" }),
       expect.objectContaining({ label: "Sunday", days: ["Sunday"], opens: "09:00", closes: "18:00" }),

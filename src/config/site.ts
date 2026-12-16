@@ -105,7 +105,7 @@ export const siteConfig: SiteConfig = {
     // TODO(owner): confirm that calls should go to the same number as WhatsApp.
     phone: "+919821816308",
     phoneDisplay: "+91 98218 16308",
-    email: null, // TODO(owner): business email address.
+    email: "shreehanumanmart@gmail.com",
     // Backup only: shown as "not reachable? call…" on the contact page and footer. The main number stays everywhere else.
     altPhones: [{ phone: "+919819027767", display: "+91 98190 27767" }],
   },
