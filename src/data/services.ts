@@ -13,7 +13,7 @@ export const services: Service[] = [
     name: "Home Scrap Pickup",
     group: "buying",
     summary: "Raddi, bhangar, old appliances, furniture and bottles picked up from your home — free on order.",
-    metaTitle: "Home Scrap Pickup in Mumbai — Raddi, Bhangar, Old AC, Furniture",
+    metaTitle: "Home Scrap Pickup in Mumbai — Raddi, Bhangar, Old AC",
     metaDescription:
       "Sell raddi, bhangar, old ACs, fridges, furniture, batteries and bottles from home in Mumbai. Free pickup on order — tap what you have and send it on WhatsApp.",
     h1: "Scrap pickup from your home",
@@ -348,7 +348,7 @@ export const services: Service[] = [
     name: "Office Scrap Clearance",
     group: "clearance",
     summary: "Removing old furniture, computers, files and fittings during office moves and refurbishments.",
-    metaTitle: "Office Clearance in Mumbai — Vacate, Shift or Refit an Office",
+    metaTitle: "Office Clearance in Mumbai — Vacate, Shift or Refit",
     metaDescription:
       "Vacating, shifting or refitting an office? We clear workstations, chairs, almirahs, ACs, electricals and old files, and buy the scrap. Request a quotation.",
     h1: "Office scrap clearance",
@@ -772,7 +772,7 @@ export const services: Service[] = [
     name: "Office Dismantling",
     group: "dismantling",
     summary: "Taking apart workstations, partitions, false ceilings, cabling and ACs so an office can be handed back bare.",
-    metaTitle: "Office Dismantling in Mumbai — Workstations, Cabins and Ceilings",
+    metaTitle: "Office Dismantling in Mumbai — Workstations & Cabins",
     metaDescription:
       "Lease ending or fresh fit-out? Our team dismantles workstations, cabins, partitions, false ceilings, cabling and ACs, removes everything and buys the scrap value.",
     h1: "Office dismantling",
@@ -855,7 +855,7 @@ export const services: Service[] = [
     name: "Home Dismantling",
     group: "dismantling",
     summary: "Opening up old wardrobes, kitchens, lofts, grills and fittings in a flat before a sale, renovation or redevelopment.",
-    metaTitle: "Home & Flat Dismantling in Mumbai — Before Renovation or Sale",
+    metaTitle: "Home & Flat Dismantling in Mumbai — Before Renovation",
     metaDescription:
       "Renovating, selling or vacating a flat? We dismantle fitted wardrobes, old kitchens, lofts, grills, ACs and wiring with our own labour and clear out all the junk.",
     h1: "Home and flat dismantling",
@@ -933,7 +933,7 @@ export const services: Service[] = [
     name: "Villa & Bungalow Dismantling",
     group: "dismantling",
     summary: "Stripping old bungalows and villas — gates, grills, fittings, wiring and furniture — before rebuilding or sale.",
-    metaTitle: "Bungalow & Villa Dismantling in Mumbai — Gates, Grills, Fittings",
+    metaTitle: "Bungalow & Villa Dismantling in Mumbai — Gates, Grills",
     metaDescription:
       "Old bungalow or villa to rebuild or sell? We dismantle gates, grills, fittings, wiring, ACs and furniture on every floor and in the compound, and buy the scrap.",
     h1: "Villa and bungalow dismantling",

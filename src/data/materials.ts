@@ -22,7 +22,7 @@ const coreMaterials: Material[] = [
     name: "Iron Scrap",
     localAliases: ["Loha", "Lokhand", "Bhangar", "Cast Iron"],
     summary: "Cast iron, wrought iron and heavy melting scrap from machines, structures and fittings.",
-    metaTitle: "Iron, Loha & Lokhand Scrap Buyers in Mumbai — Heavy & Cast Iron",
+    metaTitle: "Iron, Loha & Lokhand Scrap Buyers in Mumbai — Cast Iron",
     metaDescription:
       "Sell iron (loha / lokhand) scrap in bulk: cast iron, heavy melting scrap, grills, gates and bhangar in Mumbai. Share quantity & location for a quote.",
     h1: "Iron scrap",
@@ -169,7 +169,7 @@ const coreMaterials: Material[] = [
     name: "Aluminium Scrap",
     localAliases: ["Hindalium", "Aluminium Patra", "Window Frame", "Extrusion"],
     summary: "Aluminium sections, sheets, castings, cans, wire and window frames.",
-    metaTitle: "Aluminium (Hindalium) Scrap Buyers in Mumbai — Windows & Sheets",
+    metaTitle: "Aluminium (Hindalium) Scrap Buyers in Mumbai — Window Frames",
     metaDescription:
       "Sell aluminium scrap: window and partition sections, castings, sheets, utensils, cable and turnings. Share quantity and photos for a bulk quotation.",
     h1: "Aluminium scrap",
@@ -267,7 +267,7 @@ const coreMaterials: Material[] = [
     slug: "stainless-steel-scrap",
     name: "Stainless Steel Scrap",
     summary: "Stainless sheets, pipes, kitchen equipment, tanks and process equipment.",
-    metaTitle: "Stainless Steel Scrap Rate & Buyers in Mumbai — Sheets, Pipes",
+    metaTitle: "Stainless Steel Scrap Rate & Buyers in Mumbai — SS Sheets",
     metaDescription:
       "Sell stainless steel scrap: SS sheets, pipes, tanks, commercial kitchen equipment and process machinery. Grade affects value — share details for a quotation.",
     h1: "Stainless steel scrap",
@@ -316,7 +316,7 @@ const coreMaterials: Material[] = [
     name: "Raddi & Paper Scrap",
     localAliases: ["Raddi", "Raddiwala", "Akhbar", "Pustak", "Office Files"],
     summary: "Old files, office paper, newspapers, books and printing waste.",
-    metaTitle: "Raddi & Paper Scrap Buyers in Mumbai — Newspaper, Files, Books",
+    metaTitle: "Raddi & Paper Scrap Buyers in Mumbai — Newspaper, Books",
     metaDescription:
       "Sell paper raddi in bulk in Mumbai: old office files, records, newspapers, books and printing waste. Doorstep raddiwala pickup — request a quote.",
     h1: "Paper scrap",
@@ -412,7 +412,7 @@ const coreMaterials: Material[] = [
     slug: "plastic-scrap",
     name: "Plastic Scrap",
     summary: "Plastic drums, crates, film, moulded parts, PET and industrial plastic waste.",
-    metaTitle: "Plastic Scrap Rate & Buyers in Mumbai — Crates, Film, Moulded",
+    metaTitle: "Plastic Scrap Rate & Buyers in Mumbai — Crates & Film",
     metaDescription:
       "Sell plastic scrap in bulk: HDPE drums, crates, stretch film, moulded parts, PET and industrial plastic rejects. Share the type and quantity for a quotation.",
     h1: "Plastic scrap",
@@ -555,7 +555,7 @@ const coreMaterials: Material[] = [
     slug: "electrical-scrap",
     name: "Electrical Scrap",
     summary: "Motors, cables, panels, transformers, switchgear and electrical fittings.",
-    metaTitle: "Electrical Scrap Buyers in Mumbai — Motors, Panels, Switchgear",
+    metaTitle: "Electrical Scrap Buyers in Mumbai — Motors & Switchgear",
     metaDescription:
       "Sell electrical scrap: motors, cables, distribution panels, switchgear, transformers and fittings from factories and buildings. Request a bulk quotation.",
     h1: "Electrical scrap",
@@ -603,7 +603,7 @@ const coreMaterials: Material[] = [
     slug: "office-furniture",
     name: "Office Furniture",
     summary: "Workstations, chairs, steel almirahs, filing cabinets and conference furniture.",
-    metaTitle: "Office Furniture Scrap Buyers in Mumbai — Workstations, Chairs",
+    metaTitle: "Office Furniture Scrap Buyers in Mumbai — Workstations",
     metaDescription:
       "Sell or clear old office furniture: workstations, chairs, steel almirahs, filing cabinets, lockers and conference tables. Request an office clearance quotation.",
     h1: "Old office furniture",

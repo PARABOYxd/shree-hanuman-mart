@@ -21,7 +21,7 @@ import { WhatsAppButton } from "@/components/shared/ContactButtons";
 const path = "/dismantling";
 
 export const metadata: Metadata = buildMetadata({
-  title: "Dismantling Services in Mumbai — Hotel, Office, Flat, Bungalow",
+  title: "Dismantling Services in Mumbai — Hotel, Office, Flat",
   description:
     "Dismantling contractor in Mumbai for hotels, offices, flats, bungalows and old windows. Our own labour, no civil work, scrap bought or set against labour.",
   path,

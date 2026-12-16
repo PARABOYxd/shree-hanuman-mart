@@ -3,7 +3,7 @@ import { siteConfig } from "@/config/site";
 
 /** Must match the title template in the root layout. */
 export const BRAND_SUFFIX = ` | ${siteConfig.name}`;
-const MAX_TITLE = 65;
+const MAX_TITLE = 60;
 
 type PageMetaInput = {
   /** Page title without the brand suffix (the root layout template adds it). */

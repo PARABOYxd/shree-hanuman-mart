@@ -136,7 +136,7 @@ export const mmrLocalities: Locality[] = [
           "Yes. Market lanes are easiest early in the morning or after closing time. Tell us the shop name and landmark and we will plan the pickup outside peak hours.",
       },
     ],
-    seoTitle: "Scrap Dealer near Thane Station — Naupada, Gokhale Road, Kopri",
+    seoTitle: "Scrap Dealer near Thane Station — Naupada, Kopri",
     seoDescription:
       "Scrap buyer near Thane station: Naupada, Gokhale Road, Ram Maruti Road, Jambli Naka and Kopri. Shop, office and flat clearance. WhatsApp photos for pickup.",
   },

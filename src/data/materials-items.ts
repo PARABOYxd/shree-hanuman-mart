@@ -178,7 +178,7 @@ export const itemMaterials: Material[] = [
     name: "Cable & Wire Scrap",
     localAliases: ["Tamba Tar", "Aluminium Cable", "Armoured Wire"],
     summary: "Copper and aluminium cable, house wiring, power cable and armoured cable from rewiring and site work.",
-    metaTitle: "Cable & Wire Scrap Rate in Mumbai — Copper and Aluminium Cable",
+    metaTitle: "Cable & Wire Scrap Rate in Mumbai — Copper & Aluminium",
     metaDescription:
       "Sell copper and aluminium cable and wire scrap in Mumbai — house wiring, power cable, armoured cable and offcuts from rewiring, sites and factories.",
     h1: "Cable and wire scrap",
@@ -335,7 +335,7 @@ export const itemMaterials: Material[] = [
     name: "Old Utensils (Bartan)",
     localAliases: ["Purane Bartan", "Pital Bartan", "Tamba Bartan", "Steel Bartan"],
     summary: "Old steel, brass (pital), copper (tamba) and aluminium utensils, vessels and kitchenware.",
-    metaTitle: "Old Utensils Scrap Buyers in Mumbai — Steel, Pital, Tamba Bartan",
+    metaTitle: "Old Utensils Scrap Buyers in Mumbai — Steel, Pital, Tamba",
     metaDescription:
       "Sell old steel, brass (pital), copper (tamba) and aluminium utensils in Mumbai — bartan, vessels, plates and kitchenware. Free pickup on order with your other scrap.",
     h1: "Sell old utensils — steel, pital, tamba and aluminium",
@@ -415,7 +415,7 @@ export const itemMaterials: Material[] = [
     name: "Building & Demolition Scrap",
     localAliases: ["Grills & Gates", "Lokhand Tank", "Malba Metal"],
     summary: "Grills, gates, shutters, water tanks, doors, window frames, pipes and steel from buildings being renovated or demolished.",
-    metaTitle: "Building Demolition Scrap Buyers in Mumbai — Grills, Gates, Tanks",
+    metaTitle: "Building Demolition Scrap Buyers in Mumbai — Grills, Gates",
     metaDescription:
       "Sell recyclable scrap from building renovation and demolition in Mumbai — grills, gates, shutters, water tanks, doors, window frames, pipes and steel.",
     h1: "Building and demolition scrap",

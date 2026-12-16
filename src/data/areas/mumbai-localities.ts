@@ -298,7 +298,7 @@ export const mumbaiLocalities: Locality[] = [
           "Yes. Share the approximate count, the material (steel, wood) and photos. Steel furniture is bought as scrap, and usable furniture may be valued higher.",
       },
     ],
-    seoTitle: "Scrap Dealer in Vile Parle, Mumbai — Home & Institution Scrap",
+    seoTitle: "Scrap Dealer in Vile Parle — Home & Institution Scrap",
     seoDescription:
       "Scrap dealer in Vile Parle East and West — society and flat clearance, raddi, old furniture and steel cupboards from homes, colleges and offices.",
   },
@@ -358,7 +358,7 @@ export const mumbaiLocalities: Locality[] = [
           "Yes, metal frames, pipes, cable and lighting stands can be quoted. Send photos and tell us where the material is and when it needs to be cleared.",
       },
     ],
-    seoTitle: "Scrap Dealer in Andheri West — Lokhandwala, Oshiwara, Versova",
+    seoTitle: "Scrap Dealer in Andheri West — Lokhandwala, Oshiwara",
     seoDescription:
       "Scrap dealer in Andheri West — flat and society clearance, shop and office scrap, studio set metal and cable from Lokhandwala, Oshiwara, Versova, Veera Desai Road.",
   },
