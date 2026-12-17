@@ -67,6 +67,22 @@ export const itemMaterials: Material[] = [
           "If a brand exchange offer gives you more than the scrap value, take it. For units that are old, damaged or not eligible for exchange, selling as scrap is usually the better option. Send a photo and compare.",
       },
     ],
+    extraSections: [
+      {
+        heading: "Scrap fridge buyer in Mumbai",
+        paragraphs: [
+          "Looking for a scrap fridge buyer in Mumbai? We buy old single-door, double-door and side-by-side fridges, deep freezers and water coolers, working or not. A non-working fridge is valued on its compressor, its copper or aluminium tubing and its steel body; a working one can be worth more.",
+          "The refrigerant gas in a fridge should not be released into the air, so do not cut the pipes or take the compressor out yourself. Fridges are e-waste under the E-Waste (Management) Rules, 2022 — tell us what you have and we will confirm how each unit will be handled.",
+        ],
+        list: [
+          "Type and size — single-door, double-door, side-by-side or deep freezer",
+          "Whether it works, and whether the compressor is intact",
+          "A photo of the fridge and its rating label",
+          "Floor, lift and how the fridge can be carried out",
+        ],
+        links: [{ href: "/blog/purana-ac-fridge-washing-machine-kahan-bechein", label: "Purana AC, fridge, washing machine kahan bechein" }],
+      },
+    ],
     relatedServices: ["home-scrap-pickup", "office-scrap-clearance", "property-clearance"],
     scrapCategory: "e-waste",
     regulatoryNote: eWasteRule,
@@ -237,7 +253,9 @@ export const itemMaterials: Material[] = [
     ],
     image: images.glassBottles,
     examples: [
-      "Empty beer bottles",
+      "Empty beer bottles, loose or in crates",
+      "Liquor bottles — whisky, rum, vodka and gin",
+      "Wine and champagne bottles",
       "Glass soft-drink and sauce bottles",
       "Glass jars and containers",
       "Bottles in crates or cartons from bars, restaurants and caterers",
@@ -249,6 +267,35 @@ export const itemMaterials: Material[] = [
       {
         question: "Do you take broken glass?",
         answer: "Broken glass has little value and needs careful handling. Mention it when you enquire and we will tell you whether it can be included.",
+      },
+      {
+        question: "Do you buy liquor and wine bottles?",
+        answer: "Yes, as long as they are whole and empty. They go in the same pickup as beer bottles, but are valued differently because most are recycled rather than reused.",
+      },
+    ],
+    extraSections: [
+      {
+        heading: "Beer, liquor and wine bottles",
+        paragraphs: [
+          "Beer bottles in India mostly come in a few standard shapes and colours, so they are the easiest to wash and reuse — keep them in their crates or cartons. Liquor bottles come in many brand-specific shapes, and wine bottles are often thick green or dark glass; most of these go to glass recycling, so they are valued differently from beer bottles.",
+        ],
+        list: [
+          "Beer bottles — loose, in crates or in cartons",
+          "Whisky, rum, vodka and gin bottles",
+          "Wine and champagne bottles",
+          "Soft-drink, sauce and squash bottles and glass jars",
+        ],
+        links: [{ href: "/blog/sell-empty-glass-bottles-mumbai", label: "Where to sell empty glass bottles in Mumbai" }],
+      },
+      {
+        heading: "Get a quotation for your bottles",
+        paragraphs: [
+          "Send a photo of the bottles, an approximate count or number of crates, and your area. Add any raddi, cartons or metal you want to sell, and everything is quoted and collected in one visit. Bars, restaurants and hotels can also ask for a regular pickup.",
+        ],
+        links: [
+          { href: "#quote", label: "Fill in the quotation form" },
+          { href: "/contact", label: "Contact us" },
+        ],
       },
     ],
     relatedServices: ["home-scrap-pickup", "society-scrap-drive", "shop-clearance"],

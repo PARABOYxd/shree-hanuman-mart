@@ -12,6 +12,19 @@ export type Faq = {
   answer: string;
 };
 
+export type ContentLink = {
+  href: string;
+  label: string;
+};
+
+/** A free-form page section: heading, paragraphs, an optional list and internal links. */
+export type ContentSection = {
+  heading: string;
+  paragraphs?: string[];
+  list?: string[];
+  links?: ContentLink[];
+};
+
 export type Step = {
   title: string;
   body: string;
@@ -85,5 +98,9 @@ export type Material = {
   scrapCategory: ScrapCategory;
   /** Shown prominently when handling is regulated (e.g. e-waste). */
   regulatoryNote?: string;
+  /** Extra sections on /materials/[slug] only (not on city pages). */
+  extraSections?: ContentSection[];
+  /** Material-specific copy and FAQs for /scrap-rates/[slug]. */
+  ratePage?: { sections: ContentSection[]; faqs: Faq[] };
   published: boolean;
 };

@@ -62,6 +62,46 @@ const coreMaterials: Material[] = [
         answer: "Iron scrap is valued by weight. How and where the weight is confirmed for your lot is agreed as part of the quotation.",
       },
     ],
+    ratePage: {
+      sections: [
+        {
+          heading: "Lokhand bhangar rate per kg: reading the range",
+          paragraphs: [
+            "If you searched for the lokhand bhangar rate per kg or the bhangar loha rate today, the range in the table above is our indicative Mumbai figure for iron scrap. Loha and lokhand are the same thing — iron — and most bhangar from homes, buildings and workshops falls under this rate.",
+            "Where your lot sits within the range depends on its grade and how easy it is to collect:",
+          ],
+          list: [
+            "Heavy iron (thick gates, cast iron machine parts, beams, tanks) sits towards the upper end",
+            "Light iron (thin sheet, tins, thin sections) sits towards the lower end",
+            "Rust, paint, cement or wood attached lowers the usable weight",
+            "Larger, sorted lots with easy loading are valued better",
+          ],
+        },
+        {
+          heading: "Why the scrap rate for loha keeps changing",
+          paragraphs: [
+            "Iron scrap has no single exchange price in India. It follows what steel mills and foundries are paying, which rises and falls with construction and manufacturing demand. We update the indicative range regularly, and any quotation for your lot is valid for a limited time.",
+            "For a firm figure, send photos of the iron, an approximate weight and your area on WhatsApp. It is weighed on a digital scale in front of you and paid for on the spot.",
+          ],
+          links: [
+            { href: "/materials/steel-scrap", label: "MS steel and patra scrap" },
+            { href: "/hi/iron-scrap", label: "लोहा स्क्रैप (हिंदी)" },
+          ],
+        },
+      ],
+      faqs: [
+        {
+          question: "What is the bhangar loha rate today in Mumbai?",
+          answer:
+            "The range in the table above is today's indicative figure for iron scrap in Mumbai, with the date it was last updated. The exact rate for your lot depends on whether it is heavy or light iron, how clean it is and how much there is — send photos on WhatsApp for a firm figure.",
+        },
+        {
+          question: "Is the lokhand rate per kg the same for heavy and light iron?",
+          answer:
+            "No. Heavy iron such as thick gates, cast iron machine parts, beams and tanks is valued higher than light iron such as thin sheet, tins and thin sections. A mixed lot is valued on its mix, so keeping heavy and light iron apart can help.",
+        },
+      ],
+    },
     relatedServices: ["bulk-scrap-buying", "factory-scrap-clearance", "construction-scrap-clearance"],
     scrapCategory: "iron",
     published: true,
@@ -111,6 +151,24 @@ const coreMaterials: Material[] = [
         answer: "Galvanised and coated steel can be valued differently from plain mild steel. Tell us if your lot includes GI pipes, sheets or coated material.",
       },
     ],
+    ratePage: {
+      sections: [
+        {
+          heading: "Patra / MS sheet bhangar rate",
+          paragraphs: [
+            "Patra is the everyday word for steel sheet: MS sheet offcuts, old roofing and shed sheets, almirah and cupboard panels, tin partitions and punching skeleton from fabrication shops. It is sold as steel scrap, under the MS angles, sheets, TMT offcuts and pipes rate in the table above.",
+            "Thin sheet is light scrap, so it usually sits towards the lower end of the range; thick plate and heavy sections sit towards the upper end. GI (galvanised) and painted patra can be valued differently from plain MS sheet, so mention it when you enquire.",
+          ],
+          list: [
+            "Stack sheets flat or tie them in bundles — loose sheet is slow to load",
+            "Keep GI and painted sheet apart from plain MS sheet",
+            "Remove wood, plastic and rubber where it is quick and safe",
+            "Note the approximate weight, or the number and size of sheets",
+          ],
+        },
+      ],
+      faqs: [],
+    },
     relatedServices: ["construction-scrap-clearance", "industrial-scrap-buying", "bulk-scrap-buying"],
     scrapCategory: "steel",
     published: true,

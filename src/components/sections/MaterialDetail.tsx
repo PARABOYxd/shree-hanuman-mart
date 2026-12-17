@@ -17,6 +17,7 @@ import { EnquirySection } from "./EnquirySection";
 import { FAQSection } from "./FAQSection";
 import { RelatedLinks } from "./RelatedLinks";
 import { CTASection } from "./CTASection";
+import { ContentSections } from "./ContentSections";
 
 const quoteSteps = [
   { title: "Describe the material", body: "Type, form and an approximate weight or count. Mention anything attached or mixed in." },
@@ -169,6 +170,7 @@ export function MaterialDetail({
             </div>
           </Container>
         </section>
+        {material.extraSections && <ContentSections sections={material.extraSections} />}
         </>
       )}
 

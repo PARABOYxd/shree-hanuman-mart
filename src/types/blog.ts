@@ -1,11 +1,20 @@
-import type { ImageRef } from "./catalog";
+import type { ContentLink, ImageRef } from "./catalog";
 
 export type BlogBlock =
   | { type: "p"; text: string }
   | { type: "h2"; text: string }
   | { type: "h3"; text: string }
   | { type: "ul"; items: string[] }
-  | { type: "ol"; items: string[] };
+  | { type: "ol"; items: string[] }
+  /** A sentence followed by internal links. Links to /scrap-rates are hidden while rates are unpublished. */
+  | { type: "links"; text: string; links: ContentLink[] }
+  /**
+   * A sentence followed by today's indicative rate rows for one material, read
+   * from the synced rates data at build time. Only `text` shows when rates are stale.
+   */
+  | { type: "rate"; text: string; materialSlug: string }
+  /** Inline call to action: `text`, then WhatsApp and contact-page buttons. */
+  | { type: "cta"; text: string };
 
 export type BlogPost = {
   slug: string;

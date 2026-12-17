@@ -69,7 +69,8 @@ describe("catalogue integrity", () => {
   it("never publishes prices or rupee amounts", () => {
     // The owner-confirmed minimum load outside the core area is the one allowed amount.
     const text = JSON.stringify([services, materials, posts]).replaceAll(`loads worth ${siteConfig.minLoadOutsideCore} or more`, "");
-    expect(text).not.toMatch(/₹|\bRs\.?\s?\d|\bINR\b|per kg/i);
+    // "per kg" is allowed as a search phrase ("cardboard price per kg") but never after a number.
+    expect(text).not.toMatch(/₹|\bRs\.?\s?\d|\bINR\b|\d\s*(?:\/|per\s+)kg/i);
   });
 
   it("gives every image alt text and unique images across all materials", () => {

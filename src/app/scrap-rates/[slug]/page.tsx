@@ -11,6 +11,7 @@ import { PageHero } from "@/components/sections/PageHero";
 import { EnquirySection } from "@/components/sections/EnquirySection";
 import { FAQSection } from "@/components/sections/FAQSection";
 import { CTASection } from "@/components/sections/CTASection";
+import { ContentSections } from "@/components/sections/ContentSections";
 import { Container } from "@/components/shared/Container";
 
 export const dynamicParams = false;
@@ -56,6 +57,7 @@ export default async function MaterialRatePage({ params }: PageProps<"/scrap-rat
       question: `Why is the ${material.name.toLowerCase()} rate shown as a range instead of one fixed price?`,
       answer: `Scrap rate depends on purity, segregation, total weight and pickup access across Mumbai. Clean sorted bulk lots receive the upper end of the range, while mixed or smaller pickups fall towards the lower end.`,
     },
+    ...(material.ratePage?.faqs ?? []),
     ...material.faqs,
   ];
 
@@ -107,6 +109,7 @@ export default async function MaterialRatePage({ params }: PageProps<"/scrap-rat
           </div>
         </Container>
       </section>
+      {material.ratePage && <ContentSections sections={material.ratePage.sections} />}
       <EnquirySection form="bulk" context={`${material.name} rate enquiry (Mumbai)`} defaults={{ scrapCategory: material.scrapCategory }} />
       <FAQSection faqs={faqs} title={`${material.name} rate: common questions`} />
       <CTASection title={`Sell ${material.name.toLowerCase()} in Mumbai`} quoteHref="#quote" quoteLabel="Get an exact quotation" />

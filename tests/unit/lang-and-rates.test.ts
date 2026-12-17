@@ -7,6 +7,7 @@ import {
   getPublishedRateMaterialSlugs,
   getPublishedRates,
   getPublishedRatesForMaterial,
+  isLiveHref,
 } from "@/lib/rates";
 import sitemap from "@/app/sitemap";
 import { getSiteUrl } from "@/config/site";
@@ -87,5 +88,24 @@ describe("scrap rates gate", () => {
     expect(getPublishedRateMaterialSlugs(data, now)).toEqual(["copper-scrap"]);
     expect(getPublishedRatesForMaterial("copper-scrap", data, now)?.items).toHaveLength(1);
     expect(getPublishedRatesForMaterial("iron-scrap", data, now)).toBeNull();
+  });
+});
+
+describe("links to rate pages", () => {
+  const now = new Date("2026-12-10T00:00:00Z");
+  const item = { materialSlug: "iron-scrap", grade: "Heavy", min: 1, max: 2, unit: "kg" as const };
+
+  it("are kept while rates are published, for materials that have rates", () => {
+    const data = { updatedAt: "2026-12-05", items: [item] };
+    expect(isLiveHref("/scrap-rates", data, now)).toBe(true);
+    expect(isLiveHref("/scrap-rates/iron-scrap", data, now)).toBe(true);
+    expect(isLiveHref("/scrap-rates/copper-scrap", data, now)).toBe(false);
+  });
+
+  it("are dropped when rates are stale; other links are unaffected", () => {
+    const stale = { updatedAt: "2026-11-01", items: [item] };
+    expect(isLiveHref("/scrap-rates", stale, now)).toBe(false);
+    expect(isLiveHref("/scrap-rates/iron-scrap", stale, now)).toBe(false);
+    expect(isLiveHref("/contact", stale, now)).toBe(true);
   });
 });

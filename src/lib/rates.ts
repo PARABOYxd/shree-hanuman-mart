@@ -71,3 +71,17 @@ export function getPublishedRatesForMaterial(
 }
 
 export const formatInr = (n: number) => `₹${n.toLocaleString("en-IN")}`;
+
+/**
+ * Whether an internal link is safe to render: /scrap-rates pages only exist
+ * while rates are published, so links to them are dropped when rates are stale.
+ */
+export function isLiveHref(
+  href: string,
+  data: { updatedAt: string | null; items: RateItem[] } = scrapRates,
+  now: Date = new Date(),
+): boolean {
+  const m = href.match(/^\/scrap-rates(?:\/([^/?#]+))?/);
+  if (!m) return true;
+  return m[1] ? getPublishedRateMaterialSlugs(data, now).includes(m[1]) : getPublishedRates(data, now) !== null;
+}

@@ -42,7 +42,8 @@ describe("llms.txt", () => {
   });
 
   it("never states prices", () => {
-    expect(txt.replaceAll(minLoad, "")).not.toMatch(/₹|\bRs\.?\s?\d|per kg/i);
+    // "per kg" may appear in a title ("Cardboard Scrap Price per Kg") but never after a number.
+    expect(txt.replaceAll(minLoad, "")).not.toMatch(/₹|\bRs\.?\s?\d|\d\s*(?:\/|per\s+)kg/i);
   });
 });
 

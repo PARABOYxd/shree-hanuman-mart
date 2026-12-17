@@ -1,17 +1,22 @@
 import type { Metadata } from "next";
+import { Fragment } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { buildMetadata } from "@/lib/seo/metadata";
 import { articleSchema } from "@/lib/seo/schema";
 import { formatPostDate, getPost, getPublishedPosts, headingId } from "@/lib/blog";
 import { siteConfig } from "@/config/site";
-import { resolveMaterials, resolveServices } from "@/lib/catalog";
+import { getMaterial, resolveMaterials, resolveServices } from "@/lib/catalog";
+import { formatInr, getPublishedRatesForMaterial, isLiveHref } from "@/lib/rates";
 import type { BlogBlock } from "@/types/blog";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { RelatedLinks } from "@/components/sections/RelatedLinks";
 import { CTASection } from "@/components/sections/CTASection";
 import { Container } from "@/components/shared/Container";
+import { ButtonLink } from "@/components/shared/Button";
+import { WhatsAppButton } from "@/components/shared/ContactButtons";
 
 export const dynamicParams = false;
 
@@ -34,8 +39,65 @@ export async function generateMetadata({ params }: PageProps<"/blog/[slug]">): P
   });
 }
 
-function Block({ block }: { block: BlogBlock }) {
+function RateBlock({ text, materialSlug }: { text: string; materialSlug: string }) {
+  const rates = getPublishedRatesForMaterial(materialSlug);
+  const material = getMaterial(materialSlug);
+  if (!rates || !material) return <p>{text}</p>;
+  return (
+    <>
+      <p>{text}</p>
+      <aside aria-label={`Indicative ${material.name} rate in Mumbai`} className="border-l-4 border-accent bg-white px-6 py-5">
+        <p className="text-sm font-semibold uppercase tracking-[0.12em] text-forest">
+          Indicative Mumbai rate · updated <time dateTime={rates.updatedAt}>{formatPostDate(rates.updatedAt)}</time>
+        </p>
+        <ul className="mt-3">
+          {rates.items.map((r) => (
+            <li key={r.grade}>
+              {r.grade}:{" "}
+              <strong className="tabular-nums">
+                {r.min === r.max ? formatInr(r.min) : `${formatInr(r.min)}–${formatInr(r.max)}`} / {r.unit}
+              </strong>
+            </li>
+          ))}
+        </ul>
+        <p className="mt-3">
+          <Link href={`/scrap-rates/${materialSlug}`}>Today&apos;s {material.name.toLowerCase()} rate page</Link>
+        </p>
+      </aside>
+    </>
+  );
+}
+
+function Block({ block, topic }: { block: BlogBlock; topic: string }) {
   switch (block.type) {
+    case "links": {
+      const links = block.links.filter((l) => isLiveHref(l.href));
+      return (
+        <p>
+          {block.text}
+          {links.map((l, i) => (
+            <Fragment key={l.href}>
+              {i === 0 ? " " : " · "}
+              <Link href={l.href}>{l.label}</Link>
+            </Fragment>
+          ))}
+        </p>
+      );
+    }
+    case "rate":
+      return <RateBlock text={block.text} materialSlug={block.materialSlug} />;
+    case "cta":
+      return (
+        <aside aria-label="Get a quotation" className="border border-rule bg-paper-deep/60 px-6 py-5">
+          <p className="text-ink">{block.text}</p>
+          <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+            <WhatsAppButton placement="blog-inline" topic={topic} label="Send photos on WhatsApp" className="no-underline" />
+            <ButtonLink href="/contact" variant="outline" placement="blog-inline" className="no-underline">
+              Contact us
+            </ButtonLink>
+          </div>
+        </aside>
+      );
     case "h2":
       return (
         <h2 id={headingId(block.text)} className="scroll-mt-24">
@@ -141,7 +203,7 @@ export default async function BlogPostPage({ params }: PageProps<"/blog/[slug]">
           )}
           <div className="prose-vm mx-auto mt-10 max-w-[68ch] text-[1.08rem]">
             {post.body.map((b, i) => (
-              <Block key={i} block={b} />
+              <Block key={i} block={b} topic={post.title} />
             ))}
           </div>
         </Container>

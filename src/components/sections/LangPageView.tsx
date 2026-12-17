@@ -4,6 +4,7 @@ import { Check, Phone } from "lucide-react";
 import { siteConfig } from "@/config/site";
 import { langMeta, type LangPage } from "@/data/lang-pages";
 import { counterpart, langPagesFor, langPath } from "@/lib/lang";
+import { isLiveHref } from "@/lib/rates";
 import { whatsappUrl } from "@/lib/leads/message";
 import { featuredLocalities, localitiesInCity, pseoPaths } from "@/lib/pseo";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
@@ -88,6 +89,19 @@ export function LangPageView({ page }: { page: LangPage }) {
                       {item}
                     </li>
                   ))}
+                </ul>
+              )}
+              {s.links && s.links.some((l) => isLiveHref(l.href)) && (
+                <ul className="mt-5 flex flex-wrap gap-x-6 gap-y-2">
+                  {s.links
+                    .filter((l) => isLiveHref(l.href))
+                    .map((l) => (
+                      <li key={l.href}>
+                        <Link href={l.href} className="font-semibold text-accent-strong underline">
+                          {l.label} →
+                        </Link>
+                      </li>
+                    ))}
                 </ul>
               )}
             </div>
