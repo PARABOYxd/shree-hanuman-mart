@@ -23,13 +23,15 @@ export function Header() {
         <Logo className="shrink-0" />
 
         <nav aria-label="Main" className="hidden xl:block">
-          <ul className="flex items-center gap-0.5 xl:gap-1">
-            {primaryNav.map((item) =>
+          <ul className="flex items-center gap-0.5 2xl:gap-1">
+            {primaryNav
+              .filter((item) => item.href !== "/")
+              .map((item) =>
               item.href === "/services" ? (
                 <li key={item.href} className="group relative">
                   <Link
                     href="/services"
-                    className="inline-flex items-center gap-1 whitespace-nowrap px-2 py-2 text-[0.88rem] font-medium text-ink-soft hover:text-forest xl:px-2.5 xl:text-[0.94rem]"
+                    className="inline-flex items-center gap-1 whitespace-nowrap px-1.5 py-2 text-[0.86rem] font-medium text-ink-soft hover:text-forest 2xl:px-2.5 2xl:text-[0.94rem]"
                   >
                     Services
                     <ChevronDown
@@ -68,7 +70,7 @@ export function Header() {
                 <li key={item.href}>
                   <Link
                     href={item.href}
-                    className="whitespace-nowrap px-2 py-2 text-[0.88rem] font-medium text-ink-soft hover:text-forest xl:px-2.5 xl:text-[0.94rem]"
+                    className="whitespace-nowrap px-1.5 py-2 text-[0.86rem] font-medium text-ink-soft hover:text-forest 2xl:px-2.5 2xl:text-[0.94rem]"
                   >
                     {item.label}
                   </Link>
@@ -82,7 +84,7 @@ export function Header() {
           <a
             href={`tel:${siteConfig.contact.phone}`}
             data-placement="header"
-            className="hidden items-center gap-2 whitespace-nowrap px-2 text-[0.92rem] font-semibold text-forest hover:text-accent-strong xl:inline-flex"
+            className="hidden items-center gap-1.5 whitespace-nowrap px-1.5 text-[0.86rem] font-semibold text-forest hover:text-accent-strong xl:inline-flex 2xl:px-2 2xl:text-[0.92rem]"
           >
             <Phone className="size-4 shrink-0" aria-hidden="true" />
             {siteConfig.contact.phoneDisplay}

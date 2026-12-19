@@ -3,13 +3,16 @@ import {
   JOB_TYPES,
   WHEN_CHOICES,
   SCRAP_CHOICES,
+  WINDOW_NEEDS,
+  WINDOW_SCOPES,
   labelFor,
   type BulkScrapLead,
   type GeneralEnquiryLead,
   type PropertyClearanceLead,
+  type WindowEnquiryLead,
 } from "@/schemas/lead.schema";
 
-export type LeadKind = "bulk" | "property" | "general";
+export type LeadKind = "bulk" | "property" | "general" | "windows";
 
 export type Utm = Partial<Record<"utm_source" | "utm_medium" | "utm_campaign" | "utm_term" | "utm_content", string>>;
 
@@ -118,6 +121,24 @@ export function propertyClearanceMessage(d: PropertyClearanceLead, meta: LeadMet
 
 export function generalEnquiryMessage(d: GeneralEnquiryLead, meta: LeadMeta): string {
   return compose("I have a question.", [["Name", d.name], ["Mobile", d.phone], ["Message", d.message]], meta, "Please reply here.");
+}
+
+export function windowEnquiryMessage(d: WindowEnquiryLead, meta: LeadMeta): string {
+  return compose(
+    `I am enquiring about windows (${labelFor(WINDOW_NEEDS, d.windowNeed)}).`,
+    [
+      ["Name", d.name],
+      ["Mobile", d.phone],
+      ["Requirement", labelFor(WINDOW_NEEDS, d.windowNeed)],
+      ["Service", d.windowScope ? labelFor(WINDOW_SCOPES, d.windowScope) : undefined],
+      ["Size / count", d.jobSize],
+      ["When", d.when ? labelFor(WHEN_CHOICES, d.when) : undefined],
+      ["Area", d.area],
+      ["Details", d.details],
+    ],
+    meta,
+    "Please share options, availability and a quote.",
+  );
 }
 
 /** Click-to-chat URL with a prefilled message (wa.me works on mobile and desktop). */

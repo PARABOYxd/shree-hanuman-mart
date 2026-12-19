@@ -1,9 +1,12 @@
 import type { Metadata } from "next";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import { images } from "@/data/images";
 import { homepageFaqs } from "@/data/faqs";
 import { siteConfig } from "@/config/site";
 import { buildMetadata } from "@/lib/seo/metadata";
 import { languagesForEnPath } from "@/lib/lang";
+import { Container } from "@/components/shared/Container";
 import { HeroSection } from "@/components/sections/HeroSection";
 import { QuickAnswer } from "@/components/sections/QuickAnswer";
 import { businessSummary } from "@/lib/seo/llms";
@@ -72,6 +75,26 @@ export default function HomePage() {
       <RatesStrip />
       <QuickAnswer question={`Who is ${siteConfig.name}?`} answer={businessSummary()} />
       <ServiceGroupCards />
+      <section className="border-t border-rule bg-forest text-paper" aria-labelledby="home-windows-title">
+        <Container className="flex flex-col gap-6 py-10 sm:py-12 lg:flex-row lg:items-center lg:justify-between">
+          <div className="max-w-2xl">
+            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-signal">Domal · Sliding · Box Grill Exchange</p>
+            <h2 id="home-windows-title" className="mt-2 font-display text-2xl font-bold sm:text-3xl">
+              New Domal &amp; second-hand aluminium windows
+            </h2>
+            <p className="mt-2 leading-relaxed text-paper/80">
+              Ordering new 2-track or 3-track Domal windows with mosquito net shutter, or buying ready second-hand windows? We supply,
+              fit, remove old frames &amp; MS box grills, and adjust the scrap credit in your bill.
+            </p>
+          </div>
+          <Link
+            href="/windows"
+            className="inline-flex shrink-0 items-center gap-2 self-start rounded-sm bg-signal px-5 py-3 text-sm font-bold text-ink transition-colors hover:bg-paper lg:self-center"
+          >
+            Explore Domal &amp; used windows <ArrowRight className="size-4" aria-hidden="true" />
+          </Link>
+        </Container>
+      </section>
       <MaterialsSection limit={8} className="border-t border-rule" />
       <FeatureSplit features={clearanceFeatures} title="Clearance services" />
       <ProcessSection tone="light" intro="A straightforward process from first message to collection." />

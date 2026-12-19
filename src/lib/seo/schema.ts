@@ -67,6 +67,7 @@ export function organizationSchema(): JsonLd {
       "bungalow and villa dismantling",
       "interior strip-out",
       "old window removal",
+      "new aluminium windows",
       "used windows",
     ],
     hasOfferCatalog: {

@@ -83,6 +83,19 @@ export const JOB_SIZE_HINTS: Record<string, string> = {
 };
 export const DEFAULT_JOB_SIZE_HINT = "e.g. 2BHK, 12 windows, 3,000 sq ft";
 
+/** Window buyer/exchange options on /windows. */
+export const WINDOW_NEEDS = [
+  { value: "buy-new", label: "Buy new windows" },
+  { value: "buy-used", label: "Buy second-hand windows" },
+  { value: "exchange", label: "Exchange (Old out + New in)" },
+  { value: "remove-only", label: "Sell old windows & grills" },
+] as const;
+
+export const WINDOW_SCOPES = [
+  { value: "supply-and-fit", label: "With fitting" },
+  { value: "supply-only", label: "Window only (pickup / delivery)" },
+] as const;
+
 /** When the job should happen. Optional. */
 export const WHEN_CHOICES = [
   { value: "asap", label: "As soon as possible" },
@@ -98,6 +111,8 @@ export type ScrapCategory = Values<typeof SCRAP_CATEGORIES>;
 export type ScrapChoice = Values<typeof SCRAP_CHOICES>;
 export type JobType = Values<typeof JOB_TYPES>;
 export type WhenChoice = Values<typeof WHEN_CHOICES>;
+export type WindowNeed = Values<typeof WINDOW_NEEDS>;
+export type WindowScope = Values<typeof WINDOW_SCOPES>;
 
 /** Pre-select the right chip on a material or service page. */
 export function scrapChoiceFor(category?: ScrapCategory): ScrapChoice | undefined {
@@ -214,6 +229,17 @@ export type PropertyClearanceLead = {
 
 export type GeneralEnquiryLead = { name: string; phone: string; message: string };
 
+export type WindowEnquiryLead = {
+  windowNeed: WindowNeed;
+  windowScope?: WindowScope;
+  phone: string;
+  name?: string;
+  area?: string;
+  jobSize?: string;
+  when?: WhenChoice;
+  details?: string;
+};
+
 export const bulkScrapSchema: Schema<BulkScrapLead> = {
   fields: ["scrapTypes", "phone", "name", "area", "quantity", "details"],
   check(input, errors) {
@@ -252,6 +278,24 @@ export const generalEnquirySchema: Schema<GeneralEnquiryLead> = {
     const phone = mobile(input, errors);
     const message = required(input, "message", errors, { missing: "Please write your message.", min: 5, max: 500 });
     return { name, phone, message };
+  },
+};
+
+export const windowEnquirySchema: Schema<WindowEnquiryLead> = {
+  fields: ["windowNeed", "windowScope", "phone", "name", "area", "jobSize", "when", "details"],
+  check(input, errors) {
+    const name = optional(input, "name", errors, 60);
+    const phone = mobile(input, errors);
+    const windowNeed = input.windowNeed;
+    if (!oneOf(WINDOW_NEEDS, windowNeed)) errors.windowNeed = "Tap what you need.";
+    const rawScope = input.windowScope;
+    const windowScope = oneOf(WINDOW_SCOPES, rawScope) ? rawScope : undefined;
+    const area = optional(input, "area", errors, 120);
+    const jobSize = optional(input, "jobSize", errors, 80);
+    const rawWhen = input.when;
+    const when = oneOf(WHEN_CHOICES, rawWhen) ? rawWhen : undefined;
+    const details = optional(input, "details", errors, 500);
+    return { windowNeed: windowNeed as WindowNeed, windowScope, phone, name, area, jobSize, when, details };
   },
 };
 

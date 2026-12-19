@@ -7,7 +7,7 @@
  * contain what the visitor typed into the form, which the privacy policy states.
  */
 import { readUtm } from "@/lib/utm";
-import { JOB_TYPES, SCRAP_CHOICES, WHEN_CHOICES, labelFor } from "@/schemas/lead.schema";
+import { JOB_TYPES, SCRAP_CHOICES, WHEN_CHOICES, WINDOW_NEEDS, WINDOW_SCOPES, labelFor } from "@/schemas/lead.schema";
 
 const RAW_URL = process.env.NEXT_PUBLIC_LEADS_WEBHOOK_URL?.trim() ?? "";
 /** Only a Google Apps Script web-app URL is accepted. */
@@ -122,15 +122,26 @@ export function leadRow(kind: string, reference: string, data: Record<string, un
     phone: text(data.phone),
     items: Array.isArray(data.scrapTypes)
       ? data.scrapTypes.map((v) => labelFor(SCRAP_CHOICES, String(v))).join(", ")
-      : data.jobType
-        ? labelFor(JOB_TYPES, String(data.jobType))
-        : "",
+      : data.windowNeed
+        ? labelFor(WINDOW_NEEDS, String(data.windowNeed))
+        : data.jobType
+          ? labelFor(JOB_TYPES, String(data.jobType))
+          : "",
     area: text(data.area),
     quantity: text(data.quantity),
-    details: text(data.details ?? data.message),
+    details: [data.windowScope ? labelFor(WINDOW_SCOPES, String(data.windowScope)) : "", text(data.details ?? data.message)]
+      .filter(Boolean)
+      .join(" — "),
     ...visitContext(),
     // Added Dec 2026; the Apps Script appends these after the existing columns.
-    jobType: kind === "bulk" ? labelFor(JOB_TYPES, "bulk-scrap") : data.jobType ? labelFor(JOB_TYPES, String(data.jobType)) : "",
+    jobType:
+      kind === "bulk"
+        ? labelFor(JOB_TYPES, "bulk-scrap")
+        : data.windowNeed
+          ? labelFor(WINDOW_NEEDS, String(data.windowNeed))
+          : data.jobType
+            ? labelFor(JOB_TYPES, String(data.jobType))
+            : "",
     jobSize: text(data.jobSize ?? (kind === "bulk" ? data.quantity : "")),
     when: data.when ? labelFor(WHEN_CHOICES, String(data.when)) : "",
   };

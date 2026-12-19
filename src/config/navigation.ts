@@ -10,6 +10,7 @@ export const primaryNav: NavLink[] = [
   { label: "Services", href: "/services" },
   { label: "Materials We Buy", href: "/materials" },
   ...(getPublishedRates() ? [{ label: "Rates", href: "/scrap-rates" }] : []),
+  { label: "Windows", href: "/windows" },
   { label: "Bulk Scrap", href: "/bulk-scrap" },
   { label: "Partners", href: "/partners" },
   { label: "Contact", href: "/contact" },
@@ -30,6 +31,7 @@ export function servicesMenu(): { heading: string; links: NavLink[] }[] {
       heading: "Dismantling",
       links: [
         ...servicesByGroup("dismantling").map((s) => ({ label: s.name, href: serviceHref(s) })),
+        { label: "New & used windows", href: "/windows" },
         { label: "All dismantling services", href: "/dismantling" },
       ],
     },
@@ -68,6 +70,7 @@ export function footerNav(): { heading: string; links: NavLink[] }[] {
       heading: "Company",
       links: [
         { label: "About", href: "/about" },
+        { label: "New & used windows", href: "/windows" },
         { label: "Bulk scrap enquiry", href: "/bulk-scrap" },
         { label: "Contractors & societies", href: "/partners" },
         ...(getPublishedRates() ? [{ label: "Scrap rates today", href: "/scrap-rates" }] : []),

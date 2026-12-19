@@ -909,7 +909,7 @@ export const services: Service[] = [
       { area: "Kitchen", items: ["Cabinets, shutters and trolleys", "Chimney, hob, sink and taps", "Old fridge, mixer and utensils (the platform stays)"] },
       { area: "Living and dining", items: ["TV units, showcases and sofas", "False ceiling and light fittings", "Curtain rods, blinds and mirrors"] },
       { area: "Bathrooms", items: ["Geyser and exhaust fan", "Mirror cabinets and accessories", "Taps and bolted-on fittings"] },
-      { area: "Windows and balcony", items: ["Window and box grills", "Aluminium sliding windows", "Safety doors and balcony grills"] },
+      { area: "Windows and balcony", items: ["MS window & box grills", "Domal & sliding aluminium windows", "Safety doors and balcony grills"] },
       { area: "Loft and storeroom", items: ["Old suitcases, trunks and cartons", "Raddi, books and utensils", "Broken appliances and everything else"] },
     ],
     prepare: [
@@ -1010,15 +1010,15 @@ export const services: Service[] = [
     slug: "old-window-removal",
     name: "Old Window Removal & Used Windows",
     group: "dismantling",
-    summary: "Taking out old aluminium sliding windows and MS grills, buying the metal, and selling good used windows.",
+    summary: "Removing old aluminium sliding & Domal windows and MS box grills, buying the metal, and supplying new or second-hand windows.",
     metaTitle: "Old Window Removal & Aluminium Window Scrap in Mumbai",
     metaDescription:
-      "Old aluminium sliding windows and MS grills removed on any floor in Mumbai. We take the glass too and pay for the metal, weighed in front of you. Photos on WhatsApp.",
-    h1: "Old window removal and buying in Mumbai",
+      "Old aluminium sliding windows, Domal frames and MS box grills removed on any floor in Mumbai. Metal paid by weight; new & second-hand windows also supplied.",
+    h1: "Old window & box grill removal in Mumbai",
     // Facts on this page come from the owner's answers of 8 Dec 2026.
     intro: [
-      "When a flat, office or whole building gets new windows, the old ones have to come out first: aluminium sliding windows and the MS grills fixed around them. This often happens during renovation, or across a building before redevelopment.",
-      "Our team removes them on any floor, including high floors, and takes everything away, glass included. Where the opening has to be ready for a new window, we take out the full frame, the way window-replacement teams do. We pay you for the metal, weighed in front of you and paid on the spot. Windows that come out in good condition are kept aside and sold as used windows.",
+      "When a flat, office or whole building upgrades to new windows, the old ones have to come out first: regular or Domal aluminium sliding windows, mosquito net shutters, and MS box or balcony grills. This happens during flat renovation, shop refits, or building redevelopment.",
+      "Our team removes them on any floor, including high floors, and takes everything away, glass included. Where the opening has to be ready for a new window, we take out the full frame cleanly and pay for the metal weighed on a digital scale. Want new 2-track / 3-track Domal windows with mosquito net or ready second-hand aluminium windows too? Visit our Mahim windows page to combine removal and installation in one bill.",
     ],
     // Placeholder until the owner's own window-removal photos arrive (public/images/real/).
     image: images.metalParts,
@@ -1027,10 +1027,10 @@ export const services: Service[] = [
       "Housing societies changing windows or grills across a building, or clearing before redevelopment",
       "Builders and contractors who need old windows and grills taken out",
       "Offices and shops being renovated or handed back",
-      "Anyone looking for used aluminium windows at a lower cost",
+      "Anyone looking for second-hand aluminium sliding windows or new Domal windows",
     ],
     accepts: [
-      "Aluminium sliding windows: shutters, frames and tracks",
+      "Aluminium sliding & Domal windows: shutters, tracks and mosquito net frames",
       "MS grills: window grills, box grills and safety grills",
       "Balcony grills",
       "The window glass, taken away with the frames",
@@ -1076,9 +1076,9 @@ export const services: Service[] = [
           "Inside our core area, Lower Parel to Khar Road, there is no minimum. Outside the core area, we take jobs with loads worth ₹5,000 or more. We usually remove everything in one visit, and one team usually finishes a full flat's windows in a day.",
       },
       {
-        question: "Do you sell used windows?",
+        question: "Do you sell new or second-hand aluminium windows?",
         answer:
-          "Yes. Windows that come out of a job in good condition are kept aside and sold as used windows. Stock changes with every job, so send the size you need on WhatsApp and we will tell you what is available.",
+          "Yes. Windows recovered intact are kept aside as second-hand aluminium windows, and we also custom-make new 2-track and 3-track Domal section windows with mosquito net (jali) shutters. Send your width × height on WhatsApp to check ready stock or book a site measurement.",
       },
     ],
     relatedServices: ["redevelopment-clearance", "home-dismantling", "property-clearance"],

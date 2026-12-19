@@ -40,7 +40,7 @@ export function buildLlmsTxt(): string {
   lines.push("- How to enquire: fill a short form on the website (opens WhatsApp) or call/WhatsApp directly");
   lines.push("- Languages: English, Hindi, Marathi");
   lines.push("- Dismantling: hotels, restaurants, offices, flats, villas and bungalows, done by our own labour. We take apart and remove furniture, ACs, kitchens, false ceilings, partitions, wiring, fittings, grills and all the junk; we do not do civil work (no wall breaking or debris removal)");
-  lines.push("- Old windows: our team removes old aluminium, wooden and iron windows and grills, buys them as scrap, and sells good used windows");
+  lines.push("- Old & new windows: our team removes old aluminium windows and MS safety / box grills, buys them as scrap, and supplies both brand-new 2-track / 3-track Domal section windows with mosquito net shutters and checked second-hand aluminium windows");
   lines.push("- Dismantling settlement, agreed before work starts: we pay for the scrap, or charge only for labour, or adjust one against the other");
   lines.push("");
 
@@ -48,6 +48,7 @@ export function buildLlmsTxt(): string {
   lines.push(link("Sell scrap (bulk scrap enquiry)", "/bulk-scrap#quote"));
   lines.push(link("Clear a room, flat, office, shop, godown or factory", "/services/property-clearance#quote"));
   lines.push(link("Dismantle a hotel, office, flat or bungalow interior, or remove old windows", "/dismantling"));
+  lines.push(link("Buy new Domal or second-hand aluminium windows, or exchange old windows & box grills", "/windows"));
   lines.push(link("Contact, address and map", "/contact"));
   lines.push("");
 

@@ -292,6 +292,14 @@ export const images = {
     credit: "Wikimedia Commons (CC0)",
     source: "https://commons.wikimedia.org/wiki/File:Old_wooden_building_demolition_in_Ebisu_2.jpg",
   },
+  aluminiumWindows: {
+    src: "/images/aluminium-sliding-windows.webp",
+    alt: "Newly fitted dark-bronze three-track aluminium sliding glass window in a bright Mumbai apartment",
+    width: 1600,
+    height: 1200,
+    credit: "Shree Hanuman Mart reference photo",
+    source: "local-asset",
+  },
 } satisfies Record<string, RegisteredImage>;
 
 export type ImageKey = keyof typeof images;

@@ -74,8 +74,8 @@ export default function DismantlingPage() {
       <PageHero
         title="Dismantling services in Mumbai"
         intro={[
-          "When a hotel closes, an office lease ends, a flat is renovated or a bungalow is rebuilt, everything fitted inside has to come out first: furniture, ACs, kitchens, false ceilings, partitions, wiring, doors, windows and grills.",
-          "Our own labour takes it all apart, removes the junk and keeps the metal and appliances aside, so their value can settle the job. We stop at the structure; we do not do civil work.",
+          "When a hotel closes, an office lease ends, a flat is renovated or a bungalow is rebuilt, everything fitted inside has to come out first: furniture, ACs, kitchens, false ceilings, partitions, wiring, doors, aluminium sliding / Domal windows, and MS box grills.",
+          "Our own labour takes it all apart, removes the junk and keeps the metal and appliances aside, so their value can settle the job. Upgrading windows too? We supply new Domal and second-hand aluminium windows with old-frame exchange. We stop at the structure; we do not do civil work.",
         ]}
         crumbs={[
           { name: "Services", path: "/services" },
