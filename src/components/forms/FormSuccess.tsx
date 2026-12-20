@@ -46,8 +46,9 @@ export function FormSuccess() {
       {last ? (
         <>
           <p className="mt-5 text-lg leading-relaxed text-ink-soft">
-            WhatsApp should have opened with your enquiry filled in. <strong>Press send in WhatsApp</strong> so it reaches us —
-            and attach photos in the same chat if you have them.
+            WhatsApp should have opened with your enquiry filled in.{" "}
+            <strong>In WhatsApp, tap the paperclip to attach your photos, then press Send.</strong> Photos are not uploaded on
+            this website.
           </p>
           <p className="mt-6 border-l-4 border-signal bg-signal/10 px-4 py-3 text-ink">
             Your reference: <strong className="font-display tracking-wide">{last.reference}</strong>

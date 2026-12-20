@@ -45,7 +45,8 @@ export function PropertyClearanceForm({ context, defaults }: { context?: string;
       idPrefix={idPrefix}
       ariaLabel="Get a quote for a job"
       submitLabel="Send on WhatsApp"
-      photoNote="Have photos of the place? Send them in the same WhatsApp chat — it helps us plan and quote."
+      showPickupTiming
+      photoNote="After WhatsApp opens, tap the paperclip in the chat and attach your photos, then press Send. Photos are not uploaded on this website."
     >
       <div className="sm:col-span-2" onChange={(ev) => setJob((ev.target as HTMLInputElement).value)}>
         <ChoiceChips

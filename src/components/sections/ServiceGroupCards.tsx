@@ -61,10 +61,10 @@ export function ServiceGroupCards() {
                       <li key={s.slug} className="border-b border-rule">
                         <Link
                           href={serviceHref(s)}
-                          className="group flex items-center justify-between gap-3 py-2.5 font-semibold text-ink hover:text-accent-strong"
+                          className="group sl"
                         >
                           {s.name}
-                          <ArrowRight className="size-4 shrink-0 text-forest transition-transform group-hover:translate-x-1" aria-hidden="true" />
+                          <ArrowRight className="sa" aria-hidden="true" />
                         </Link>
                       </li>
                     ))}

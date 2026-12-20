@@ -69,6 +69,11 @@ export function organizationSchema(): JsonLd {
       "old window removal",
       "new aluminium windows",
       "used windows",
+      "invisible grills",
+      "invisible grill for balcony",
+      "invisible grill for windows",
+      "invisible grill installation",
+      "invisible grill installer mumbai",
     ],
     hasOfferCatalog: {
       "@type": "OfferCatalog",

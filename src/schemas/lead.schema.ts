@@ -89,11 +89,12 @@ export const WINDOW_NEEDS = [
   { value: "buy-used", label: "Buy second-hand windows" },
   { value: "exchange", label: "Exchange (Old out + New in)" },
   { value: "remove-only", label: "Sell old windows & grills" },
+  { value: "invisible-grill", label: "Invisible grill for balcony / window" },
 ] as const;
 
 export const WINDOW_SCOPES = [
   { value: "supply-and-fit", label: "With fitting" },
-  { value: "supply-only", label: "Window only (pickup / delivery)" },
+  { value: "supply-only", label: "Supply only (pickup / delivery)" },
 ] as const;
 
 /** When the job should happen. Optional. */

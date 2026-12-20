@@ -4,27 +4,54 @@ import Script from "next/script";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { CLARITY_ID, CONSENT_KEY, GA_ID, getConsent, track, type ConsentValue } from "@/lib/analytics";
-import { captureSource, logClick } from "@/lib/tracking";
-import { captureUtm } from "@/lib/utm";
+
+type LogAction = "call" | "whatsapp" | "quote";
+type PendingClick = { action: LogAction; placement: string };
+
+function ensureGtagStub() {
+  if (!GA_ID || typeof window === "undefined") return;
+  window.dataLayer = window.dataLayer || [];
+  if (!window.gtag) {
+    window.gtag = (...args: unknown[]) => {
+      window.dataLayer!.push(args);
+    };
+  }
+}
 
 /**
- * Site-wide client behaviour, kept in one small island:
- *  - remembers how the visitor arrived (UTM tags, referrer: Google, ChatGPT, QR…)
- *  - logs Call / WhatsApp / Get-a-quote clicks to the owner's Google Sheet
- *    (no personal data, no cookies) and to GA4 when consented — via event
- *    delegation, so the buttons themselves stay server-rendered
+ * Site-wide consent banner and click tracking, kept in one small island:
  *  - asks for analytics consent and only then loads GA4 and Microsoft Clarity
  *    (no banner at all when neither is configured)
+ *  - remembers how the visitor arrived (UTM tags, referrer: Google, ChatGPT, QR…)
+ *  - logs Call / WhatsApp / Get-a-quote clicks to the owner's Google Sheet
+ *    (no personal data, no cookies) and to GA4 when consented
+ * The consent banner stays immediate. Tracking code loads on first interaction
+ * or browser idle time, so it stays out of the initial page load.
  */
 export function SiteClient() {
   const [consent, setConsent] = useState<ConsentValue | null | "unknown">("unknown");
 
   useEffect(() => {
-    captureUtm();
-    captureSource();
-    // Reading localStorage must happen after hydration.
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    setConsent(getConsent());
+    let cancelled = false;
+    let started = false;
+    let logClick: ((action: LogAction, placement: string) => void) | null = null;
+    const pending: PendingClick[] = [];
+
+    const startTracking = () => {
+      if (started || cancelled) return;
+      started = true;
+      Promise.all([import("@/lib/tracking"), import("@/lib/utm")])
+        .then(([tracking, utm]) => {
+          if (cancelled) return;
+          utm.captureUtm();
+          tracking.captureSource();
+          logClick = tracking.logClick;
+          for (const click of pending.splice(0)) logClick(click.action, click.placement);
+        })
+        .catch(() => {
+          /* tracking is optional; never affect the page */
+        });
+    };
 
     const onClick = (e: MouseEvent) => {
       const a = (e.target as Element | null)?.closest?.("a");
@@ -32,20 +59,51 @@ export function SiteClient() {
       const href = a.getAttribute("href") ?? "";
       const placement = a.getAttribute("data-placement") ?? "inline";
       const page = window.location.pathname;
+      let action: LogAction | null = null;
       if (href.startsWith("tel:")) {
         track("click_call", { placement, page });
         track("phone_click", { placement, page });
-        logClick("call", placement);
+        action = "call";
       } else if (href.startsWith("https://wa.me/")) {
         track("click_whatsapp", { placement, page });
         track("whatsapp_click", { placement, page });
-        logClick("whatsapp", placement);
+        action = "whatsapp";
       } else if (href.endsWith("#quote")) {
-        logClick("quote", placement);
+        action = "quote";
       }
+      if (!action) return;
+      if (logClick) logClick(action, placement);
+      else pending.push({ action, placement });
     };
+
     document.addEventListener("click", onClick, { capture: true });
-    return () => document.removeEventListener("click", onClick, { capture: true });
+
+    const idleWindow = window as Window & {
+      requestIdleCallback?: (callback: () => void, options?: { timeout: number }) => number;
+      cancelIdleCallback?: (handle: number) => void;
+    };
+    const idleHandle =
+      typeof idleWindow.requestIdleCallback === "function"
+        ? idleWindow.requestIdleCallback(startTracking, { timeout: 2500 })
+        : undefined;
+    const timeoutHandle = idleHandle === undefined ? window.setTimeout(startTracking, 1500) : undefined;
+    window.addEventListener("pointerdown", startTracking, { once: true, passive: true });
+    window.addEventListener("keydown", startTracking, { once: true });
+
+    // Reading localStorage must happen after hydration.
+    const stored = getConsent();
+    if (stored === "granted") ensureGtagStub();
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setConsent(stored);
+
+    return () => {
+      cancelled = true;
+      document.removeEventListener("click", onClick, { capture: true });
+      window.removeEventListener("pointerdown", startTracking);
+      window.removeEventListener("keydown", startTracking);
+      if (idleHandle !== undefined) idleWindow.cancelIdleCallback?.(idleHandle);
+      if (timeoutHandle !== undefined) window.clearTimeout(timeoutHandle);
+    };
   }, []);
 
   if (!GA_ID && !CLARITY_ID) return null;
@@ -56,6 +114,7 @@ export function SiteClient() {
     } catch {
       /* storage unavailable: decision applies to this page view only */
     }
+    if (value === "granted") ensureGtagStub();
     setConsent(value);
   };
 
@@ -63,10 +122,10 @@ export function SiteClient() {
     <>
       {consent === "granted" && GA_ID && (
         <>
-          <Script src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`} strategy="afterInteractive" />
-          <Script id="ga4-init" strategy="afterInteractive">
+          <Script id="ga4-init" strategy="lazyOnload">
             {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}window.gtag=gtag;gtag('js',new Date());gtag('config','${GA_ID}',{anonymize_ip:true});`}
           </Script>
+          <Script src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`} strategy="lazyOnload" />
         </>
       )}
       {consent === "granted" && CLARITY_ID && (

@@ -523,4 +523,85 @@ export const mumbaiPosts: BlogPost[] = [
       },
     ],
   },
+  {
+    slug: "invisible-grill-installation-mumbai",
+    title: "Invisible grill installation in Mumbai: how it works and what to check",
+    metaTitle: "Invisible Grill Installation in Mumbai: Process & Checks",
+    description:
+      "How invisible grill installation works in Mumbai — site measurement, track fitting, wire tensioning, safety checks and the questions to ask before you book.",
+    excerpt:
+      "Thin wires, a clear view and a safe balcony. Here is how professional invisible grill installation is actually done, step by step.",
+    publishedAt: "2026-12-20",
+    image: images.invisibleGrillBalcony,
+    takeaways: [
+      "Invisible grills use thin stainless steel wires fixed between top and bottom tracks across a balcony or window opening.",
+      "A proper job starts with site measurement and a written quote, not a rough guess over the phone.",
+      "The tracks must be levelled and anchored to the wall, ceiling or railing before any wire is run.",
+      "Every wire should be pulled tight and locked, then checked before handover.",
+    ],
+    relatedServices: ["old-window-removal"],
+    relatedMaterials: ["aluminium-scrap", "iron-scrap"],
+    published: true,
+    body: [
+      {
+        type: "p",
+        text: "An invisible grill is a row of thin stainless steel wires fixed tightly between a top track and a bottom track. From inside the flat it looks like a clear opening; from outside it is a barrier that stops children, pets and birds from getting through the gap. In Mumbai, where most flats have a balcony or a large window that opens out, invisible grills are a common replacement for heavy MS safety grills.",
+      },
+      { type: "h2", text: "What is an invisible grill?" },
+      {
+        type: "p",
+        text: "The grill is made of three parts: an aluminium track at the top, an aluminium track at the bottom, and stainless steel wires stretched vertically between them. The wires sit at an even spacing and are locked into the tracks. Because the wires are thin, air and daylight come in and the view stays open. Because they are pulled tight, the gap cannot be pushed apart by hand.",
+      },
+      { type: "h2", text: "How installation works, step by step" },
+      {
+        type: "p",
+        text: "A professional installer follows the same sequence on almost every job. If someone offers to fix a grill without measuring first, ask why.",
+      },
+      {
+        type: "ol",
+        items: [
+          "Site visit and measurement: the fitter measures every balcony, window and open area, and checks the wall, ceiling, railing and floor height.",
+          "Written quote: you get the scope in writing, including the number of openings, the track colour and whether an old MS grill is being removed.",
+          "Track and anchor fitting: the top and bottom tracks are levelled and fixed with anchors suited to concrete, brick or the railing.",
+          "Wire fitting and tensioning: stainless steel wires are run at even spacing and pulled taut one by one with locking fittings.",
+          "Safety check and handover: every wire is checked for tension and alignment, the work area is cleaned, and you are shown how to care for the grill.",
+        ],
+      },
+      { type: "h2", text: "Balcony, window or open area: where invisible grills fit" },
+      {
+        type: "p",
+        text: "Invisible grills are most often fitted on flat balconies, utility balconies, terraces and large windows that open outward. They also work on staircases, ducts and open corridors where a fixed barrier is needed without blocking light. The same track-and-wire method applies to all of them; only the size of the opening and the fixing surface change.",
+      },
+      { type: "h2", text: "Invisible grill vs MS safety grill" },
+      {
+        type: "ul",
+        items: [
+          "View: MS grills block a large part of the view; thin wires keep the opening clear.",
+          "Cleaning: wires are easy to wipe and do not collect dust on thick bars.",
+          "Safety: both act as a barrier, but the wires must be tight and evenly spaced to work properly.",
+          "Old grill: if an MS grill is already fixed, it has to be removed before the new tracks go up — and the old metal has scrap value.",
+        ],
+      },
+      { type: "h2", text: "Questions to ask before booking installation" },
+      {
+        type: "ul",
+        items: [
+          "Will you measure the openings on site before quoting?",
+          "What is included in the written quote — tracks, wires, fittings and labour?",
+          "Will the old MS grill be removed as part of the job, and is its scrap value adjusted in the bill?",
+          "How will the tracks be fixed if the opening has a glass railing, a concrete beam or a brick wall?",
+          "Who will do the fitting — their own team or outside labour?",
+        ],
+      },
+      { type: "h2", text: "Getting a quote in Mumbai" },
+      {
+        type: "p",
+        text: "Take a photo of each balcony or window from inside the room, note the number of openings and your area, and send them on WhatsApp. A measured quote is given after a site visit; most balcony and window openings are finished in a single visit depending on the number of openings, floor height and lift access.",
+      },
+      {
+        type: "cta",
+        text: "Need an invisible grill fitted in your flat, shop or office? Send balcony photos on WhatsApp for a site measurement.",
+      },
+    ],
+  },
 ];

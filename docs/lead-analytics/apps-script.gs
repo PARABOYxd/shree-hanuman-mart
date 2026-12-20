@@ -44,7 +44,7 @@ function doPost(e) {
         now, clean_(data.reference, 40), clean_(data.kind, 20), clean_(data.name, 80), phone_(data.phone), clean_(data.items, 200),
         clean_(data.area, 150), clean_(data.quantity, 80), clean_(data.details, 600), clean_(data.page, 200),
         clean_(data.context, 120), clean_(data.source, 60), clean_(data.medium, 60), clean_(data.campaign, 80),
-        clean_(data.landing, 200), clean_(data.device, 20), "New", null, "",
+        clean_(data.landing, 200), clean_(data.device, 20), "New", "", "",
         clean_(data.jobType, 60), clean_(data.jobSize, 80), clean_(data.when, 40)
       ]);
       notify_(data);

@@ -2,6 +2,7 @@
 
 import { Camera, CircleAlert } from "lucide-react";
 import { WhatsAppIcon } from "@/components/shared/WhatsAppIcon";
+import { PickupTimingNote } from "@/components/shared/PickupTimingNote";
 import { cx } from "@/lib/utils/cx";
 import { Honeypot } from "./FormField";
 import type { Notice } from "./useLeadForm";
@@ -15,6 +16,7 @@ type Props = {
   submitting: boolean;
   submitLabel: string;
   photoNote?: string;
+  showPickupTiming?: boolean;
   onSubmit: (e: React.FormEvent<HTMLFormElement>) => void;
   onChange: (e: React.FormEvent<HTMLFormElement>) => void;
   onFocusCapture: () => void;
@@ -29,6 +31,7 @@ export function FormShell({
   submitting,
   submitLabel,
   photoNote,
+  showPickupTiming = false,
   onSubmit,
   onChange,
   onFocusCapture,
@@ -60,14 +63,6 @@ export function FormShell({
 
       <div className="grid gap-5 sm:grid-cols-2">{children}</div>
 
-      {photoNote && (
-        <p className="mt-6 flex gap-3 border-t border-rule pt-5 text-[0.92rem] text-ink-soft">
-          <Camera className="mt-0.5 size-5 shrink-0 text-forest" aria-hidden="true" />
-          <span>{photoNote}</span>
-        </p>
-      )}
-
-
       {notice && (
         <div
           ref={noticeRef}
@@ -92,15 +87,25 @@ export function FormShell({
         </div>
       )}
 
+      {photoNote && (
+        <div className="mt-6 flex gap-3 border-l-4 border-signal bg-signal/10 px-4 py-3 text-[0.95rem] text-ink">
+          <Camera className="mt-0.5 size-5 shrink-0 text-forest" aria-hidden="true" />
+          <p>
+            <strong className="font-semibold">Photos:</strong> {photoNote}
+          </p>
+        </div>
+      )}
+
       <button
         type="submit"
         disabled={submitting}
         aria-busy={submitting || undefined}
-        className="mt-7 inline-flex min-h-13 w-full items-center justify-center gap-2.5 rounded-sm bg-accent px-6 text-base font-semibold text-white transition-colors hover:bg-accent-strong disabled:cursor-wait disabled:opacity-70 sm:w-auto"
+        className="mt-6 inline-flex min-h-13 w-full items-center justify-center gap-2.5 rounded-sm bg-accent px-6 text-base font-semibold text-white transition-colors hover:bg-accent-strong disabled:cursor-wait disabled:opacity-70 sm:w-auto"
       >
         <WhatsAppIcon className="size-5" />
         {submitting ? "Opening WhatsApp…" : submitLabel}
       </button>
+      {showPickupTiming && <PickupTimingNote className="mt-3" />}
       <p className="mt-3 text-sm text-muted">
         WhatsApp will open with your details filled in — just press <strong>Send</strong>. We reply on the same chat. See our{" "}
         <a href="/privacy-policy" className="underline">

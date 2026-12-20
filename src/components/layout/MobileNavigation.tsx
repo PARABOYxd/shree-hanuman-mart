@@ -36,16 +36,16 @@ export function MobileNavigation({
         type="button"
         className="inline-flex size-11 items-center justify-center rounded-sm border border-ink/20 text-ink"
         aria-expanded={open}
-        aria-controls={panelId}
+        aria-controls={open ? panelId : undefined}
         aria-label={open ? "Close menu" : "Open menu"}
         onClick={() => setOpen((v) => !v)}
       >
         {open ? <X className="size-5" aria-hidden="true" /> : <Menu className="size-5" aria-hidden="true" />}
       </button>
 
+      {open && (
       <div
         id={panelId}
-        hidden={!open}
         className="fixed inset-x-0 bottom-0 top-[4.5rem] z-40 overflow-y-auto border-t border-rule bg-paper pb-28"
       >
         <nav aria-label="Mobile" className="px-5 py-4 sm:px-8">
@@ -79,6 +79,7 @@ export function MobileNavigation({
           </Link>
         </nav>
       </div>
+      )}
     </div>
   );
 }

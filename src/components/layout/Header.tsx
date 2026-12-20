@@ -31,7 +31,7 @@ export function Header() {
                 <li key={item.href} className="group relative">
                   <Link
                     href="/services"
-                    className="inline-flex items-center gap-1 whitespace-nowrap px-1.5 py-2 text-[0.86rem] font-medium text-ink-soft hover:text-forest 2xl:px-2.5 2xl:text-[0.94rem]"
+                    className="inline-flex items-center gap-1 nl"
                   >
                     Services
                     <ChevronDown
@@ -47,7 +47,7 @@ export function Header() {
                           <ul className="mt-3 space-y-0.5">
                             {group.links.map((l) => (
                               <li key={l.href}>
-                                <Link href={l.href} className="block py-1.5 text-[0.94rem] text-ink hover:text-accent-strong">
+                                <Link href={l.href} className="ml">
                                   {l.label}
                                 </Link>
                               </li>
@@ -70,7 +70,7 @@ export function Header() {
                 <li key={item.href}>
                   <Link
                     href={item.href}
-                    className="whitespace-nowrap px-1.5 py-2 text-[0.86rem] font-medium text-ink-soft hover:text-forest 2xl:px-2.5 2xl:text-[0.94rem]"
+                    className="nl"
                   >
                     {item.label}
                   </Link>

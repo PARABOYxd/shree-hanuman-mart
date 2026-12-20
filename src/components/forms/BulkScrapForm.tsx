@@ -26,7 +26,8 @@ export function BulkScrapForm({ context, defaults }: { context?: string; default
       idPrefix={idPrefix}
       ariaLabel="Sell scrap"
       submitLabel="Send on WhatsApp"
-      photoNote="Have photos? Send them in the same WhatsApp chat — it helps us give the right price."
+      showPickupTiming
+      photoNote="After WhatsApp opens, tap the paperclip in the chat and attach your photos, then press Send. Photos are not uploaded on this website."
     >
       <ChoiceChips
         {...f}

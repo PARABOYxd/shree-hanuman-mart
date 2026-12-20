@@ -17,6 +17,8 @@ import { FeatureSplit, type Feature } from "@/components/sections/FeatureSplit";
 import { ProcessSection } from "@/components/sections/ProcessSection";
 import { TrustSection } from "@/components/sections/TrustSection";
 import { EnquirySection } from "@/components/sections/EnquirySection";
+import { ReviewsSection } from "@/components/sections/ReviewsSection";
+import { getGoogleReviews } from "@/lib/google-reviews";
 import { FAQSection } from "@/components/sections/FAQSection";
 import { ServiceAreaSection } from "@/components/sections/ServiceAreaSection";
 import { CTASection } from "@/components/sections/CTASection";
@@ -68,7 +70,9 @@ const clearanceFeatures: Feature[] = [
   },
 ];
 
-export default function HomePage() {
+export default async function HomePage() {
+  const googleReviews = await getGoogleReviews();
+
   return (
     <>
       <HeroSection />
@@ -78,21 +82,29 @@ export default function HomePage() {
       <section className="border-t border-rule bg-forest text-paper" aria-labelledby="home-windows-title">
         <Container className="flex flex-col gap-6 py-10 sm:py-12 lg:flex-row lg:items-center lg:justify-between">
           <div className="max-w-2xl">
-            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-signal">Domal · Sliding · Box Grill Exchange</p>
+            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-signal">Domal · Sliding · Invisible Grills · Exchange</p>
             <h2 id="home-windows-title" className="mt-2 font-display text-2xl font-bold sm:text-3xl">
-              New Domal &amp; second-hand aluminium windows
+              New Domal windows, second-hand stock &amp; invisible grills
             </h2>
             <p className="mt-2 leading-relaxed text-paper/80">
-              Ordering new 2-track or 3-track Domal windows with mosquito net shutter, or buying ready second-hand windows? We supply,
-              fit, remove old frames &amp; MS box grills, and adjust the scrap credit in your bill.
+              Ordering new 2-track or 3-track Domal windows with mosquito net shutter, buying ready second-hand windows, or fitting
+              invisible grills for balconies? We supply and fit with our own team, remove old frames &amp; MS box grills, and adjust the scrap credit in your bill.
             </p>
           </div>
-          <Link
-            href="/windows"
-            className="inline-flex shrink-0 items-center gap-2 self-start rounded-sm bg-signal px-5 py-3 text-sm font-bold text-ink transition-colors hover:bg-paper lg:self-center"
-          >
-            Explore Domal &amp; used windows <ArrowRight className="size-4" aria-hidden="true" />
-          </Link>
+          <div className="flex shrink-0 flex-col gap-3 self-start sm:flex-row lg:self-center">
+            <Link
+              href="/windows"
+              className="inline-flex items-center gap-2 rounded-sm bg-signal px-5 py-3 text-sm font-bold text-ink transition-colors hover:bg-paper"
+            >
+              Explore windows &amp; invisible grills <ArrowRight className="size-4" aria-hidden="true" />
+            </Link>
+            <Link
+              href="/windows#invisible-grill"
+              className="inline-flex items-center gap-2 rounded-sm border border-paper/30 px-5 py-3 text-sm font-bold text-paper transition-colors hover:border-paper"
+            >
+              Invisible grill installation in Mumbai <ArrowRight className="size-4" aria-hidden="true" />
+            </Link>
+          </div>
         </Container>
       </section>
       <MaterialsSection limit={8} className="border-t border-rule" />
@@ -100,6 +112,7 @@ export default function HomePage() {
       <ProcessSection tone="light" intro="A straightforward process from first message to collection." />
       <TrustSection />
       <EnquirySection form="property" context="Homepage" title="Get a quote for your job" />
+      <ReviewsSection reviews={googleReviews.reviews} rating={googleReviews.rating} total={googleReviews.total} />
       <FAQSection faqs={homepageFaqs} intro="Short answers to what most people ask before selling scrap or booking a clearance." />
       <ServiceAreaSection />
       <CTASection />

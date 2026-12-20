@@ -11,7 +11,7 @@ export function FaqList({ faqs }: { faqs: Faq[] }) {
     <div className="border-b border-rule">
       {faqs.map((f) => (
         <details key={f.question} className="group border-t border-rule">
-          <summary className="flex cursor-pointer list-none items-start justify-between gap-6 py-5 font-display text-[1.07rem] font-bold text-ink marker:hidden [&::-webkit-details-marker]:hidden">
+          <summary className="fs">
             {f.question}
             <Plus className="mt-0.5 size-5 shrink-0 text-forest transition-transform group-open:rotate-45" aria-hidden="true" />
           </summary>

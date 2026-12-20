@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
-import { absoluteUrl, siteConfig } from "@/config/site";
+import { absoluteUrl } from "@/config/site";
+import { getLastUpdated } from "@/lib/updated";
 import { getPublishedMaterials, getPublishedServices } from "@/lib/catalog";
 import { getPublishedPosts } from "@/lib/blog";
 import { langPages } from "@/data/lang-pages";
@@ -13,10 +14,10 @@ import {
 } from "@/lib/pseo";
 
 /**
- * Update when site content changes materially. A fixed date is more honest to
- * crawlers than the build time, which would mark every page as changed.
+ * Latest real content change: manual content date, published rates or a
+ * published article. Never the build time, which would mark every page as changed.
  */
-const CONTENT_UPDATED = siteConfig.contentUpdated;
+const CONTENT_UPDATED = getLastUpdated();
 
 type Entry = MetadataRoute.Sitemap[number];
 const entry = (path: string, priority: number, lastModified = CONTENT_UPDATED): Entry => ({

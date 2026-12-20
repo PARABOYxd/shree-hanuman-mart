@@ -16,12 +16,12 @@ export function MaterialTile({ material, href }: { material: Material; href?: st
           width={material.image.width}
           height={material.image.height}
           sizes="(min-width: 1024px) 280px, (min-width: 640px) 33vw, 50vw"
-          className="aspect-[3/2] w-full rounded-sm bg-paper-deep object-cover transition-opacity group-hover:opacity-90"
+          className="mi"
         />
-        <span className="mt-3 block font-display text-[1.05rem] font-bold text-ink group-hover:text-accent-strong">
+        <span className="mn">
           {material.name}
         </span>
-        <span className="mt-1 block text-sm leading-relaxed text-muted">{material.summary}</span>
+        <span className="ms">{material.summary}</span>
       </Link>
     </li>
   );

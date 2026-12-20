@@ -30,7 +30,7 @@ const coreMaterials: Material[] = [
       "Iron is the most common scrap by weight. It turns up in almost every clearance: machine beds and bodies, grills and gates, old pipes, manhole covers, brackets, frames and structural pieces.",
       "Because it is sold by weight, iron scrap is usually worth selling once it reaches bulk quantities. Grade matters: heavy, clean cast iron is valued differently from light, rusted or mixed iron.",
     ],
-    image: images.scrapYardGrab,
+    image: images.ironScrap,
     examples: [
       "Cast iron machine beds, housings and pulleys",
       "Grills, gates, shutters and railings",
@@ -186,7 +186,7 @@ const coreMaterials: Material[] = [
       "Copper is among the highest-value scrap metals, which makes grading important. Clean, bright copper wire is valued very differently from insulated cable, burnt wire or copper mixed with brass and steel.",
       "If you have copper in bulk — from electrical work, AC and refrigeration, motor rewinding or factory maintenance — share photos and an approximate weight so it can be graded and quoted properly.",
     ],
-    image: images.copperCoil,
+    image: images.copperWireScrap,
     examples: [
       "Bare bright copper wire",
       "Insulated copper cable and wiring",
@@ -235,7 +235,7 @@ const coreMaterials: Material[] = [
       "Aluminium scrap comes in many forms — extruded sections from windows and partitions, cast parts from engines and machines, sheet, foil, cable and machining turnings. Each form is graded differently.",
       "Office and shop clearances often contain a surprising amount of aluminium in partition frames, false-ceiling grids and display fixtures. Keeping it separate from steel increases its value.",
     ],
-    image: images.metalParts,
+    image: images.aluminiumScrap,
     examples: [
       "Window, door and partition sections",
       "Aluminium castings and machine parts",
@@ -285,7 +285,7 @@ const coreMaterials: Material[] = [
       "Brass is a copper-zinc alloy found in plumbing fittings, valves, taps, locks, hardware, electrical terminals and decorative items. It is a valuable non-ferrous scrap, especially when clean and segregated.",
       "Manufacturers of brass components also generate turnings and rejects, which can be sold in bulk on a regular basis.",
     ],
-    image: images.metalGears,
+    image: images.brassScrap,
     examples: [
       "Plumbing fittings, valves and taps",
       "Locks, hinges and door hardware",
@@ -621,7 +621,7 @@ const coreMaterials: Material[] = [
       "Electrical scrap combines several valuable metals: copper and aluminium in cables and windings, steel in panel enclosures and motor bodies, and brass in terminals and fittings.",
       "Rewiring projects, factory maintenance and building clearances produce electrical scrap in bulk. Tell us what you have and whether anything still works.",
     ],
-    image: images.electricalSwitchgear,
+    image: images.electricalScrap,
     examples: [
       "Electric motors and starters",
       "Power and control cables",

@@ -1,7 +1,6 @@
 import { cx } from "@/lib/utils/cx";
 
-const control =
-  "mt-1.5 block w-full rounded-sm border bg-white px-3.5 py-3 text-base text-ink placeholder:text-muted/70 focus:border-forest focus:outline-none focus:ring-2 focus:ring-forest/25";
+const control = "fc";
 
 type BaseProps = {
   name: string;
@@ -178,14 +177,7 @@ export function ChoiceChips({
                 data-multi={multiple ? "" : undefined}
                 className="peer sr-only"
               />
-              <span
-                className={cx(
-                  "inline-flex min-h-11 items-center rounded-sm border px-3.5 text-[0.95rem] text-ink transition-colors",
-                  "peer-checked:border-forest peer-checked:bg-forest peer-checked:text-paper",
-                  "peer-focus-visible:outline peer-focus-visible:outline-3 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-signal",
-                  error ? "border-danger bg-white" : "border-ink/25 bg-white hover:border-forest",
-                )}
-              >
+              <span className={cx("oc", error && "oce")}>
                 {o.label}
               </span>
             </label>

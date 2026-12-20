@@ -6,6 +6,7 @@ import { Container } from "@/components/shared/Container";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { ButtonLink } from "@/components/shared/Button";
 import { PhoneButton, WhatsAppButton } from "@/components/shared/ContactButtons";
+import { PickupTimingNote } from "@/components/shared/PickupTimingNote";
 
 /** Inner-page hero: breadcrumbs, H1, intro and an above-the-fold CTA. */
 export function PageHero({
@@ -57,13 +58,16 @@ export function PageHero({
             </ul>
           ) : null}
           {showCtas && (
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-              <ButtonLink href={quoteHref} variant="primary" size="lg" placement="page-hero">
-                {quoteLabel}
-              </ButtonLink>
-              <WhatsAppButton placement="page-hero" topic={topic} size="lg" />
-              <PhoneButton placement="page-hero" size="lg" />
-            </div>
+            <>
+              <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+                <ButtonLink href={quoteHref} variant="primary" size="lg" placement="page-hero">
+                  {quoteLabel}
+                </ButtonLink>
+                <WhatsAppButton placement="page-hero" topic={topic} size="lg" />
+                <PhoneButton placement="page-hero" size="lg" />
+              </div>
+              <PickupTimingNote className="mt-4" />
+            </>
           )}
         </div>
         {image && (

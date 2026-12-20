@@ -3,26 +3,19 @@ import { cx } from "@/lib/utils/cx";
 
 export type ButtonVariant = "primary" | "secondary" | "outline" | "outlineLight" | "light" | "text";
 
-const base =
-  "inline-flex items-center justify-center gap-2 rounded-sm font-semibold transition-colors duration-150 disabled:cursor-not-allowed disabled:opacity-60";
-
 export type ButtonSize = "md" | "lg";
-const sizes: Record<ButtonSize, string> = {
-  md: "min-h-12 px-5 text-[0.95rem]",
-  lg: "min-h-13 px-6 text-base",
-};
 
 const variants: Record<ButtonVariant, string> = {
-  primary: "bg-accent text-white hover:bg-accent-strong",
-  secondary: "bg-forest text-paper hover:bg-forest-deep",
-  outline: "border border-ink/25 text-ink hover:border-ink hover:bg-ink/[0.03]",
-  outlineLight: "border border-paper/40 text-paper hover:border-paper hover:bg-paper/5",
-  light: "bg-paper text-forest hover:bg-white",
-  text: "text-accent-strong underline-offset-4 hover:underline",
+  primary: "bp",
+  secondary: "bs",
+  outline: "bo",
+  outlineLight: "bol",
+  light: "bx",
+  text: "btx",
 };
 
 export function buttonClass(variant: ButtonVariant = "primary", className?: string, size: ButtonSize = "md") {
-  return cx(base, variant === "text" ? "" : sizes[size], variants[variant], className);
+  return cx("bt", variant === "text" ? "" : size === "lg" ? "bl" : "bm", variants[variant], className);
 }
 
 type ButtonLinkProps = {

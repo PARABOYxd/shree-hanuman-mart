@@ -47,7 +47,10 @@ export function EnquirySection({
           <h3 className="text-sm font-semibold uppercase tracking-[0.14em] text-forest">What happens next</h3>
           <ol className="mt-4 space-y-4 text-[0.97rem] text-ink-soft">
             <li className="border-l-2 border-accent pl-4">WhatsApp opens with your enquiry and a reference number.</li>
-            <li className="border-l-2 border-accent pl-4">You press send and attach photos if you have them.</li>
+            <li className="border-l-2 border-accent pl-4">
+              In WhatsApp, tap the paperclip to attach photos if you have them, then press Send. Photos are not uploaded on
+              this website.
+            </li>
             <li className="border-l-2 border-accent pl-4">We reply on the same chat with questions or a price.</li>
           </ol>
           <div className="mt-8 border-t border-rule pt-6">

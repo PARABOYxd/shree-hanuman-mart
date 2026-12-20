@@ -139,7 +139,7 @@ export function LangPageView({ page }: { page: LangPage }) {
                 <Link
                   href={pseoPaths.locality("mumbai", l.slug)}
                   prefetch={false}
-                  className="text-ink-soft hover:text-accent-strong hover:underline"
+                  className="ls"
                 >
                   {l.name}
                 </Link>

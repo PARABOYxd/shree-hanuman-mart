@@ -1,6 +1,7 @@
 import { Container } from "@/components/shared/Container";
 import { ButtonLink } from "@/components/shared/Button";
 import { PhoneButton, WhatsAppButton } from "@/components/shared/ContactButtons";
+import { PickupTimingNote } from "@/components/shared/PickupTimingNote";
 import { siteConfig } from "@/config/site";
 
 export function CTASection({
@@ -38,6 +39,7 @@ export function CTASection({
           </ButtonLink>
           <WhatsAppButton variant="light" placement={placement} topic={topic} size="lg" />
           <PhoneButton variant="outlineLight" placement={placement} size="lg" />
+          <PickupTimingNote onDark className="mt-1 sm:text-center" />
         </div>
       </Container>
     </section>

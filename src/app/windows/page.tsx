@@ -4,9 +4,12 @@ import Link from "next/link";
 import {
   ArrowRight,
   Check,
+  Drill,
+  FileText,
   Layers,
   MapPin,
   Palette,
+  Ruler,
   Scale,
   ShieldCheck,
   SlidersHorizontal,
@@ -17,6 +20,7 @@ import { images } from "@/data/images";
 import { addressLine, mapsUrl, siteConfig } from "@/config/site";
 import { buildMetadata } from "@/lib/seo/metadata";
 import { resolveMaterials, resolveServices } from "@/lib/catalog";
+import { getPublishedCities } from "@/lib/pseo";
 import { serviceSchema } from "@/lib/seo/schema";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
@@ -30,9 +34,9 @@ import { FAQSection } from "@/components/sections/FAQSection";
 import { RelatedLinks } from "@/components/sections/RelatedLinks";
 import { CTASection } from "@/components/sections/CTASection";
 
-const PAGE_TITLE = "New & Second-Hand Windows Mumbai";
+const PAGE_TITLE = "Invisible Grill Installation & Aluminium Windows Mumbai";
 const PAGE_DESCRIPTION =
-  "Buy new 2-track & 3-track Domal aluminium sliding windows with mosquito net or second-hand windows in Mumbai. Exchange old frames & MS box grills in Mahim.";
+  "Invisible grill installation in Mumbai by our own team for balconies & windows. New 2/3-track Domal sliding windows, second-hand stock & old grill exchange.";
 
 export const metadata: Metadata = buildMetadata({
   title: PAGE_TITLE,
@@ -84,6 +88,20 @@ const options = [
     href: "/windows?mode=exchange#quote",
     featured: false,
   },
+  {
+    badge: "Own Installation Team · Mumbai",
+    title: "Invisible Grills",
+    body: "Invisible grills for balconies, windows and open areas — thin steel wire safety fitted by our own team, without heavy bars blocking the light and view.",
+    points: [
+      "Balcony, window & open-area invisible grills",
+      "Child, pet & bird safety",
+      "Clear view, easy to clean",
+      "Measured & fitted by our own team",
+    ],
+    cta: "Book invisible grill installation",
+    href: "/windows?mode=invisible-grill#quote",
+    featured: false,
+  },
 ] as const;
 
 const trustPillars = [
@@ -120,7 +138,7 @@ const heroSpecs = [
   { code: "01 · Profiles", label: "Domal 18mm, 25mm, 27mm & Jindal-grade" },
   { code: "02 · Tracks & Net", label: "2-track, 3-track & SS mosquito jali" },
   { code: "03 · Finishes & Glass", label: "Powder-coated, anodized & 5mm–8mm glass" },
-  { code: "04 · Exchange", label: "Old windows & MS box grills credited" },
+  { code: "04 · Grills & Exchange", label: "Invisible grills · old windows & MS box grills" },
 ] as const;
 
 const trackSystems = [
@@ -156,6 +174,47 @@ const glassHardware = [
   { label: "Heavy Rollers, Star Lock & Brush Seal", note: "Smooth bearing rollers, concealed/star locks and wool-pile dust seal" },
 ] as const;
 
+const invisibleGrillSteps = [
+  {
+    icon: Ruler,
+    step: "1",
+    title: "Site visit & measurement",
+    body: "Our fitter visits your flat or office, measures every balcony, window and open area, and checks the wall, railing and floor height before quoting.",
+  },
+  {
+    icon: FileText,
+    step: "2",
+    title: "Written quote",
+    body: "You get a clear quote with the wire, spacing, track colour and fitting included. Removing an old MS safety grill is adjusted in the same bill.",
+  },
+  {
+    icon: Drill,
+    step: "3",
+    title: "Track & anchor fitting",
+    body: "Aluminium tracks are levelled and fixed at the top and bottom with anchors suited to concrete, brick or the railing — no guesswork drilling.",
+  },
+  {
+    icon: SlidersHorizontal,
+    step: "4",
+    title: "Wire fitting & tensioning",
+    body: "Stainless steel wires are run at even spacing between the tracks and pulled taut one by one with locking fittings, so no wire hangs loose.",
+  },
+  {
+    icon: ShieldCheck,
+    step: "5",
+    title: "Safety check & handover",
+    body: "Every wire is checked for tension and alignment, drilling dust is cleared, and we show you how to clean and care for the grill.",
+  },
+] as const;
+
+const invisibleGrillPoints = [
+  "Fitted by our own installation team, not outside labour",
+  "Drop sheets and clean-up, so your flat stays usable the same day",
+  "Old MS safety grill removed, weighed and credited against your bill",
+  "Invisible grills and new or second-hand windows in one order",
+  "Flats, societies, shops and offices across Mumbai, Thane & Navi Mumbai",
+] as const;
+
 const exchangeSteps = [
   { step: "1", title: "Old windows & MS box grills out", body: "Our crew removes old sliding shutters, frames, glass, safety grills and box grills cleanly." },
   { step: "2", title: "Weighed on a digital scale", body: "Old aluminium frames and MS grill weight is checked transparently in front of you at market rates." },
@@ -184,6 +243,26 @@ const faqs = [
       `Yes. Visit ${addressLine() ?? "Mogal Lane, Mahim (West), Mumbai"}, Monday to Saturday 9 AM–8 PM and Sunday 9 AM–6 PM. Send your width × height on WhatsApp first if you want us to check matching second-hand window sizes before you come.`,
   },
   {
+    question: "What is an invisible grill and how does it keep a balcony safe?",
+    answer:
+      "An invisible grill is a row of thin stainless steel wires fixed between top and bottom tracks across a balcony, window or open area. The wires are set close enough to stop children, pets and birds from slipping through the gap, while keeping the light and the view clear. The wires are pulled tight and locked into the tracks so they cannot be pushed apart by hand.",
+  },
+  {
+    question: "Do you install invisible grills for balconies and windows?", 
+    answer:
+      "Yes. We install invisible grills across Mumbai with our own fitting team. We measure the balcony, window or open area on site, fix the top and bottom tracks with anchors, run the stainless steel wires at even spacing and check the tension of every wire before handover. Share photos or the approximate width and height on WhatsApp to book a visit.",
+  },
+  {
+    question: "How long does invisible grill installation take?",
+    answer:
+      "Most balcony and window openings are done in a single visit, usually a few hours to a full day depending on the number of openings, floor height and lift access. We confirm the date and time in your written quote.",
+  },
+  {
+    question: "Can you fit invisible grills and new windows in the same order?",
+    answer:
+      "Yes. New or second-hand windows, invisible grills, and removal of old frames or MS grills can be done in one job. The old metal is weighed on a digital scale and credited against your bill.",
+  },
+  {
     question: "Do you do civil masonry or granite sill plaster work?",
     answer:
       "No. We remove old frames cleanly, supply and fit new or second-hand aluminium windows, and clear all glass and metal scrap. Any wet cement plastering or granite sill repair, if needed, is handled by a mason.",
@@ -208,12 +287,23 @@ export default function WindowsPage() {
           "/windows",
         )}
       />
+      <JsonLd
+        data={serviceSchema(
+          {
+            name: "Invisible Grill Installation in Mumbai",
+            metaDescription:
+              "Invisible grill installation for balconies, windows and open areas in Mumbai by our own fitting team: site measurement, top and bottom track fitting, stainless steel wire tensioning and safety check.",
+          },
+          "/windows#invisible-grill",
+          getPublishedCities(),
+        )}
+      />
 
       {/* Flagship dark forest hero matching homepage showroom quality */}
       <section className="relative overflow-hidden bg-forest text-paper" aria-labelledby="windows-hero-title">
         <Container className="py-10 sm:py-14 lg:py-18">
           <div className="[&_a]:text-paper/75 [&_a:hover]:text-paper [&_span]:text-paper/55">
-            <Breadcrumbs items={[{ name: "New & used windows", path: "/windows" }]} />
+            <Breadcrumbs items={[{ name: "Windows & invisible grills", path: "/windows" }]} />
           </div>
           <div className="mt-6 grid items-center gap-10 lg:grid-cols-[1.1fr_1fr] lg:gap-14">
             <div>
@@ -221,14 +311,14 @@ export default function WindowsPage() {
                 Mahim (West), Mumbai · Since {siteConfig.foundedYear ?? 1998}
               </p>
               <h1 id="windows-hero-title" className="mt-3 text-[2.2rem] font-extrabold leading-[1.06] sm:text-5xl">
-                New &amp; second-hand Domal aluminium windows in Mumbai
+                Aluminium windows &amp; invisible grill installation in Mumbai
               </h1>
               <p className="mt-5 max-w-xl text-lg leading-relaxed text-paper/85">
                 Order brand-new 2-track &amp; 3-track Domal or regular aluminium sliding windows with mosquito net shutter and site fitting,
-                pick up second-hand windows, or exchange old frames and MS box grills for instant scrap credit.
+                pick up second-hand windows, get invisible grills for balconies and windows fitted by our own team, or exchange old frames and MS box grills for instant scrap credit.
               </p>
               <ul className="mt-6 flex flex-wrap gap-2" aria-label="Window service highlights">
-                {["Domal & standard sections", "Second-hand stock ready", "Old window & box grill exchange"].map((h) => (
+                {["Domal & standard sections", "Second-hand stock ready", "Invisible grills for balconies", "Old window & box grill exchange"].map((h) => (
                   <li
                     key={h}
                     className="inline-flex items-center gap-1.5 rounded-full border border-paper/20 bg-forest-soft px-3.5 py-1.5 text-sm font-medium text-paper"
@@ -287,7 +377,7 @@ export default function WindowsPage() {
             title="Choose what fits your flat, shop or site"
             intro="Buy new custom-fitted windows, save with inspected used stock, or combine old window removal with a replacement order."
           />
-          <ul className="mt-12 grid gap-6 lg:grid-cols-3">
+          <ul className="mt-12 grid gap-6 lg:grid-cols-2 xl:grid-cols-4">
             {options.map((opt) => (
               <li
                 key={opt.title}
@@ -334,6 +424,140 @@ export default function WindowsPage() {
               </li>
             ))}
           </ul>
+        </Container>
+      </section>
+
+      {/* Invisible grills: professional installation by our own team */}
+      <section
+        id="invisible-grill"
+        className="scroll-mt-20 border-t border-signal/25 bg-forest py-16 text-paper sm:py-22"
+        aria-labelledby="invisible-grill-title"
+      >
+        <Container>
+          <div className="grid items-center gap-10 lg:grid-cols-[1.05fr_1fr] lg:gap-14">
+            <div>
+              <p className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-signal">
+                <ShieldCheck className="size-4" aria-hidden="true" /> Own installation team · Mumbai
+              </p>
+              <h2
+                id="invisible-grill-title"
+                className="mt-3 font-display text-3xl font-bold leading-tight sm:text-4xl"
+              >
+                Invisible grill installation in Mumbai for balconies &amp; windows
+              </h2>
+              <p className="mt-5 text-lg leading-relaxed text-paper/85">
+                We do not only supply invisible grills — our own trained fitters install them across Mumbai. We measure each
+                balcony, window or open area on site and fix the grill in your flat, society or office, on its own or
+                along with new windows. Thin stainless steel wires give safety for children, pets and birds without heavy
+                MS bars blocking the light and view.
+              </p>
+              <ul className="mt-6 flex flex-wrap gap-2" aria-label="Invisible grill installation highlights">
+                {["Own fitters", "Site measurement up front", "Clean finishing", "All Mumbai covered"].map((h) => (
+                  <li
+                    key={h}
+                    className="inline-flex items-center gap-1.5 rounded-full border border-paper/20 bg-forest-soft px-3.5 py-1.5 text-sm font-medium text-paper"
+                  >
+                    <Check className="size-3.5 text-signal" aria-hidden="true" />
+                    {h}
+                  </li>
+                ))}
+              </ul>
+              <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+                <ButtonLink href="/windows?mode=invisible-grill#quote" variant="primary" size="lg" placement="invisible-grill">
+                  Book invisible grill installation
+                </ButtonLink>
+                <WhatsAppButton
+                  variant="light"
+                  placement="invisible-grill"
+                  size="lg"
+                  topic="invisible grill installation"
+                  label="Send balcony photos"
+                />
+              </div>
+            </div>
+            <figure className="relative">
+              <Image
+                src={images.invisibleGrillInstallation.src}
+                alt={images.invisibleGrillInstallation.alt}
+                width={images.invisibleGrillInstallation.width}
+                height={images.invisibleGrillInstallation.height}
+                sizes="(min-width: 1280px) 580px, (min-width: 1024px) 45vw, 100vw"
+                className="aspect-[3/2] w-full rounded-sm border border-paper/15 bg-forest-soft object-cover"
+              />
+              <figcaption className="mt-3 text-sm text-paper/70">
+                Our fitters fixing the top track and stainless steel wires on a Mumbai balcony.
+              </figcaption>
+            </figure>
+          </div>
+
+          {/* Installation process by our own team */}
+          <div className="mt-14 lg:mt-18">
+            <h3 className="font-display text-2xl font-bold text-paper sm:text-[1.7rem]">
+              How our team installs your invisible grill
+            </h3>
+            <p className="mt-2 max-w-2xl leading-relaxed text-paper/80">
+              A professional invisible grill job is more than tying wires. Here is what our fitters do from the first visit to handover.
+            </p>
+            <ol className="mt-8 grid gap-px overflow-hidden rounded-sm border border-paper/15 bg-paper/15 sm:grid-cols-2 lg:grid-cols-5">
+              {invisibleGrillSteps.map(({ icon: Icon, step, title, body }) => (
+                <li key={step} className="flex flex-col bg-forest-deep/85 p-5">
+                  <div className="flex items-center justify-between">
+                    <Icon className="size-5 text-signal" aria-hidden="true" />
+                    <span className="text-xs font-bold uppercase tracking-[0.14em] text-paper/45">Step {step}</span>
+                  </div>
+                  <p className="mt-4 font-display text-lg font-bold leading-snug text-paper">{title}</p>
+                  <p className="mt-2 text-sm leading-relaxed text-paper/75">{body}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
+
+          {/* Finished look + why our team */}
+          <div className="mt-12 grid items-center gap-8 lg:grid-cols-[1fr_1.1fr] lg:gap-14">
+            <figure>
+              <Image
+                src={images.invisibleGrillBalcony.src}
+                alt={images.invisibleGrillBalcony.alt}
+                width={images.invisibleGrillBalcony.width}
+                height={images.invisibleGrillBalcony.height}
+                sizes="(min-width: 1280px) 560px, (min-width: 1024px) 45vw, 100vw"
+                className="aspect-[4/3] w-full rounded-sm border border-paper/15 bg-forest-soft object-cover"
+              />
+              <figcaption className="mt-3 text-sm text-paper/70">
+                The finished grill: thin wires, even spacing and a clear view out.
+              </figcaption>
+            </figure>
+            <div>
+              <h3 className="font-display text-2xl font-bold text-paper sm:text-[1.7rem]">
+                Why get your invisible grill fitted by our team
+              </h3>
+              <ul className="mt-5 space-y-3 border-t border-paper/15 pt-5 text-[0.97rem] text-paper/85">
+                {invisibleGrillPoints.map((point) => (
+                  <li key={point} className="flex gap-2.5">
+                    <Check className="mt-0.5 size-4 shrink-0 text-signal" aria-hidden="true" />
+                    {point}
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-6 text-sm leading-relaxed text-paper/70">
+                Common jobs: flat balconies, utility areas, high-rise windows, terraces, shops and offices.
+              </p>
+              <div className="mt-5 flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:gap-6">
+                <Link
+                  href="/windows?mode=invisible-grill#quote"
+                  className="inline-flex items-center gap-1.5 font-semibold text-signal underline-offset-4 hover:text-paper hover:underline"
+                >
+                  Get an invisible grill quote <ArrowRight className="size-4" aria-hidden="true" />
+                </Link>
+                <Link
+                  href="/blog/invisible-grill-installation-mumbai"
+                  className="inline-flex items-center gap-1.5 font-semibold text-paper/85 underline underline-offset-4 hover:text-paper"
+                >
+                  Invisible grill installation guide <ArrowRight className="size-4" aria-hidden="true" />
+                </Link>
+              </div>
+            </div>
+          </div>
         </Container>
       </section>
 
@@ -526,7 +750,7 @@ export default function WindowsPage() {
         materials={resolveMaterials(["aluminium-scrap", "iron-scrap"])}
       />
       <CTASection
-        title="Planning new windows or replacing old ones?"
+        title="Planning new windows, invisible grills or replacing old ones?"
         quoteHref="#quote"
         quoteLabel="Get a window quote"
         topic="new or used aluminium windows"

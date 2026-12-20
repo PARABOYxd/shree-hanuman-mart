@@ -5,6 +5,7 @@ import { siteConfig } from "@/config/site";
 import { Container } from "@/components/shared/Container";
 import { ButtonLink } from "@/components/shared/Button";
 import { WhatsAppButton } from "@/components/shared/ContactButtons";
+import { PickupTimingNote } from "@/components/shared/PickupTimingNote";
 
 const points = [
   ...(siteConfig.foundedYear ? [`Since ${siteConfig.foundedYear}, own shop in Mahim (West)`] : []),
@@ -35,6 +36,7 @@ export function HeroSection() {
             </ButtonLink>
             <WhatsAppButton variant="light" placement="hero" size="lg" label="WhatsApp us" />
           </div>
+          <PickupTimingNote onDark className="mt-4" />
           <ul className="mt-10 space-y-3 border-t border-paper/15 pt-7 text-[0.98rem] text-paper/85">
             {points.map((p) => (
               <li key={p} className="flex gap-3">

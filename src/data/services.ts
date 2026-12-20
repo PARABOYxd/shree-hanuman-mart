@@ -429,7 +429,7 @@ export const services: Service[] = [
       "When a shop closes, changes hands or is renovated, the counters, racks, display units, signage and leftover stock all need to go — usually within a fixed handover date.",
       "We clear shops and showrooms and buy the recyclable material: metal racks, aluminium frames, glass-and-steel display units, electricals and packaging.",
     ],
-    image: images.emptyCommercialFloor,
+    image: images.shopClearance,
     audience: [
       "Shopkeepers closing or relocating a business",
       "Retail chains closing or refitting an outlet",
@@ -478,7 +478,7 @@ export const services: Service[] = [
       "Most homes have one room that slowly becomes the store: old appliances, broken furniture, newspapers, cartons, pipes and fittings left after repairs. Clearing it yourself means many trips and many buyers.",
       "We clear single rooms, terraces, garages and storerooms in one visit and pay for the recyclable material. Tell us what is there and we will quote.",
     ],
-    image: images.woodenFurniture,
+    image: images.roomClearance,
     audience: [
       "Households clearing a storeroom, loft or terrace",
       "Families preparing a room for a new use or a tenant",
@@ -528,7 +528,7 @@ export const services: Service[] = [
       "Clearing an entire property is a different job from selling a few items. Whether it is a flat being sold, an inherited house, a building going for redevelopment or premises being handed back to a landlord, everything inside has to be dealt with — and often to a deadline.",
       "We take on complete clearances: we assess the property, quote for what we buy and what we remove, and empty it on an agreed schedule.",
     ],
-    image: images.clearedWarehouse,
+    image: images.propertyClearance,
     audience: [
       "Owners selling a flat or house",
       "Families clearing an inherited or long-vacant property",
@@ -1021,7 +1021,7 @@ export const services: Service[] = [
       "Our team removes them on any floor, including high floors, and takes everything away, glass included. Where the opening has to be ready for a new window, we take out the full frame cleanly and pay for the metal weighed on a digital scale. Want new 2-track / 3-track Domal windows with mosquito net or ready second-hand aluminium windows too? Visit our Mahim windows page to combine removal and installation in one bill.",
     ],
     // Placeholder until the owner's own window-removal photos arrive (public/images/real/).
-    image: images.metalParts,
+    image: images.windowRemoval,
     audience: [
       "Flat owners replacing old windows during renovation",
       "Housing societies changing windows or grills across a building, or clearing before redevelopment",

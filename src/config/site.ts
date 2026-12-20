@@ -66,6 +66,8 @@ export type SiteConfig = {
   commitments: { title: string; body: string }[];
   /** Short promises about every pickup, shown in trust sections, quick answers and llms.txt. */
   pickupPromises: string[];
+  /** Pickup timing promise shown beside the main quote and WhatsApp buttons. */
+  pickupTiming: string;
   /**
    * Plain-language description of where the business collects from, shown on
    * the homepage and contact page. Keep it null until confirmed; the site then
@@ -87,6 +89,8 @@ export type SiteConfig = {
   /** Last material content update (ISO). Shown as "Updated …" and used in the sitemap. */
   contentUpdated: string;
 };
+
+const PICKUP_TIMING = "Pickup date fixed with you when you book — usually within a day or two";
 
 export const siteConfig: SiteConfig = {
   name: "Shree Hanuman Mart",
@@ -159,8 +163,9 @@ export const siteConfig: SiteConfig = {
     "Free pickup from home or workplace, on order",
     "Weighed on a digital scale in front of you",
     "Paid on the spot — cash or UPI",
-    "Pickup date fixed with you when you book — usually within a day or two",
+    PICKUP_TIMING,
   ],
+  pickupTiming: PICKUP_TIMING,
   coverageSummary:
     "We collect across Mumbai — South Mumbai, the Western, Central and Harbour line suburbs — and in Thane, Navi Mumbai and Bhiwandi, with Lower Parel to Khar Road as our core area. Outside the core area we collect loads worth ₹5,000 or more. Somewhere else nearby? Send your PIN code and we will confirm.",
   minLoadOutsideCore: "₹5,000",

@@ -39,7 +39,7 @@ export function ServiceAreaSection() {
                         <li key={a.slug}>
                           <Link
                             href={pseoPaths.locality(c.slug, a.slug)}
-                            className="inline-flex items-center gap-1.5 font-display text-lg font-bold text-ink hover:text-accent-strong"
+                            className="al"
                           >
                             <MapPin className="size-4 text-accent" aria-hidden="true" />
                             {a.name}
@@ -58,7 +58,7 @@ export function ServiceAreaSection() {
                           <Link
                             href={pseoPaths.locality(c.slug, a.slug)}
                             prefetch={false}
-                            className="text-ink-soft hover:text-accent-strong hover:underline"
+                            className="ls"
                           >
                             {a.name}
                           </Link>

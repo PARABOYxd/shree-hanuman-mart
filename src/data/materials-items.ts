@@ -152,7 +152,7 @@ export const itemMaterials: Material[] = [
       "Old CPUs, laptops, monitors, printers and servers pile up in offices and homes long after they are replaced. Their circuit boards, copper, aluminium and steel are all recyclable — but IT equipment is e-waste, so it has to be handled the right way.",
       "Before anything leaves your premises, wipe or remove the storage drives. Then send us a list or photos, and we will confirm what we can take and how it will be handled.",
     ],
-    image: images.computerScrap,
+    image: images.computerLaptopScrap,
     examples: [
       "Desktop CPUs, all-in-ones and laptops",
       "LCD/LED monitors and old CRT monitors",

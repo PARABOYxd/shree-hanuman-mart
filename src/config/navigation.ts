@@ -1,5 +1,5 @@
-import { getPublishedMaterials, serviceHref, servicesByGroup } from "@/lib/catalog";
-import { featuredLocalities, getPublishedCities, pseoPaths } from "@/lib/pseo";
+import { getMaterial, getService, serviceHref, servicesByGroup } from "@/lib/catalog";
+import { getPublishedCities, pseoPaths } from "@/lib/pseo";
 import { getPublishedRates } from "@/lib/rates";
 
 export type NavLink = { label: string; href: string };
@@ -38,46 +38,55 @@ export function servicesMenu(): { heading: string; links: NavLink[] }[] {
   ];
 }
 
-/** Core service areas, linked from every page footer. */
-function areaNav(): { heading: string; links: NavLink[] }[] {
-  const cities = getPublishedCities();
-  // Cities with a featured core get their own column; the rest share one.
-  const withCore = cities.filter((c) => featuredLocalities(c.slug).length > 0);
-  const others = cities.filter((c) => featuredLocalities(c.slug).length === 0);
-  return [
-    ...withCore.map((c) => ({
-      heading: `${c.name} areas`,
-      links: [
-        ...featuredLocalities(c.slug).map((l) => ({ label: `Scrap dealer in ${l.name}`, href: pseoPaths.locality(c.slug, l.slug) })),
-        { label: `All ${c.name} areas`, href: pseoPaths.city(c.slug) },
-      ],
-    })),
-    ...(others.length
-      ? [{ heading: "Beyond Mumbai", links: others.map((c) => ({ label: `Scrap dealer in ${c.name}`, href: pseoPaths.city(c.slug) })) }]
-      : []),
-  ];
-}
-
+/** Compact footer: only the most important pages, to keep mobile pages light. */
 export function footerNav(): { heading: string; links: NavLink[] }[] {
+  const serviceLinks = [
+    { slug: "property-clearance", label: "Property clearance" },
+    { slug: "office-scrap-clearance", label: "Office clearance" },
+    { slug: "warehouse-clearance", label: "Warehouse clearance" },
+    { slug: "home-scrap-pickup", label: "Home scrap pickup" },
+  ]
+    .filter(({ slug }) => Boolean(getService(slug)))
+    .map(({ slug, label }) => ({ label, href: serviceHref(getService(slug)!) }));
+
+  const materials = [
+    { slug: "copper-scrap", label: "Copper" },
+    { slug: "aluminium-scrap", label: "Aluminium" },
+    { slug: "iron-scrap", label: "Iron & steel" },
+    { slug: "paper-scrap", label: "Paper & cardboard" },
+    { slug: "ac-appliance-scrap", label: "AC & appliances" },
+  ].flatMap(({ slug, label }) => {
+    const material = getMaterial(slug);
+    return material ? [{ label, href: `/materials/${material.slug}` }] : [];
+  });
+
+  const areaSlugs = ["mumbai", "thane", "navi-mumbai", "bhiwandi"];
+  const areaLinks = getPublishedCities()
+    .filter((c) => areaSlugs.includes(c.slug))
+    .sort((a, b) => areaSlugs.indexOf(a.slug) - areaSlugs.indexOf(b.slug))
+    .map((c) => ({ label: c.name, href: pseoPaths.city(c.slug) }));
+
   return [
-    ...servicesMenu(),
-    ...areaNav(),
+    {
+      heading: "Services",
+      links: [{ label: "All services", href: "/services" }, ...serviceLinks, { label: "Windows", href: "/windows" }],
+    },
     {
       heading: "Materials",
-      links: getPublishedMaterials().map((m) => ({ label: m.name, href: `/materials/${m.slug}` })),
+      links: [{ label: "All materials", href: "/materials" }, ...materials],
+    },
+    {
+      heading: "Service areas",
+      links: areaLinks,
     },
     {
       heading: "Company",
       links: [
         { label: "About", href: "/about" },
-        { label: "New & used windows", href: "/windows" },
-        { label: "Bulk scrap enquiry", href: "/bulk-scrap" },
-        { label: "Contractors & societies", href: "/partners" },
-        ...(getPublishedRates() ? [{ label: "Scrap rates today", href: "/scrap-rates" }] : []),
-        { label: "Property clearance", href: "/services/property-clearance" },
-        { label: "Service areas", href: "/service-areas" },
+        ...(getPublishedRates() ? [{ label: "Scrap rates", href: "/scrap-rates" }] : []),
         { label: "FAQ", href: "/faq" },
         { label: "Blog", href: "/blog" },
+        { label: "Partners", href: "/partners" },
         { label: "Contact", href: "/contact" },
       ],
     },
