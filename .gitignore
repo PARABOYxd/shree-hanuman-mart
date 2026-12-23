@@ -50,3 +50,7 @@ next-env.d.ts
 
 # marketing material (videos, QR codes, social posts) — kept local only
 /marketing/
+
+# owner photos for listings and later website use — kept local only for now
+/photos/02-indiamart-and-website/*
+!/photos/02-indiamart-and-website/.gitkeep

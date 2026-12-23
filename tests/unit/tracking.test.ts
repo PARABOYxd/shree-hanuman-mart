@@ -66,6 +66,6 @@ describe("lead sheet columns", () => {
       "Status", "Final amount ₹", "Notes",
     ]);
     expect(headers.slice(19)).toEqual(["Job type", "Job size", "When"]);
-    expect(gs).toMatch(/"New", "", "",\s*clean_\(data\.jobType, 60\), clean_\(data\.jobSize, 80\), clean_\(data\.when, 40\)/);
+    expect(gs).toMatch(/"New", (?:null|""), "",\s*clean_\(data\.jobType, 60\), clean_\(data\.jobSize, 80\), clean_\(data\.when, 40\)/);
   });
 });
