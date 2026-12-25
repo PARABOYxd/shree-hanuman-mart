@@ -7,6 +7,7 @@ import { formatInr, getPublishedRates } from "@/lib/rates";
 import { buildMetadata } from "@/lib/seo/metadata";
 import { PageHero } from "@/components/sections/PageHero";
 import { CTASection } from "@/components/sections/CTASection";
+import { CoreAreaLinks } from "@/components/sections/CoreAreaLinks";
 import { Container } from "@/components/shared/Container";
 
 /**
@@ -101,6 +102,7 @@ export default function ScrapRatesPage() {
           </p>
         </Container>
       </section>
+      <CoreAreaLinks title="Free pickup for your scrap" />
       <CTASection title="Want an exact price for your lot?" />
     </>
   );

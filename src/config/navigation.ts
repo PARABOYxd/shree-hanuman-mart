@@ -1,6 +1,7 @@
 import { getMaterial, getService, serviceHref, servicesByGroup } from "@/lib/catalog";
 import { getPublishedCities, pseoPaths } from "@/lib/pseo";
 import { getPublishedRates } from "@/lib/rates";
+import { NETWORK_PATH, isNetworkPublished } from "@/lib/partners";
 
 export type NavLink = { label: string; href: string };
 
@@ -87,6 +88,7 @@ export function footerNav(): { heading: string; links: NavLink[] }[] {
         { label: "FAQ", href: "/faq" },
         { label: "Blog", href: "/blog" },
         { label: "Partners", href: "/partners" },
+        ...(isNetworkPublished() ? [{ label: "Our network", href: NETWORK_PATH }] : []),
         { label: "Contact", href: "/contact" },
       ],
     },

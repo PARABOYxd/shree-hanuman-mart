@@ -4,6 +4,9 @@ import { buildMetadata } from "@/lib/seo/metadata";
 import { PageHero } from "@/components/sections/PageHero";
 import { FaqList } from "@/components/sections/FAQSection";
 import { CTASection } from "@/components/sections/CTASection";
+import { RelatedLinks } from "@/components/sections/RelatedLinks";
+import { CoreAreaLinks } from "@/components/sections/CoreAreaLinks";
+import { resolveMaterials, resolveServices } from "@/lib/catalog";
 import { Container } from "@/components/shared/Container";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { faqSchema } from "@/lib/seo/schema";
@@ -36,6 +39,11 @@ export default function FaqPage() {
         </Container>
       </section>
       <JsonLd data={faqSchema(generalFaqs.flatMap((g) => g.items))} />
+      <RelatedLinks
+        services={resolveServices(["home-scrap-pickup", "office-scrap-clearance", "warehouse-clearance", "industrial-scrap-buying"])}
+        materials={resolveMaterials(["copper-scrap", "iron-scrap", "paper-scrap", "ac-appliance-scrap"])}
+      />
+      <CoreAreaLinks />
       <CTASection />
     </>
   );

@@ -4,9 +4,11 @@ import { images } from "@/data/images";
 import { addressLine, mapsUrl, siteConfig, yearsInBusiness } from "@/config/site";
 import { buildMetadata } from "@/lib/seo/metadata";
 import { PageHero } from "@/components/sections/PageHero";
+import { NetworkLink } from "@/components/sections/NetworkLink";
 import { TrustSection } from "@/components/sections/TrustSection";
 import { ServicesSection } from "@/components/sections/ServicesSection";
 import { CTASection } from "@/components/sections/CTASection";
+import { CoreAreaLinks } from "@/components/sections/CoreAreaLinks";
 import { Container } from "@/components/shared/Container";
 
 export const metadata: Metadata = buildMetadata({
@@ -115,6 +117,8 @@ export default function AboutPage() {
       </section>
       <ServicesSection title="Services" />
       <TrustSection title="What you can expect" />
+      <NetworkLink />
+      <CoreAreaLinks />
       <CTASection />
     </>
   );

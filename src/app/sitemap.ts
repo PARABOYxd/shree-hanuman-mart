@@ -5,6 +5,7 @@ import { getPublishedMaterials, getPublishedServices } from "@/lib/catalog";
 import { getPublishedPosts } from "@/lib/blog";
 import { langPages } from "@/data/lang-pages";
 import { langPath } from "@/lib/lang";
+import { NETWORK_PATH, isNetworkPublished } from "@/lib/partners";
 import { getPublishedRateMaterialSlugs, getPublishedRates } from "@/lib/rates";
 import {
   getPublishedCities,
@@ -39,6 +40,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     entry("/windows", 0.85),
     entry("/dismantling", 0.8),
     entry("/partners", 0.8),
+    ...(isNetworkPublished() ? [entry(NETWORK_PATH, 0.5)] : []),
     entry("/faq", 0.5),
     entry("/blog", 0.5),
     entry("/privacy-policy", 0.2, undefined),

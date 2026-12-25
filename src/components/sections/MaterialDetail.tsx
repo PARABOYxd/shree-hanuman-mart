@@ -15,6 +15,7 @@ import { TwoLists } from "./TwoLists";
 import { ProcessSection } from "./ProcessSection";
 import { EnquirySection } from "./EnquirySection";
 import { FAQSection } from "./FAQSection";
+import { CoreAreaLinks } from "@/components/sections/CoreAreaLinks";
 import { RelatedLinks } from "./RelatedLinks";
 import { CTASection } from "./CTASection";
 import { ContentSections } from "./ContentSections";
@@ -178,6 +179,7 @@ export function MaterialDetail({
       <EnquirySection form="bulk" context={context} defaults={{ scrapCategory: material.scrapCategory }} />
       <FAQSection faqs={city ? extraFaqs : [...extraFaqs, ...material.faqs]} title={`${material.name}: common questions`} />
       <RelatedLinks services={resolveServices(material.relatedServices)} materials={[]} />
+      {!city && <CoreAreaLinks title={`${material.name} pickup near you`} />}
       <CTASection title={`Have ${material.name.toLowerCase()} to sell?`} quoteHref="#quote" quoteLabel="Fill in the quotation form" topic={context.toLowerCase()} />
     </>
   );

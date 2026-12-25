@@ -13,6 +13,7 @@ import type { BlogBlock } from "@/types/blog";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { RelatedLinks } from "@/components/sections/RelatedLinks";
+import { CoreAreaLinks } from "@/components/sections/CoreAreaLinks";
 import { CTASection } from "@/components/sections/CTASection";
 import { Container } from "@/components/shared/Container";
 import { ButtonLink } from "@/components/shared/Button";
@@ -209,6 +210,7 @@ export default async function BlogPostPage({ params }: PageProps<"/blog/[slug]">
         </Container>
       </article>
       <RelatedLinks services={resolveServices(post.relatedServices)} materials={resolveMaterials(post.relatedMaterials)} />
+      <CoreAreaLinks title="Free scrap pickup near you" />
       <CTASection />
     </>
   );

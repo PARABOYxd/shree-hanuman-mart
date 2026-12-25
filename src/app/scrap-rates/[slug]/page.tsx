@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getMaterial } from "@/lib/catalog";
+import { getMaterial, resolveServices } from "@/lib/catalog";
 import { formatPostDate } from "@/lib/blog";
 import { formatInr, getPublishedRateMaterialSlugs, getPublishedRatesForMaterial } from "@/lib/rates";
 import { buildMetadata } from "@/lib/seo/metadata";
@@ -12,6 +12,8 @@ import { EnquirySection } from "@/components/sections/EnquirySection";
 import { FAQSection } from "@/components/sections/FAQSection";
 import { CTASection } from "@/components/sections/CTASection";
 import { ContentSections } from "@/components/sections/ContentSections";
+import { RelatedLinks } from "@/components/sections/RelatedLinks";
+import { CoreAreaLinks } from "@/components/sections/CoreAreaLinks";
 import { Container } from "@/components/shared/Container";
 
 export const dynamicParams = false;
@@ -112,6 +114,8 @@ export default async function MaterialRatePage({ params }: PageProps<"/scrap-rat
       {material.ratePage && <ContentSections sections={material.ratePage.sections} />}
       <EnquirySection form="bulk" context={`${material.name} rate enquiry (Mumbai)`} defaults={{ scrapCategory: material.scrapCategory }} />
       <FAQSection faqs={faqs} title={`${material.name} rate: common questions`} />
+      <RelatedLinks services={resolveServices(material.relatedServices)} materials={[]} />
+      <CoreAreaLinks title={`${material.name} pickup near you`} />
       <CTASection title={`Sell ${material.name.toLowerCase()} in Mumbai`} quoteHref="#quote" quoteLabel="Get an exact quotation" />
     </>
   );

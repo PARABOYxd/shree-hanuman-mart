@@ -6,6 +6,7 @@ import { PageHero } from "@/components/sections/PageHero";
 import { TwoLists } from "@/components/sections/TwoLists";
 import { EnquirySection } from "@/components/sections/EnquirySection";
 import { ProcessSection } from "@/components/sections/ProcessSection";
+import { NetworkLink } from "@/components/sections/NetworkLink";
 import { TrustSection } from "@/components/sections/TrustSection";
 import { FAQSection } from "@/components/sections/FAQSection";
 import { RelatedLinks } from "@/components/sections/RelatedLinks";
@@ -94,6 +95,7 @@ export default function PartnersPage() {
       />
       <ProcessSection steps={partnerSteps} title="How partner pickups work" tone="light" />
       <TrustSection />
+      <NetworkLink />
       <FAQSection faqs={faqs} title="Partner & contractor FAQs" />
       <RelatedLinks
         services={resolveServices([
