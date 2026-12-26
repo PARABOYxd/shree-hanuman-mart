@@ -85,3 +85,49 @@ export function isLiveHref(
   if (!m) return true;
   return m[1] ? getPublishedRateMaterialSlugs(data, now).includes(m[1]) : getPublishedRates(data, now) !== null;
 }
+
+type RateData = { updatedAt: string | null; items: RateItem[] };
+
+/**
+ * Today's range for a material as display text, e.g. "₹10–₹13", taken from its
+ * first (headline) grade. Null when rates are stale or the material has none.
+ */
+export function rateRangeLabel(materialSlug: string, data: RateData = scrapRates, now: Date = new Date()): string | null {
+  const rates = getPublishedRatesForMaterial(materialSlug, data, now);
+  const r = rates?.items[0];
+  if (!r) return null;
+  return r.min === r.max ? formatInr(r.min) : `${formatInr(r.min)}–${formatInr(r.max)}`;
+}
+
+/**
+ * Fills "{range}" and "{date}" in a copy template with live rate data, so
+ * content files never hold a rupee amount. Null when no live rate exists.
+ */
+export function fillRateTemplate(
+  template: string,
+  materialSlug: string,
+  formatDate: (iso: string) => string,
+  data: RateData = scrapRates,
+  now: Date = new Date(),
+): string | null {
+  const range = rateRangeLabel(materialSlug, data, now);
+  const rates = getPublishedRates(data, now);
+  if (!range || !rates) return null;
+  return template.replaceAll("{range}", range).replaceAll("{date}", formatDate(rates.updatedAt));
+}
+
+/** First filled template that fits within maxLength (titles), or null. */
+export function pickRateTitle(
+  templates: string[],
+  materialSlug: string,
+  formatDate: (iso: string) => string,
+  maxLength: number,
+  data: RateData = scrapRates,
+  now: Date = new Date(),
+): string | null {
+  for (const t of templates) {
+    const filled = fillRateTemplate(t, materialSlug, formatDate, data, now);
+    if (filled && filled.length <= maxLength) return filled;
+  }
+  return null;
+}

@@ -21,6 +21,12 @@ export type BlogPost = {
   title: string;
   /** Shorter <title> when `title` (also the H1) runs past 60 characters. */
   metaTitle?: string;
+  /**
+   * Puts today's rate (from src/data/rates.ts) into the <title> and the first
+   * sentence. Templates use {range} and {date}; no amounts live in content.
+   * Falls back to metaTitle/title and no lead sentence when rates are stale.
+   */
+  liveRate?: { materialSlug: string; titles: string[]; lead: string };
   description: string;
   excerpt: string;
   publishedAt: string;

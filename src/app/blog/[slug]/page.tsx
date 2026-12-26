@@ -8,7 +8,7 @@ import { articleSchema } from "@/lib/seo/schema";
 import { formatPostDate, getPost, getPublishedPosts, headingId } from "@/lib/blog";
 import { siteConfig } from "@/config/site";
 import { getMaterial, resolveMaterials, resolveServices } from "@/lib/catalog";
-import { formatInr, getPublishedRatesForMaterial, isLiveHref } from "@/lib/rates";
+import { fillRateTemplate, formatInr, getPublishedRatesForMaterial, isLiveHref, pickRateTitle } from "@/lib/rates";
 import type { BlogBlock } from "@/types/blog";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -20,6 +20,8 @@ import { ButtonLink } from "@/components/shared/Button";
 import { WhatsAppButton } from "@/components/shared/ContactButtons";
 
 export const dynamicParams = false;
+/** Some posts carry today's rate in the title and first sentence. */
+export const revalidate = 3600;
 
 export function generateStaticParams() {
   return getPublishedPosts().map((p) => ({ slug: p.slug }));
@@ -30,7 +32,10 @@ export async function generateMetadata({ params }: PageProps<"/blog/[slug]">): P
   const post = getPost(slug);
   if (!post) return {};
   return buildMetadata({
-    title: post.metaTitle ?? post.title,
+    title:
+      (post.liveRate && pickRateTitle(post.liveRate.titles, post.liveRate.materialSlug, formatPostDate, 60)) ||
+      post.metaTitle ||
+      post.title,
     description: post.description,
     path: `/blog/${post.slug}`,
     image: post.image,
@@ -133,6 +138,7 @@ export default async function BlogPostPage({ params }: PageProps<"/blog/[slug]">
   const post = getPost(slug);
   if (!post) notFound();
   const path = `/blog/${post.slug}`;
+  const rateLead = post.liveRate && fillRateTemplate(post.liveRate.lead, post.liveRate.materialSlug, formatPostDate);
   const toc = post.body.filter((b): b is Extract<BlogBlock, { type: "h2" }> => b.type === "h2").map((b) => b.text);
 
   return (
@@ -203,6 +209,7 @@ export default async function BlogPostPage({ params }: PageProps<"/blog/[slug]">
             </div>
           )}
           <div className="prose-vm mx-auto mt-10 max-w-[68ch] text-[1.08rem]">
+            {rateLead && <p className="font-semibold text-ink">{rateLead}</p>}
             {post.body.map((b, i) => (
               <Block key={i} block={b} topic={post.title} />
             ))}

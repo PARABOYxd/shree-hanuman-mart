@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import Script from "next/script";
 import { Archivo, IBM_Plex_Sans } from "next/font/google";
 import { getSiteUrl, siteConfig } from "@/config/site";
 import { organizationSchema, websiteSchema } from "@/lib/seo/schema";
@@ -7,6 +8,7 @@ import { Footer } from "@/components/layout/Footer";
 import { MobileContactBar } from "@/components/layout/MobileContactBar";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { SiteClient } from "@/components/shared/SiteClient";
+import { CONSENT_KEY, GA_ID } from "@/lib/analytics";
 import "./globals.css";
 
 const heading = Archivo({
@@ -61,6 +63,16 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Footer />
         <MobileContactBar />
         <SiteClient />
+        {/* GA4 from NEXT_PUBLIC_GA_ID (validated in lib/analytics); nothing renders without it.
+            Consent Mode: cookieless until the visitor accepts in the cookie banner. */}
+        {GA_ID && (
+          <>
+            <Script id="ga4-init" strategy="afterInteractive">
+              {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}window.gtag=gtag;var s='denied';try{if(localStorage.getItem('${CONSENT_KEY}')==='granted')s='granted';}catch(e){}gtag('consent','default',{analytics_storage:s,ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});gtag('js',new Date());gtag('config','${GA_ID}');`}
+            </Script>
+            <Script src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`} strategy="afterInteractive" />
+          </>
+        )}
         <JsonLd data={[organizationSchema(), websiteSchema()]} />
       </body>
     </html>

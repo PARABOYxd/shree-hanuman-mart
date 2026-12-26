@@ -68,18 +68,25 @@ export default function PrivacyPolicyPage() {
           number or other personal details and uses no cookies.
         </p>
       )}
-      {GA_ID || CLARITY_ID ? (
+      {GA_ID && (
         <p>
-          With your consent, we use {GA_ID ? "Google Analytics" : ""}
-          {GA_ID && CLARITY_ID ? " and " : ""}
-          {CLARITY_ID ? "Microsoft Clarity" : ""} to understand how visitors use the website — which pages are viewed, where
-          people tap and scroll, and where they leave. These tools use cookies and may record anonymised interactions with the
-          page; text typed into forms is masked and we do not send your name, phone number or enquiry contents to them. You can
-          decline in the cookie banner, and change your choice by clearing this site&apos;s data in your browser.
+          We use Google Analytics to count page views and taps on Call and WhatsApp buttons. Until you accept cookies in the
+          banner it runs in a cookieless mode that stores nothing on your device; if you accept, it also uses cookies to
+          recognise repeat visits. We do not send your name, phone number or enquiry contents to it, and advertising features are
+          switched off.
         </p>
-      ) : (
-        !SHEET_URL && <p>This website does not currently use analytics or advertising cookies.</p>
       )}
+      {CLARITY_ID && (
+        <p>
+          With your consent, we use Microsoft Clarity to understand how visitors use the website — where people tap and scroll,
+          and where they leave. It uses cookies and may record anonymised interactions with the page; text typed into forms is
+          masked.
+        </p>
+      )}
+      {(GA_ID || CLARITY_ID) && (
+        <p>You can decline in the cookie banner, and change your choice by clearing this site&apos;s data in your browser.</p>
+      )}
+      {!GA_ID && !CLARITY_ID && !SHEET_URL && <p>This website does not currently use analytics or advertising cookies.</p>}
 
       <h2>How long we keep information</h2>
       <p>

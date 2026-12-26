@@ -14,6 +14,8 @@ import { EnquirySection } from "@/components/sections/EnquirySection";
 import { FAQSection } from "@/components/sections/FAQSection";
 import { CTASection } from "@/components/sections/CTASection";
 import { Container } from "@/components/shared/Container";
+import { ShopVisit } from "@/components/sections/ShopVisit";
+import { siteConfig } from "@/config/site";
 
 export const dynamicParams = false;
 
@@ -26,7 +28,7 @@ export async function generateMetadata({ params }: PageProps<"/service-areas/[ci
   const city = getCity(slug);
   if (!city) return {};
   return buildMetadata({
-    title: `Scrap Dealer in ${city.name} — Bulk Scrap Buyers & Clearance`,
+    title: city.metaTitle ?? `Scrap Dealer in ${city.name} — Bulk Scrap Buyers & Clearance`,
     description: city.description,
     path: pseoPaths.city(city.slug),
   });
@@ -56,6 +58,7 @@ export default async function CityPage({ params }: PageProps<"/service-areas/[ci
         ]}
         topic={`scrap collection in ${city.name}`}
       />
+      {city.name === siteConfig.primaryCity && <ShopVisit />}
       <QuickAnswer {...cityAnswer(city)} />
       <section className="py-14 sm:py-18">
         <Container className="max-w-4xl space-y-5 text-lg leading-relaxed text-ink-soft">

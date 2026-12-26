@@ -19,6 +19,7 @@ import { CoreAreaLinks } from "@/components/sections/CoreAreaLinks";
 import { RelatedLinks } from "./RelatedLinks";
 import { CTASection } from "./CTASection";
 import { ContentSections } from "./ContentSections";
+import { LiveRateTable } from "./LiveRateTable";
 
 const quoteSteps = [
   { title: "Describe the material", body: "Type, form and an approximate weight or count. Mention anything attached or mixed in." },
@@ -55,6 +56,10 @@ export function MaterialDetail({
         )}
       />
       <PageHero title={title ?? material.h1} intro={intro ?? material.intro} crumbs={crumbs} image={material.image} topic={context.toLowerCase()} />
+
+      {!city && material.liveRate && (
+        <LiveRateTable title={`${material.name} rate today in Mumbai`} materialSlugs={material.liveRate.tableSlugs} />
+      )}
 
       <QuickAnswer {...materialAnswer(material, city)} />
 

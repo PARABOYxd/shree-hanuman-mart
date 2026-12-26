@@ -100,6 +100,12 @@ export type Material = {
   regulatoryNote?: string;
   /** Extra sections on /materials/[slug] only (not on city pages). */
   extraSections?: ContentSection[];
+  /**
+   * Main /materials page only: today's rate in the <title> (templates with
+   * {range}; the first that fits 60 characters wins) and a rate table at the
+   * top listing these material slugs. Falls back to metaTitle when stale.
+   */
+  liveRate?: { titles: string[]; tableSlugs: string[] };
   /** Material-specific copy and FAQs for /scrap-rates/[slug]. */
   ratePage?: { sections: ContentSection[]; faqs: Faq[] };
   published: boolean;

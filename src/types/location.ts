@@ -7,6 +7,8 @@ export type City = {
   slug: string;
   name: string;
   state: string;
+  /** Optional <title> override for the city hub page (default: "Scrap Dealer in {name} — …"). */
+  metaTitle?: string;
   /** Only "confirmed" cities can be published. */
   serviceCoverageStatus: CoverageStatus;
   /** Short description for listings and the meta description fallback. */

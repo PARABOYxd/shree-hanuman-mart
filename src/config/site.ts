@@ -172,7 +172,7 @@ export const siteConfig: SiteConfig = {
   compliance: {
     eWasteRegistration: null, // TODO(owner): e-waste registration details, only if held.
   },
-  legalLastUpdated: "2026-11-30",
+  legalLastUpdated: "2026-12-27",
   contentUpdated: "2026-11-30",
 };
 
@@ -206,6 +206,19 @@ export function mapsUrl(): string | null {
   if (!a) return null;
   const q = [siteConfig.shopName, a.streetAddress, a.locality, a.postalCode].filter(Boolean).join(", ");
   return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
+}
+
+/** Google Maps listing of the shop: the Business Profile link, else a Maps search for the address. */
+export function directionsUrl(): string | null {
+  return siteConfig.socialLinks.googleBusiness ?? mapsUrl();
+}
+
+/** Keyless Google Maps embed for the shop address (iframe src), or null without an address. */
+export function mapsEmbedUrl(): string | null {
+  const a = siteConfig.address;
+  if (!a) return null;
+  const q = [siteConfig.name, a.streetAddress, a.locality, a.postalCode].join(", ");
+  return `https://www.google.com/maps?q=${encodeURIComponent(q)}&z=16&output=embed`;
 }
 
 /** "09:00" → "9:00 AM", "20:00" → "8:00 PM". */

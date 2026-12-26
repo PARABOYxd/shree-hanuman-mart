@@ -6,6 +6,7 @@ export const mumbai: City = {
   slug: "mumbai",
   name: "Mumbai",
   state: "Maharashtra",
+  metaTitle: "Scrap Dealer Near Me in Mumbai – Mahim Shop Since 1998",
   serviceCoverageStatus: "confirmed",
   description:
     "Bulk scrap dealer and clearance service across Mumbai — offices, shops, godowns, factories, homes and buildings, with Lower Parel to Khar Road as our core area.",

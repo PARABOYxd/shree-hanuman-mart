@@ -179,6 +179,14 @@ const coreMaterials: Material[] = [
     localAliases: ["Tamba", "Tamba Wire", "Copper Cable", "AC Copper Pipe"],
     summary: "Copper wire, cable, tubing, windings and busbars — one of the most valuable scrap metals.",
     metaTitle: "Copper (Tamba) Scrap Rate & Buyers in Mumbai — Wire & Cable",
+    liveRate: {
+      titles: [
+        "Copper Scrap Rate Today in Mumbai ({range}/kg) – Wire, Cable, Tamba",
+        "Copper Scrap Rate Today in Mumbai ({range}/kg) – Tamba",
+        "Copper Scrap Rate Today in Mumbai ({range}/kg)",
+      ],
+      tableSlugs: ["copper-scrap", "cable-wire-scrap"],
+    },
     metaDescription:
       "Sell copper (tamba) scrap in bulk in Mumbai: bare wire, insulated cable, AC tubing, motor windings and busbars. Send photos for today's quotation.",
     h1: "Copper scrap",
@@ -460,6 +468,18 @@ const coreMaterials: Material[] = [
       {
         question: "Is wet cardboard saleable?",
         answer: "Wet cardboard weighs more but its fibre is damaged, and it can rot in storage. Keep cartons covered and dry where possible.",
+      },
+    ],
+    extraSections: [
+      {
+        heading: "Today's carton rate in Mumbai",
+        paragraphs: [
+          "Carton scrap is sold by weight, and dry, flat, sorted cartons fetch the best rate. Our guide shows today's indicative range, what lowers it and how to prepare a load before pickup.",
+        ],
+        links: [
+          { href: "/blog/cardboard-scrap-price-per-kg-mumbai", label: "Cardboard scrap price per kg in Mumbai" },
+          { href: "/scrap-rates/cardboard-scrap", label: "Cardboard rate table" },
+        ],
       },
     ],
     relatedServices: ["commercial-scrap-collection", "warehouse-clearance", "godown-clearance"],

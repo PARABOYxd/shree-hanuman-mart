@@ -107,6 +107,11 @@ export const guidePosts: BlogPost[] = [
   {
     slug: "cardboard-scrap-price-per-kg-mumbai",
     title: "Cardboard Scrap Price per Kg in Mumbai",
+    liveRate: {
+      materialSlug: "cardboard-scrap",
+      titles: ["Cardboard Scrap Price per Kg in Mumbai: {range} Today", "Cardboard Scrap Price per Kg in Mumbai"],
+      lead: "Today's indicative cardboard scrap price in Mumbai is {range} per kg for flattened corrugated cartons and kraft boxes (updated {date}).",
+    },
     description:
       "Today's indicative cardboard and carton scrap price per kg in Mumbai, what lowers it, how to prepare cartons, and bulk pickup for shops and warehouses.",
     excerpt: "Cartons are sold by weight, but dry, flat, sorted cartons are worth more. Here is how the carton scrap price works.",

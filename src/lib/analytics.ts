@@ -50,7 +50,8 @@ export function getConsent(): ConsentValue | null {
 const PII_KEYS = /name|phone|mobile|email|address|location|pin|message|details/i;
 
 export function track(event: AnalyticsEvent, params: EventParams = {}): void {
-  if (typeof window === "undefined" || !GA_ID || getConsent() !== "granted" || !window.gtag) return;
+  // Consent Mode in the GA4 tag decides whether cookies are used; events are sent either way.
+  if (typeof window === "undefined" || !GA_ID || !window.gtag) return;
   const safe: EventParams = {};
   for (const [k, v] of Object.entries(params)) {
     if (!PII_KEYS.test(k) && v !== undefined) safe[k] = v;

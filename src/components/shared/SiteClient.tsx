@@ -8,19 +8,10 @@ import { CLARITY_ID, CONSENT_KEY, GA_ID, getConsent, track, type ConsentValue } 
 type LogAction = "call" | "whatsapp" | "quote";
 type PendingClick = { action: LogAction; placement: string };
 
-function ensureGtagStub() {
-  if (!GA_ID || typeof window === "undefined") return;
-  window.dataLayer = window.dataLayer || [];
-  if (!window.gtag) {
-    window.gtag = (...args: unknown[]) => {
-      window.dataLayer!.push(args);
-    };
-  }
-}
-
 /**
  * Site-wide consent banner and click tracking, kept in one small island:
- *  - asks for analytics consent and only then loads GA4 and Microsoft Clarity
+ *  - asks for analytics consent: Clarity loads only after it; GA4 (root layout)
+ *    switches from cookieless to cookies after it
  *    (no banner at all when neither is configured)
  *  - remembers how the visitor arrived (UTM tags, referrer: Google, ChatGPT, QR…)
  *  - logs Call / WhatsApp / Get-a-quote clicks to the owner's Google Sheet
@@ -92,7 +83,6 @@ export function SiteClient() {
 
     // Reading localStorage must happen after hydration.
     const stored = getConsent();
-    if (stored === "granted") ensureGtagStub();
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setConsent(stored);
 
@@ -114,20 +104,13 @@ export function SiteClient() {
     } catch {
       /* storage unavailable: decision applies to this page view only */
     }
-    if (value === "granted") ensureGtagStub();
+    // GA4 itself loads from the root layout in Consent Mode; this only switches cookies on or off.
+    window.gtag?.("consent", "update", { analytics_storage: value });
     setConsent(value);
   };
 
   return (
     <>
-      {consent === "granted" && GA_ID && (
-        <>
-          <Script id="ga4-init" strategy="lazyOnload">
-            {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}window.gtag=gtag;gtag('js',new Date());gtag('config','${GA_ID}',{anonymize_ip:true});`}
-          </Script>
-          <Script src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`} strategy="lazyOnload" />
-        </>
-      )}
       {consent === "granted" && CLARITY_ID && (
         <Script id="clarity-init" strategy="lazyOnload">
           {`(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","${CLARITY_ID}");`}

@@ -7,6 +7,9 @@ import { formatInr, getPublishedRates } from "@/lib/rates";
 import { buildMetadata } from "@/lib/seo/metadata";
 import { PageHero } from "@/components/sections/PageHero";
 import { CTASection } from "@/components/sections/CTASection";
+import { ContentSections } from "@/components/sections/ContentSections";
+import { FAQSection } from "@/components/sections/FAQSection";
+import { ratesPageFaqs, ratesPageSections } from "@/data/rates-page";
 import { CoreAreaLinks } from "@/components/sections/CoreAreaLinks";
 import { Container } from "@/components/shared/Container";
 
@@ -54,6 +57,9 @@ export default function ScrapRatesPage() {
       />
       <section className="py-14 sm:py-18">
         <Container className="max-w-4xl">
+          <p className="mb-4 text-sm font-semibold text-forest">
+            Last updated: <time dateTime={rates.updatedAt}>{formatPostDate(rates.updatedAt)}</time>
+          </p>
           <div className="overflow-x-auto">
             <table className="w-full border-collapse text-left">
               <caption className="sr-only">Indicative scrap rates in Mumbai</caption>
@@ -102,6 +108,8 @@ export default function ScrapRatesPage() {
           </p>
         </Container>
       </section>
+      <ContentSections sections={ratesPageSections} />
+      <FAQSection faqs={ratesPageFaqs} title="Scrap rates: common questions" />
       <CoreAreaLinks title="Free pickup for your scrap" />
       <CTASection title="Want an exact price for your lot?" />
     </>
