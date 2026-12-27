@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { siteConfig } from "@/config/site";
 import type { FormKind } from "@/types/catalog";
 import type { BusinessType, JobType, ScrapCategory } from "@/schemas/lead.schema";
@@ -35,6 +36,14 @@ export function EnquirySection({
           <p className="mt-3 text-lg leading-relaxed text-muted">
             {intro ?? "Takes under a minute. WhatsApp opens with your details filled in — just press Send."}
           </p>
+          {context === "Homepage" && (
+            <div className="mt-4 rounded-sm border border-rule bg-paper p-3.5 text-sm">
+              <span className="font-semibold text-ink">Ordering Domal windows or invisible grills?</span>{" "}
+              <Link href="/windows#quote" className="font-semibold text-accent-strong underline">
+                Use our Window Quote Form →
+              </Link>
+            </div>
+          )}
         </div>
         <div className="border-t-4 border-forest bg-paper p-5 sm:p-8 lg:col-start-2 lg:row-span-2 lg:row-start-1">
           {form === "bulk" ? (

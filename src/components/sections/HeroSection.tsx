@@ -8,10 +8,10 @@ import { WhatsAppButton } from "@/components/shared/ContactButtons";
 import { PickupTimingNote } from "@/components/shared/PickupTimingNote";
 
 const points = [
-  ...(siteConfig.foundedYear ? [`Since ${siteConfig.foundedYear}, own shop in Mahim (West)`] : []),
-  "Own team for clearance and dismantling",
-  "Whole flats, offices, godowns and buildings",
-  "Weighed in front of you, paid on the spot",
+  ...(siteConfig.foundedYear ? [`Since ${siteConfig.foundedYear}, own scrap shop in Mahim (West), Mumbai`] : []),
+  "Bulk scrap dealer & buyer — metal, raddi, cardboard, e-waste & furniture",
+  "Complete godown, office, shop & flat clearance + dismantling",
+  "New Domal sliding windows, second-hand stock & SS 316 invisible grills",
 ];
 
 export function HeroSection() {
@@ -20,19 +20,23 @@ export function HeroSection() {
     <section className="relative overflow-hidden bg-forest text-paper" aria-labelledby="hero-title">
       <Container className="grid items-center gap-10 py-14 sm:py-18 lg:grid-cols-[1.05fr_1fr] lg:gap-14 lg:py-22">
         <div>
-          <h1 id="hero-title" className="text-[2.35rem] font-extrabold leading-[1.05] sm:text-5xl lg:text-[3.6rem]">
-            Bulk scrap dealer &amp; clearance services in Mumbai
+          <h1 id="hero-title" className="text-[2.35rem] font-extrabold leading-[1.05] sm:text-5xl lg:text-[3.45rem]">
+            Bulk scrap dealer, scrap buyer &amp; clearance services in Mumbai
           </h1>
           <p className="mt-3 text-sm font-medium tracking-wide text-paper/75">
-            Since 1998 · Free pickup · Mahim (W), Mumbai
+            Since 1998 · Free doorstep pickup · Digital weighing · Mahim (W), Mumbai
           </p>
           <p className="mt-6 max-w-xl text-lg leading-relaxed text-paper/80 sm:text-xl">
-            From industrial scrap and godown clearance to office, hotel and flat dismantling, Shree Hanuman Mart has been buying
-            scrap from its Mahim shop since 1998. Send photos for a quote.
+            From bulk scrap buying (metal, raddi, cardboard, e-waste, machinery) and godown, office &amp; flat clearance to
+            new 2-track &amp; 3-track Domal aluminium sliding windows, balcony invisible grills and old window exchange — send
+            photos on WhatsApp for a quick quotation.
           </p>
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
             <ButtonLink href="#quote" variant="primary" size="lg" placement="hero">
-              Get a quote for your job
+              Get a scrap / clearance quote
+            </ButtonLink>
+            <ButtonLink href="/windows" variant="outlineLight" size="lg" placement="hero-windows">
+              Windows &amp; Invisible Grills
             </ButtonLink>
             <WhatsAppButton variant="light" placement="hero" size="lg" label="WhatsApp us" />
           </div>

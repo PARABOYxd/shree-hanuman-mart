@@ -708,6 +708,18 @@ export default function WindowsPage() {
             ))}
           </dl>
         </Container>
+        <Container className="mt-10">
+          <div className="mx-auto max-w-xl overflow-hidden rounded-sm border border-rule bg-white p-2 shadow-xs">
+            <Image
+              src={images.visitingCardWindowsGrill.src}
+              alt={images.visitingCardWindowsGrill.alt}
+              width={images.visitingCardWindowsGrill.width}
+              height={images.visitingCardWindowsGrill.height}
+              sizes="(min-width: 640px) 576px, 100vw"
+              className="h-auto w-full rounded-xs"
+            />
+          </div>
+        </Container>
       </section>
 
       {/* Dedicated Window Enquiry Form */}

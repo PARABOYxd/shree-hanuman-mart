@@ -16,7 +16,7 @@ export const metadata: Metadata = buildMetadata({
   description:
     "Shree Hanuman Mart buys bulk scrap and clears industrial, commercial and residential premises. Learn how we work with businesses and property owners.",
   path: "/about",
-  image: images.factoryInterior,
+  image: images.weighingScale,
 });
 
 // TODO(owner): add further verified history (team, vehicles, facilities) only when confirmed.
@@ -56,13 +56,13 @@ export default function AboutPage() {
             </p>
           </div>
           <Image
-            src={images.factoryInterior.src}
-            alt={images.factoryInterior.alt}
-            width={images.factoryInterior.width}
-            height={images.factoryInterior.height}
-            sizes="(min-width: 1024px) 560px, 100vw"
+            src={images.weighingScale.src}
+            alt={images.weighingScale.alt}
+            width={images.weighingScale.width}
+            height={images.weighingScale.height}
+            sizes="(min-width: 1024px) 440px, 100vw"
             loading="eager"
-            className="aspect-[4/3] w-full rounded-sm bg-paper-deep object-cover"
+            className="mx-auto aspect-[3/4] w-full max-w-md rounded-sm bg-paper-deep object-cover lg:ml-auto"
           />
         </Container>
       </section>
@@ -97,6 +97,25 @@ export default function AboutPage() {
                 Get directions
               </a>
             </div>
+          </Container>
+          <Container className="mt-12 grid gap-6 sm:grid-cols-3">
+            {[
+              { img: images.shopBoard, caption: "Our shop board at Mogal Lane, Mahim (West)" },
+              { img: images.shopFront, caption: "Shop entrance opposite United Industrial Estate" },
+              { img: images.shopGodown, caption: "Sorted paper & scrap sacks with digital weighing inside" },
+            ].map((item) => (
+              <figure key={item.img.src} className="overflow-hidden rounded-sm border border-paper/15 bg-paper/5">
+                <Image
+                  src={item.img.src}
+                  alt={item.img.alt}
+                  width={item.img.width}
+                  height={item.img.height}
+                  sizes="(min-width: 640px) 360px, 100vw"
+                  className="aspect-[3/4] w-full object-cover"
+                />
+                <figcaption className="px-4 py-3 text-sm text-paper/80">{item.caption}</figcaption>
+              </figure>
+            ))}
           </Container>
         </section>
       )}

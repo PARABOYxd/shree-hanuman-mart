@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { Clock, Globe, Mail, MapPin, Phone } from "lucide-react";
+import { images } from "@/data/images";
 import { hoursLines, mapsUrl, siteConfig, socialEntries, yearsInBusiness } from "@/config/site";
 import { buildMetadata } from "@/lib/seo/metadata";
 import { whatsappIntro, whatsappUrl } from "@/lib/leads/message";
@@ -187,6 +189,29 @@ export default function ContactPage() {
             <h2 className="text-2xl font-bold text-ink">Send a general enquiry</h2>
             <p className="mt-2 mb-7 text-muted">For anything that is not a quotation request.</p>
             <GeneralEnquiryForm context="Contact page" />
+          </div>
+        </Container>
+      </section>
+
+      <section className="border-t border-rule bg-paper-deep/50 py-12 sm:py-16" aria-labelledby="visiting-cards-title">
+        <Container>
+          <h2 id="visiting-cards-title" className="text-2xl font-bold text-ink sm:text-3xl">
+            Our visiting cards
+          </h2>
+          <p className="mt-2 text-muted">Save our contact numbers and Mahim (West) shop address for quick reference.</p>
+          <div className="mt-8 grid gap-6 sm:grid-cols-2">
+            {[images.visitingCardEnglish, images.visitingCardHindi].map((card) => (
+              <div key={card.src} className="overflow-hidden rounded-sm border border-rule bg-white p-2 shadow-xs">
+                <Image
+                  src={card.src}
+                  alt={card.alt}
+                  width={card.width}
+                  height={card.height}
+                  sizes="(min-width: 640px) 560px, 100vw"
+                  className="h-auto w-full rounded-xs"
+                />
+              </div>
+            ))}
           </div>
         </Container>
       </section>

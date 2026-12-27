@@ -26,10 +26,10 @@ import { CTASection } from "@/components/sections/CTASection";
 export const revalidate = 3600;
 
 export const metadata: Metadata = buildMetadata({
-  title: `Bulk Scrap Dealer & Clearance in Mumbai | ${siteConfig.name}`,
+  title: `Bulk Scrap Dealer, Buyer & Clearance in Mumbai | ${siteConfig.name}`,
   absoluteTitle: true,
   description:
-    "Mumbai scrap dealer since 1998, Mahim (W). Sell metal, raddi, plastic and machinery in bulk, or clear offices, shops, godowns and flats. Free pickup on order.",
+    "Mumbai scrap dealer & bulk scrap buyer since 1998, Mahim (W). Sell metal, raddi, cardboard, e-waste & machinery, clear offices/godowns, or order Domal sliding windows & invisible grills.",
   path: "/",
   image: images.scrapYardGrab,
   languages: languagesForEnPath("/"),
@@ -76,10 +76,7 @@ export default async function HomePage() {
   return (
     <>
       <HeroSection />
-      <RatesStrip />
-      <QuickAnswer question={`Who is ${siteConfig.name}?`} answer={businessSummary()} />
-      <ServiceGroupCards />
-      <section className="border-t border-rule bg-forest text-paper" aria-labelledby="home-windows-title">
+      <section className="border-t border-paper/15 bg-forest text-paper" aria-labelledby="home-windows-title">
         <Container className="flex flex-col gap-6 py-10 sm:py-12 lg:flex-row lg:items-center lg:justify-between">
           <div className="max-w-2xl">
             <p className="text-xs font-semibold uppercase tracking-[0.16em] text-signal">Domal · Sliding · Invisible Grills · Exchange</p>
@@ -107,6 +104,9 @@ export default async function HomePage() {
           </div>
         </Container>
       </section>
+      <RatesStrip />
+      <QuickAnswer question={`Who is ${siteConfig.name}?`} answer={businessSummary()} />
+      <ServiceGroupCards />
       <MaterialsSection limit={8} className="border-t border-rule" />
       <FeatureSplit features={clearanceFeatures} title="Clearance services" />
       <ProcessSection tone="light" intro="A straightforward process from first message to collection." />

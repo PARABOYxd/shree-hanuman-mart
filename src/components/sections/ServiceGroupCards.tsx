@@ -6,7 +6,16 @@ import { getService, serviceHref } from "@/lib/catalog";
 import { Container } from "@/components/shared/Container";
 import { SectionHeading } from "@/components/shared/SectionHeading";
 
-const groups = [
+type ServiceGroup = {
+  heading: string;
+  body: string;
+  image: (typeof images)[keyof typeof images];
+  slugs?: string[];
+  customLinks?: { label: string; href: string }[];
+  all: { href: string; label: string };
+};
+
+const groups: ServiceGroup[] = [
   {
     heading: "Clearance",
     body: "Flats, offices, godowns and whole buildings emptied as one job, with the recyclable material bought.",
@@ -28,9 +37,21 @@ const groups = [
     slugs: ["bulk-scrap-buying", "industrial-scrap-buying", "old-machinery-buying", "annual-scrap-contract"],
     all: { href: "/services#buying", label: "All scrap buying services" },
   },
+  {
+    heading: "Windows & invisible grills",
+    body: "New 2-track & 3-track Domal aluminium windows, ready second-hand windows, and SS 316 balcony invisible grills — with old window exchange.",
+    image: images.aluminiumWindows,
+    customLinks: [
+      { label: "New Domal sliding windows (2 & 3 track)", href: "/windows#window-options-title" },
+      { label: "Balcony & window invisible grills (SS 316)", href: "/windows#invisible-grill" },
+      { label: "Second-hand aluminium windows", href: "/windows#window-specs-title" },
+      { label: "Free measurement & window quote", href: "/windows#quote" },
+    ],
+    all: { href: "/windows", label: "Explore windows & invisible grills" },
+  },
 ];
 
-/** Homepage overview: three service groups as cards, each linking to its top services. */
+/** Homepage overview: four clear service groups (scrap, clearance, dismantling, windows & invisible grills). */
 export function ServiceGroupCards() {
   return (
     <section className="py-16 sm:py-22" aria-labelledby="services-title">
@@ -38,11 +59,16 @@ export function ServiceGroupCards() {
         <SectionHeading
           id="services-title"
           title="What we do"
-          intro="Three kinds of work: clearing premises of everything that needs to go, dismantling interiors and old windows with our own labour, and buying scrap in bulk. Most jobs involve more than one."
+          intro="Two clear divisions under one roof: bulk scrap buying, dismantling & complete clearance — and new Domal windows, second-hand windows & SS 316 invisible grills."
         />
-        <ul className="mt-12 grid gap-6 lg:grid-cols-3">
+        <ul className="mt-12 grid gap-6 md:grid-cols-2">
           {groups.map((g) => {
-            const items = g.slugs.map(getService).filter((s) => s !== undefined);
+            const items = g.customLinks
+              ? g.customLinks
+              : (g.slugs ?? [])
+                  .map(getService)
+                  .filter((s) => s !== undefined)
+                  .map((s) => ({ label: s.name, href: serviceHref(s) }));
             return (
               <li key={g.heading} className="flex flex-col overflow-hidden rounded-sm border border-rule bg-paper">
                 <Image
@@ -50,7 +76,7 @@ export function ServiceGroupCards() {
                   alt={g.image.alt}
                   width={g.image.width}
                   height={g.image.height}
-                  sizes="(min-width: 1024px) 380px, 100vw"
+                  sizes="(min-width: 768px) 560px, 100vw"
                   className="aspect-[3/2] w-full bg-paper-deep object-cover"
                 />
                 <div className="flex flex-1 flex-col p-6">
@@ -58,12 +84,12 @@ export function ServiceGroupCards() {
                   <p className="mt-2 leading-relaxed text-muted">{g.body}</p>
                   <ul className="mt-5 flex-1 border-t border-rule">
                     {items.map((s) => (
-                      <li key={s.slug} className="border-b border-rule">
+                      <li key={s.href + s.label} className="border-b border-rule">
                         <Link
-                          href={serviceHref(s)}
+                          href={s.href}
                           className="group sl"
                         >
-                          {s.name}
+                          {s.label}
                           <ArrowRight className="sa" aria-hidden="true" />
                         </Link>
                       </li>
