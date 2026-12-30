@@ -13,7 +13,8 @@ export const generalFaqs: { group: string; items: Faq[] }[] = [
       {
         question: "Do you publish scrap rates?",
         answer:
-          "No. Scrap rates change with metal and paper markets, and the value of a lot depends on its grade, condition and quantity. We quote for your actual material after seeing the details or photos.",
+          "We publish indicative Mumbai scrap rates when current market ranges are available. Your final quote depends on the material grade, condition, quantity and pickup location.",
+        relatedLink: { href: "/scrap-rates", label: "View indicative Mumbai scrap rates" },
       },
       {
         question: "Is there a minimum quantity?",
