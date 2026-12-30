@@ -10,6 +10,7 @@ export type ImageRef = {
 export type Faq = {
   question: string;
   answer: string;
+  relatedLink?: ContentLink;
 };
 
 export type ContentLink = {
